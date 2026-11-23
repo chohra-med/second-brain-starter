@@ -93,7 +93,7 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `Home.md` | The dashboard. It points to the next useful action. |
 | Numbered folders, `00-Meta` to `05-Daily` | Rules, projects, areas, resources, archives and daily notes. Each record has one home. |
 | [Keeping it clean](template/00-Meta/README.md) | Eight plain rules for where files go, how tasks look and when to review. |
-| Skills | The starter ships thirty shared skills. The initializer installs them as thirty local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). |
+| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships thirty shared skills. The initializer installs them as thirty local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). |
 | Connect | Registers one repository you name with the workspace, one at a time. |
 | Safety | Plan first. Typed approval for a folder that already has files. A new or empty folder takes a plain yes. Rollback for each receipt. Verify for the managed files. Private files ignored by git. |
 
@@ -219,6 +219,8 @@ To remove the starter, first keep any Markdown files you want to retain. Then de
 - [Connect a repository](docs/connect-a-repository.md): one repository at a time.
 - [First loop and projects](docs/first-loop-and-projects.md): your first project, the working loop and a second project.
 - [Free foundation and Builder AI OS](docs/free-and-builder-ai-os.md): the free starter next to the optional paid layer.
+- [Check your workspace](docs/check-your-workspace.md): what the four checks read, what they never do, how to start each and their exit codes.
+- [Learning](learning/README.md): working code from the author's own setup, one folder per entry; the starter installs nothing from it.
 - [More from Malik](https://malikchohra.com?utm_source=github&utm_medium=readme&utm_campaign=hub): articles, skills and free resources.
 - [Other agent tools](docs/other-agent-tools.md): what Codex, Gemini CLI, Antigravity, Cursor, OpenCode, Hermes Agent and Copilot CLI find as installed, and the one setting some of them need.
 - [ONBOARDING.md](ONBOARDING.md), [UPGRADING.md](UPGRADING.md), [CHANGELOG.md](CHANGELOG.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION.md](ATTRIBUTION.md).

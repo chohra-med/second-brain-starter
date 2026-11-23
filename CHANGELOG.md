@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Adds [docs/check-your-workspace.md](docs/check-your-workspace.md): what `security-check`, `skill-sync`, `writing-check` and `design-check` read, what they never do, how to start each and their exit codes, each claim quoted from the skill's own `SKILL.md`. The README says in one sentence that the workspace can check itself and links the page and `learning/`.
+
 ## v1.12.0 (2026-11-19)
 
 - `security-check` and the package scan: the next-line exemption for a key name that ends a line no longer lets a short hard-coded default through. A quoted literal of 8 to 15 characters that mixes letters and digits inside a call on the next line (for example `os.getenv("API_KEY", "Abcdef1234")`) now gives BLOCK, like the same value on the key's own line; an env var NAME in capitals, a path, a file name and a plain word stay code. Both files carry the same rule. `test/security-check-skill.test.mjs` checks it.
