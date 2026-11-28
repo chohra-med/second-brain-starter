@@ -15,6 +15,8 @@ The starter installs every skill twice: in `.claude/skills` for Claude Code and 
 
 A skill that names a tool only one host has (for example a question tool) says what to do where that tool is missing. `test/agent-portability.test.mjs` checks that, the front matter every tool must parse, and that each skill reaches both folders.
 
+For skills and commands you add yourself, the `agent-portability` skill runs the same checks on your workspace (`node .agents/skills/agent-portability/check.mjs --workspace .`) and plans the small files other tools need; `test/agent-portability-skill.test.mjs` covers its two scripts. A fresh install reports no FAIL and a few REVIEW lines: the settings below, and the bundled `humanizer` skill, which ships as its author wrote it.
+
 ## The settings
 
 Read each one before you add it. They live in your own files, so the starter never changes them.
@@ -33,7 +35,7 @@ Read each one before you add it. They live in your own files, so the starter nev
       - "/path/to/your/workspace/.agents/skills"
   ```
 
-- **Codex.** It lists skills within a budget: 2% of the context window, or 8,000 characters when the window is unknown. With many skills installed, raise it in `~/.codex/config.toml`:
+- **Codex.** It lists skills within a budget: 2% of the context window, or 8,000 characters when the window is unknown. The starter's thirty-one skills alone list more than 8,000 characters of names and descriptions, so on Codex add this budget setting in `~/.codex/config.toml` (review it first; the installer writes none of it):
 
   ```toml
   [skills]
