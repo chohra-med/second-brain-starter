@@ -137,7 +137,7 @@ async function cmdDoctor(o) {
     if (!fs.existsSync(script)) continue;
     const beside = (() => { try { return fs.readdirSync(path.dirname(script)).filter((f) => f.endsWith('.mjs') && f !== path.basename(script)); } catch { return []; } })();
     if (!inside.startsWith('..') && !path.isAbsolute(inside)) trust.push(`${tilde(script)} is inside the workspace, where agents can edit it; run \`snippet --pin\` and apply the new hooks`);
-    else if (beside.length) trust.push(`${tilde(path.dirname(script))} holds ${beside.join(', ')} beside the pinned hook; the hook runs one file alone, so delete ${beside.length > 1 ? 'them' : 'it'}`);
+    else if (recorded !== null && beside.length) trust.push(`${tilde(path.dirname(script))} holds ${beside.join(', ')} beside the pinned hook; the hook runs one file alone, so delete ${beside.length > 1 ? 'them' : 'it'}`);
     else if (recorded && recorded !== fileHash(script)) trust.push(`${tilde(script)} changed since it was pinned; read it, then run \`snippet --pin\` again`);
     else if (skillCopy && skillCopy !== script && fileHash(skillCopy) !== fileHash(script)) trust.push(`${tilde(script)} differs from the skill copy in the workspace; read the change, then run \`snippet --pin\` again`);
   }

@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -602,6 +602,18 @@ test('the hook imports no sibling file (A4): a planted state.mjs beside the pinn
   assert.match(r.out, /^session-sync run R1: 1 new/m, 'the digest still prints');
   assert.doesNotMatch(r.out, /OPEN|planted/, 'the session-start digest has no open list');
   assert.match(d12(), /^WARN D12 .*holds doctor\.mjs, state\.mjs beside the pinned hook/);
+});
+
+test('doctor D12 asks to delete a file beside the hook only for a pinned copy: a hook that runs a whole skill folder outside the workspace keeps its modules', (t) => {
+  const sb = sandbox(t);
+  const folder = path.join(sb.dir, 'user-skills', 'session-sync');
+  cpSync(SKILL_DIR, folder, { recursive: true });
+  const settingsFile = path.join(sb.home, '.claude', 'settings.json');
+  mkdirSync(path.dirname(settingsFile), { recursive: true });
+  writeFileSync(settingsFile, JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: 'command', command: `node "${path.join(folder, 'session-sync.mjs')}" hook` }] }] } }));
+  const line = cli(sb, ['doctor', '--workspace', sb.workspace]).out.split('\n').find((l) => / D12 /.test(l));
+  assert.match(line, /^OK D12/, line);
+  assert.doesNotMatch(line, /delete/);
 });
 
 test('one list per reader (A7): the lead sees every open item, a worker only its own; a registered worker that never joined gets no digest (A6)', (t) => {

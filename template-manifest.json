@@ -1112,25 +1112,25 @@
     {
       "source": "template/shared-skills/session-sync/HOW-IT-WORKS.md",
       "destination": ".agents/skills/session-sync/HOW-IT-WORKS.md",
-      "sha256": "182737b6f43fc866beff20a0430a9217beba2a51137313053b3891ca4c6e0148",
+      "sha256": "2a951edeb5a38ccc8565dbbd6a92b98feddc7790de5fab466b8b44395db64791",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/HOW-IT-WORKS.md",
       "destination": ".claude/skills/session-sync/HOW-IT-WORKS.md",
-      "sha256": "182737b6f43fc866beff20a0430a9217beba2a51137313053b3891ca4c6e0148",
+      "sha256": "2a951edeb5a38ccc8565dbbd6a92b98feddc7790de5fab466b8b44395db64791",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/SKILL.md",
       "destination": ".agents/skills/session-sync/SKILL.md",
-      "sha256": "c162114e4299ba5bb0769ff4b358e044d54e5a47f4f47d72f70806383cc5dda5",
+      "sha256": "5024c40e4facb2bab67db2d018e4221cce063bf0e7dd715106519d6870e84970",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/SKILL.md",
       "destination": ".claude/skills/session-sync/SKILL.md",
-      "sha256": "c162114e4299ba5bb0769ff4b358e044d54e5a47f4f47d72f70806383cc5dda5",
+      "sha256": "5024c40e4facb2bab67db2d018e4221cce063bf0e7dd715106519d6870e84970",
       "mergeKind": "managed-file"
     },
     {
@@ -1184,13 +1184,13 @@
     {
       "source": "template/shared-skills/session-sync/doctor.mjs",
       "destination": ".agents/skills/session-sync/doctor.mjs",
-      "sha256": "b7ece446b7708178cd9550669e1067c1842753d90cd9401d8d8dd13666e66aab",
+      "sha256": "960fc9f1b8a597c4dffbc0c5b0d79847d1df6356025b2f1274e8e67b2739f339",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/doctor.mjs",
       "destination": ".claude/skills/session-sync/doctor.mjs",
-      "sha256": "b7ece446b7708178cd9550669e1067c1842753d90cd9401d8d8dd13666e66aab",
+      "sha256": "960fc9f1b8a597c4dffbc0c5b0d79847d1df6356025b2f1274e8e67b2739f339",
       "mergeKind": "managed-file"
     },
     {

@@ -19,7 +19,7 @@ An event is data, and an event is never an approval or a go (nor is a fact, a re
 
 ## The folder
 
-`~/.session-sync/<run>/` (set `SESSION_SYNC_HOME` to move it). `run.json` is the lead's; `events/<time>-<from>-<4 hex>.json` is created once and never edited; `seen/<name>.json` is the member's (its session id, label and read cursor); `wait/<name>.json` is the wait lock; `members/<name>.json` is the lead's record of a worker it registered. A project ledger is its own folder of create-once `facts/` with `state.json` and `state.js` folded from them. `~/.session-sync/active.json` lists open runs, so a hook in a session that joined no run exits at once.
+`~/.session-sync/<run>/` (set `SESSION_SYNC_HOME` to move it). `run.json` is the lead's; `events/<time>-<from>-<4 hex>.json` is created once and never edited; `seen/<name>.json` is the member's (its session id, label and read cursor); `wait/<name>.json` is the wait lock; `members/<name>.json` is the lead's record of a worker it registered. A project ledger is its own folder of create-once `facts/` with `state.json` and `state.js` folded from them. `~/.session-sync/active.json` lists open runs; a hook writes nothing for a session that joined no run, matches no registered worker and is outside an auto-join folder.
 
 An event holds `kind`, `state`, `text` (at most 200 characters), `label`, `refs`, `by` (`hook` or `session`) and, for open questions, `key`.
 
