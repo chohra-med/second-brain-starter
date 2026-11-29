@@ -160,6 +160,21 @@ Recorded on a live page built with the skill ([casainnov.com/second-brain](https
 
 <br>
 
+## One job path: publish one article
+
+A long list of skill names gives no first step. This path uses four skills, in this order, from idea to record. Use it in an installed workspace and name your project when you ask.
+
+| Step | Say this to your assistant | Skill | What you have afterwards |
+|---|---|---|---|
+| 1 | Capture this article idea in my project. | [`second-brain-capture`](template/shared-skills/second-brain-capture/SKILL.md) | One roadmap row with an owner, the proof needed for done and a next action. |
+| 2 | Grill me on this article. | [`grill-me`](template/shared-skills/grill-me/SKILL.md) | The unclear points settled, one question at a time, with each answer written down. |
+| 3 | Check this document before I publish it. | [`writing-check`](template/shared-skills/writing-check/SKILL.md) | Scores, each claim with its source or marked unchecked, and two rewrites on a local page. |
+| 4 | The article is published at this link. Close it in my project. | [`second-brain-close`](template/shared-skills/second-brain-close/SKILL.md) | A progress entry, and a roadmap status that matches the evidence. |
+
+You write the draft between steps 2 and 3, with or without the assistant. After step 3 you pick a version and publish it yourself. Skip step 2 when your idea is clear and your notes agree. Step 3 runs `humanizer` for you.
+
+<br>
+
 ## Day 1, day 7 and day 14
 
 - **Day 1:** Start. Finish one small result and check it.
