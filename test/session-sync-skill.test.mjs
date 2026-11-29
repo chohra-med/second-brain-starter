@@ -941,6 +941,9 @@ test('a copy run through a symlinked path does its work and does not exit 0 in s
   const viaLink = spawnSync(process.execPath, [path.join(link, 'session-sync.mjs'), 'status', '--run', 'R1'], { encoding: 'utf8', cwd: sb.workspace, env: sb.env });
   assert.equal(viaLink.status, 0, viaLink.stderr);
   assert.match(viaLink.stdout, /R1/, 'status printed through the symlinked path');
+  const kept = spawnSync(process.execPath, ['--preserve-symlinks-main', path.join(link, 'session-sync.mjs'), 'status', '--run', 'R1'], { encoding: 'utf8', cwd: sb.workspace, env: sb.env });
+  assert.equal(kept.status, 0, kept.stderr);
+  assert.match(kept.stdout, /R1/, 'status printed when Node keeps the link path (--preserve-symlinks-main)');
   const hooked = spawnSync(process.execPath, [path.join(link, 'session-sync.mjs'), 'hook'], { encoding: 'utf8', input: JSON.stringify(stopInput('through a link')), cwd: sb.workspace, env: sb.env });
   assert.equal(hooked.status, 0, hooked.stderr);
 });
