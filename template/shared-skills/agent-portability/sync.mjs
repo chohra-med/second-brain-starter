@@ -127,4 +127,4 @@ export function main(argv) {
 }
 
 // Run as a script also when started through a symlink (for example the .claude/skills projection).
-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && [process.argv[1], realpathSync(process.argv[1])].some((file) => import.meta.url === pathToFileURL(file).href)) process.exitCode = main(process.argv.slice(2));

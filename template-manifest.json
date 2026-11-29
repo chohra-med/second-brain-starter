@@ -1220,13 +1220,13 @@
     {
       "source": "template/shared-skills/agent-portability/check.mjs",
       "destination": ".agents/skills/agent-portability/check.mjs",
-      "sha256": "09b2c05da3bd15faed95067331b8185026fa307ce523913cb1926d46ae78361b",
+      "sha256": "f56fefd8ab4c44468390ffb57afeb8fa053c405cc49aefcc7e6f8a57f5945c12",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/agent-portability/check.mjs",
       "destination": ".claude/skills/agent-portability/check.mjs",
-      "sha256": "09b2c05da3bd15faed95067331b8185026fa307ce523913cb1926d46ae78361b",
+      "sha256": "f56fefd8ab4c44468390ffb57afeb8fa053c405cc49aefcc7e6f8a57f5945c12",
       "mergeKind": "managed-file"
     },
     {
@@ -1244,13 +1244,13 @@
     {
       "source": "template/shared-skills/agent-portability/sync.mjs",
       "destination": ".agents/skills/agent-portability/sync.mjs",
-      "sha256": "e1f2e39d7ce6892e104c12c3b72036136e00a7e7be20a23f8b9d4982c7bdbd05",
+      "sha256": "bb02f97e2e53c9dc524530b1fc34dd837ff2c317862109d34d2c577b7b28037f",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/agent-portability/sync.mjs",
       "destination": ".claude/skills/agent-portability/sync.mjs",
-      "sha256": "e1f2e39d7ce6892e104c12c3b72036136e00a7e7be20a23f8b9d4982c7bdbd05",
+      "sha256": "bb02f97e2e53c9dc524530b1fc34dd837ff2c317862109d34d2c577b7b28037f",
       "mergeKind": "managed-file"
     },
     {

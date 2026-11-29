@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -71,6 +71,18 @@ function snapshot(dir, prefix = '') {
     return [`${prefix}${name} ${sha(readFileSync(full))}`];
   });
 }
+
+test('both scripts run through a linked folder, also when Node keeps the link path (--preserve-symlinks-main)', needsLinks, (t) => {
+  const ws = workspace(t);
+  const link = path.join(sandbox(t), 'linked-skill');
+  symlinkSync(SKILL_DIR, link, 'dir');
+  for (const flags of [[], ['--preserve-symlinks-main']]) {
+    for (const script of ['check.mjs', 'sync.mjs']) {
+      const result = spawnSync(process.execPath, [...flags, path.join(link, script), '--workspace', ws], { encoding: 'utf8' });
+      assert.match(result.stdout, /agent-portability/, `${script} ${flags.join(' ')} printed no report: ${result.stderr}`);
+    }
+  }
+});
 
 test('SKILL.md passes the testable writing-skills checklist points and documents the exit codes of both scripts', () => {
   const text = readFileSync(path.join(SKILL_DIR, 'SKILL.md'), 'utf8');
