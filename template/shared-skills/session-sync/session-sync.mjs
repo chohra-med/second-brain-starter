@@ -386,4 +386,4 @@ async function main(argv) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL((() => { try { return fs.realpathSync(process.argv[1]); } catch { return process.argv[1]; } })()).href) process.exitCode = await main(process.argv.slice(2));
+if (process.argv[1] && [process.argv[1], (() => { try { return fs.realpathSync(process.argv[1]); } catch { return process.argv[1]; } })()].some((file) => import.meta.url === pathToFileURL(file).href)) process.exitCode = await main(process.argv.slice(2));

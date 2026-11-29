@@ -128,4 +128,5 @@ test('SKILL.md has a Tier B section: no hooks, no Monitor and no session id vari
   assert.match(section, /in the foreground, never in the background/);
   assert.match(section, /--session <id>/);
   assert.match(text, /Claude Code's Monitor; other tools have none/);
+  for (const step of text.split('\n').filter((line) => /^\d\. .*`wait`.*as a background command/.test(line))) assert.match(step, /Tier B: in the foreground/, step.slice(0, 40));
 });

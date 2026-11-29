@@ -1136,25 +1136,25 @@
     {
       "source": "template/shared-skills/session-sync/session-sync.mjs",
       "destination": ".agents/skills/session-sync/session-sync.mjs",
-      "sha256": "60528507e8318d053818643afd623087d0c913a7de5de49ffd18685d98b6206b",
+      "sha256": "56667790dc44d1724f737c681725ec0dfe8ddf004dc299352d15127a5b5d79eb",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/session-sync.mjs",
       "destination": ".claude/skills/session-sync/session-sync.mjs",
-      "sha256": "60528507e8318d053818643afd623087d0c913a7de5de49ffd18685d98b6206b",
+      "sha256": "56667790dc44d1724f737c681725ec0dfe8ddf004dc299352d15127a5b5d79eb",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/lead-session/SKILL.md",
       "destination": ".agents/skills/lead-session/SKILL.md",
-      "sha256": "b6dc6428d6d08a0b7a37a7b8fc9dac93b957fcd85929049197c2fec6177cd501",
+      "sha256": "3ed0f558cd90ccfc5eac15b5eed9271b21ccfdb343946b4d49ede37f1143ae09",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/lead-session/SKILL.md",
       "destination": ".claude/skills/lead-session/SKILL.md",
-      "sha256": "b6dc6428d6d08a0b7a37a7b8fc9dac93b957fcd85929049197c2fec6177cd501",
+      "sha256": "3ed0f558cd90ccfc5eac15b5eed9271b21ccfdb343946b4d49ede37f1143ae09",
       "mergeKind": "managed-file"
     },
     {
