@@ -37,12 +37,23 @@ node ./bin/second-brain.mjs connect --target "$PROJECT" --repo "$REPOSITORY" --a
 
 The printed commands use the absolute path of the script, so you can paste them from any folder. They are quoted by platform: single quotes on macOS and Linux, and double quotes on Windows, where the CLI does not escape `%`. A path that contains `%` may not paste into `cmd.exe` as written.
 
+## Keep a repository's own setup
+
+If the repository has its own rules or workflow and you want no new files in it, add `--register-only` to the plan command:
+
+```sh
+node ./bin/second-brain.mjs connect --target "$PROJECT" --repo "$REPOSITORY" --register-only
+```
+
+The plan then says `Repository writes: none (register only)`. connect adds the record in your workspace and writes nothing into the repository: no harness files, no edit guard and no change to `.git/info/exclude`. `/sdd` is not set up there. The apply command that the plan prints includes the flag, and a digest from a plan without it is refused. To add the harness later, roll this connection back and connect again without the flag.
+
 ## Read the result
 
 A successful apply prints one of these statuses:
 
 - `Status: STAGED`. The harness files are written and waiting for `/sdd init`. The repository is STAGED until `.claude/agents/.init-synthesis.json` exists, and it is not initialised before that.
 - `Status: INITIALISED, registered` or `Status: already has harness files, registered`. The repository is register only. No file was written into it.
+- `Status: registered (register-only; repository untouched)`. You passed `--register-only`. No file was written into the repository.
 
 For a STAGED repository, open it in Claude Code or Codex and run `/sdd init` there. That step is written by the model, so the files it edits afterwards are outside the connect receipt.
 
