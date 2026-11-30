@@ -525,6 +525,7 @@ const bundledMethodFiles = new Map([
 ]);
 // api-anything is not here: it ships under template/optional-skills/ and is added by hand (test/optional-skill.test.mjs).
 const installedSkills = [
+  'agent-portability',
   'context',
   'context-modes',
   'design-check',
@@ -579,8 +580,9 @@ test('bundled icm-architect installs its LICENSE and SKILL.md unmodified into bo
   const skillNames = [...new Set(manifest.entries.map((entry) => entry.destination.match(/^\.(?:agents|claude)\/skills\/([^/]+)\//)?.[1]).filter(Boolean))].sort();
   assert.deepEqual(skillNames, installedSkills, 'installed skill set must be exact');
   const readme = await readFile(path.join(sourceRoot, 'README.md'), 'utf8');
-  assert.match(readme, /thirty local skills/);
-  assert.match(readme, /thirty shared skills/);
+  assert.match(readme, /thirty-one local skills/);
+  assert.match(readme, /thirty-one shared skills/);
+  assert.doesNotMatch(readme, /\bthirty (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /twenty-(?:seven|eight|nine) (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /(?<!-)\bseven (?:local |shared )?skills\b/, 'the old count, not part of twenty-seven');
   assert.doesNotMatch(readme, /(?<!-)\bsix (?:local |shared )?skills\b/, 'the old count, not part of twenty-six');
