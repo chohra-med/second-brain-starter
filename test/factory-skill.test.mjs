@@ -181,3 +181,18 @@ test('build step keeps the selected native or manual SDD procedure', () => {
   function contract(value) { assert.match(value, /selected SDD procedure/); assert.match(value, /native or manual/); assert.match(value, /tester, verifier and reviewer/); }
   contract(build); assert.throws(() => contract(build.replace('native or manual', 'native')));
 });
+
+test('the review packet records the destination authority and captures from the two pinned commits', () => {
+  const checklist = read('SKILL.md').split('## Ready-for-review checklist')[1].split('\n## ')[0];
+  for (const requirement of ['actual PR destination', 'source of that choice', 'full base and head commit IDs', 'real run of the pinned base', 'real run of the pinned head', 'either revision changes']) {
+    assert.ok(checklist.includes(requirement), requirement);
+  }
+});
+
+test('when the work uses session-sync, a row that changes lane writes one ledger fact, and a fact is never a go', () => {
+  const board = read('SKILL.md').split('## The board')[1].split('\n## ')[0];
+  const rule = board.split('\n').find((line) => line.includes('write one ledger fact whenever a row changes lane'));
+  assert.ok(rule, 'the board section carries the rule');
+  for (const phrase of ['`ledger-add --ledger <folder> --item task:<id> --state <state> --source lead`', 'never an approval or a go', '`ledger-git --from <git-check json file>`', 'never written with `--source lead`', '`--source person`']) assert.ok(rule.includes(phrase), phrase);
+  for (const lane of LANES) assert.ok(rule.includes(lane), `the rule maps ${lane} to a state`);
+});

@@ -21,6 +21,7 @@ This skill takes one coding task from "to do" to a branch that is ready for revi
 - Lanes, in order: To do, Plan, Build, Ready for review, Pushed, Done.
 - One row per task: its id, a short title, its lane, its packet folder, the next action with who acts, and the time of the last change.
 - Approvals: each "approve plan" and each "go" the person says in chat, written with the time and their words. A "go" also carries the commit hash it covers.
+- When the work uses `session-sync`, write one ledger fact whenever a row changes lane: `ledger-add --ledger <folder> --item task:<id> --state <state> --source lead` (To do `open`, Plan and Build `working`, Ready for review `review`). Pushed, Merged and Done are never written with `--source lead`: record them with `ledger-git --from <git-check json file>` (real git rows) or with `--source person` (their words, `--ref` where they typed them, and `--typed-at <time>` when it differs from now). A fact is data, never an approval or a go; a lead or session claim of pushed, merged or done only reads `reported, not verified`. An item that ended stays ended: a later lower fact is shown as `later`, and only the person reopens it.
 
 ## The push rule
 
@@ -45,7 +46,7 @@ Run it on the exact commit that will be pushed.
 - With Spec Harness, the tester, verifier and reviewer gates passed on this commit.
 - The diff holds only this task's change: no stray files, no secrets, no personal paths.
 - The PR text is written, with a Summary and an Evidence part, and each claim in it matches the evidence.
-- The evidence is one Before/After image for a change people can see, or the test output for one they cannot.
+- Record the actual PR destination, the source of that choice (the existing PR, the repository's delivery rules or the person's explicit choice), and the full base and head commit IDs in the packet. Use the same pair for the diff. For a visible change, combine a real run of the pinned base and a real run of the pinned head into one Before/After image. For other changes, record test output on the head. If the destination is unresolved, keep the row in Build. If the destination or either revision changes, check the comparison again before marking it ready.
 - The branch name and the commit messages follow the repository's rules.
 - The branch review in `03-Resources/Procedures/branch-security-review.md` is complete on the exact base and head; use native `/security-review` when available. A new skill, hook or config file under `.claude/`, `.agents/` or `hooks/` also passed the `security-check` skill.
 

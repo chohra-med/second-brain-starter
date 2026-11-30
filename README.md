@@ -9,7 +9,7 @@ A free, plain-Markdown foundation for keeping facts, decisions, progress and nex
 [![license](https://img.shields.io/github/license/chohra-med/second-brain-starter.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chohra-med/second-brain-starter.svg?style=social)](https://github.com/chohra-med/second-brain-starter/stargazers)
 
-Created by [**Malik Chohra**](https://getwireai.com?utm_source=github&utm_medium=readme&utm_campaign=creator) · [Code Meet AI newsletter](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=newsletter)
+Created by [**Malik Chohra**](https://malikchohra.com/start?utm_source=github&utm_medium=readme&utm_campaign=hub) · [Code Meet AI newsletter](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=newsletter)
 
 Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_source=github&utm_medium=readme&utm_campaign=sponsor) and [CasaInnov](https://casainnov.com?utm_source=github&utm_medium=readme&utm_campaign=sponsor)
 
@@ -44,6 +44,18 @@ Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_sou
 The assistant opens a setup page on your computer. Pick an answer for each item, or press Do what you recommend, add a comment where you want, then copy your answers and paste them into the chat. The assistant shows the full setup plan with every text it will save, and you approve that exact plan with one yes. Then it checks the result and opens your Home page. You never type a command: the assistant runs them, and the [setup page skill](.agents/skills/second-brain-setup-page/SKILL.md) says how. Keep the source copy separate from your project. The starter needs Node.js 22 or newer and has no production dependencies.
 
 Ordinary web chat cannot do this setup. Your client and your operating system still control file access and permission prompts.
+
+### How the assistant asks you things
+
+When several decisions, drafts or setup questions wait for you, ask for an answer page. You pick or type, then the answer goes back to the assistant:
+
+| Your tool | What you do |
+|---|---|
+| It can publish a Claude artifact page, and you say yes to storing your answers on claude.ai (experimental: not yet confirmed on a live page) | Press **Send**, then tell the assistant to read your answers if it has not reacted. **Copy answers** stays on the page. |
+| It cannot, or you say no | Open the local page, press **Copy answers** and paste the text into the chat. |
+| No page can be opened | Reply to the numbered questions in the chat. |
+
+The [answer-page skill](template/shared-skills/answer-page/SKILL.md) holds the rules. An answer picks among the listed choices; a push, a send, a payment or a delete still needs a yes you type.
 
 <br>
 
@@ -93,12 +105,12 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `Home.md` | The dashboard. It points to the next useful action. |
 | Numbered folders, `00-Meta` to `05-Daily` | Rules, projects, areas, resources, archives and daily notes. Each record has one home. |
 | [Keeping it clean](template/00-Meta/README.md) | Eight plain rules for where files go, how tasks look and when to review. |
-| Skills | The starter ships thirty shared skills. The initializer installs them as thirty local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). |
+| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships thirty-two shared skills. The initializer installs them as thirty-two local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). |
 | Connect | Registers one repository you name with the workspace, one at a time. |
 | Safety | Plan first. Typed approval for a folder that already has files. A new or empty folder takes a plain yes. Rollback for each receipt. Verify for the managed files. Private files ignored by git. |
 
 <details>
-<summary><strong>The thirty skills, and the optional ones</strong></summary>
+<summary><strong>The thirty-two skills, and the optional ones</strong></summary>
 
 <br>
 
@@ -134,6 +146,8 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `session-sync` | Lets several sessions of one piece of work tell each other when they finish, fail or ask, in small files. A hook script writes the event with no model call, the lead session sleeps until there is news, and a doctor shows why a report never arrived. It makes no network call, and you apply the hook settings yourself. |
 | `second-brain-guide` | Explains what the starter is, how to read the installed version, how to update an older install and how to confirm that a fix landed. It only reads until you approve an update. |
 | `lead-session` | The `/lead-session` command: makes the current session the lead of several worker sessions. It proposes the workers, opens them after your one yes, wakes only on news and updates your list or board from a short digest. It builds on `session-sync`. |
+| `agent-portability` | Checks that Claude Code, Codex, Gemini CLI, Antigravity, Cursor, OpenCode, Hermes Agent and Copilot CLI can each load your skills, commands and rules, and writes the small command files two of them need. The check only reads; the sync shows its plan first, writes only with `--apply`, never overwrites a file it did not write and changes nothing in your home folder. |
+| `answer-page` | Puts the questions that wait for you on one page: choices with a recommendation, a note box, and what is waiting, sent or done. It is a local page with a Copy answers button, or, after your yes, a published Claude artifact page with a Send button (experimental: not yet confirmed on a live page). With no page, it asks in the chat. A page answer never approves a push, a send or a delete. |
 
 **Optional: `api-anything`.** It turns a website that has no API into calls your client can make directly, by driving an outside command that the starter does not bundle. `init` does not install it: the skill tells your client to fetch that command with `npx` from its project's default branch, and the command's `login` step can import cookies from your everyday browser. v1.8.0, v1.9.0 and v1.10.0 did install it, and an upgrade from one of those versions leaves it in place: the plan lists its four files as `DEPRECATED`, the upgrade deletes nothing, and your client still loads the skill. To remove it, delete `.claude/skills/api-anything/` and `.agents/skills/api-anything/` in your workspace. To add it, read `template/optional-skills/api-anything/SKILL.md` in the starter copy, then copy that folder into `.claude/skills/` and `.agents/skills/` in your workspace. `verify` and `upgrade` do not manage a skill you add by hand, or one an upgrade left in place. See [ATTRIBUTION.md](ATTRIBUTION.md).
 
@@ -157,6 +171,21 @@ Recorded on a live page built with the skill ([casainnov.com/second-brain](https
 <br>
 
 > **Need the learning layer too?** Start free here. **[Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_source=github&utm_medium=readme&utm_campaign=builder-ai-os)** is the optional paid version. It adds prepared diagnostics, worked sessions and a controlled learning ratchet that records approved improvements in the changelog. [Free foundation and Builder AI OS](docs/free-and-builder-ai-os.md) sets the two side by side.
+
+<br>
+
+## One job path: publish one article
+
+A long list of skill names gives no first step. This path uses four skills, in this order, from idea to record. Use it in an installed workspace and name your project when you ask.
+
+| Step | Say this to your assistant | Skill | What you have afterwards |
+|---|---|---|---|
+| 1 | Capture this article idea in my project. | [`second-brain-capture`](template/shared-skills/second-brain-capture/SKILL.md) | One roadmap row with an owner, the proof needed for done and a next action. |
+| 2 | Grill me on this article. | [`grill-me`](template/shared-skills/grill-me/SKILL.md) | The unclear points settled, one question at a time, with each answer written down. |
+| 3 | Check this document before I publish it. | [`writing-check`](template/shared-skills/writing-check/SKILL.md) | Scores, each claim with its source or marked unchecked, and two rewrites on a local page. |
+| 4 | The article is published at this link. Close it in my project. | [`second-brain-close`](template/shared-skills/second-brain-close/SKILL.md) | A progress entry, and a roadmap status that matches the evidence. |
+
+You write the draft between steps 2 and 3, with or without the assistant. After step 3 you pick a version and publish it yourself. Skip step 2 when your idea is clear and your notes agree. Step 3 runs `humanizer` for you.
 
 <br>
 
@@ -204,5 +233,8 @@ To remove the starter, first keep any Markdown files you want to retain. Then de
 - [Connect a repository](docs/connect-a-repository.md): one repository at a time.
 - [First loop and projects](docs/first-loop-and-projects.md): your first project, the working loop and a second project.
 - [Free foundation and Builder AI OS](docs/free-and-builder-ai-os.md): the free starter next to the optional paid layer.
+- [Check your workspace](docs/check-your-workspace.md): what the four checks read, what they never do, how to start each and their exit codes.
+- [Learning](learning/README.md): working code from the author's own setup, one folder per entry; the starter installs nothing from it.
+- [More from Malik](https://malikchohra.com?utm_source=github&utm_medium=readme&utm_campaign=hub): articles, skills and free resources.
 - [Other agent tools](docs/other-agent-tools.md): what Codex, Gemini CLI, Antigravity, Cursor, OpenCode, Hermes Agent and Copilot CLI find as installed, and the one setting some of them need.
 - [ONBOARDING.md](ONBOARDING.md), [UPGRADING.md](UPGRADING.md), [CHANGELOG.md](CHANGELOG.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [ATTRIBUTION.md](ATTRIBUTION.md).

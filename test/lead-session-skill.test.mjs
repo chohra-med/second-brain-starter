@@ -44,7 +44,9 @@ test('the seven steps are present, in order, each with a Check', () => {
   assert.match(step('Open'), /\[the brief\]\(assets\/brief\.md\)/);
   assert.match(step('Arm'), /`follow`/);
   assert.match(step('Arm'), /`wait`/);
-  assert.match(step('On each wake'), /has moved your cursor/);
+  assert.match(step('On each wake'), /has not moved your cursor/);
+  assert.match(step('On each wake'), /`sync ack --me <your name> --token/, 'the wake does not move the cursor: the lead acks after it handled the digest');
+  assert.match(step('On each wake'), /resolved --key <key> --ref <where the answer is>/);
   assert.doesNotMatch(step('On each wake'), /`inbox`/, 'the wake already moved the cursor, so no second read');
   assert.match(step('Open'), /script path that `init` printed/);
   assert.match(step('Close'), /`close`/);
@@ -56,6 +58,8 @@ test('the seven steps are present, in order, each with a Check', () => {
   assert.match(step('Resume'), /D10 OK/);
   assert.match(step('Resume'), /add `--session <that id>`/, 'the printed id is used when the session start printed one');
   assert.match(step('Open'), /D4 WARN.*hooks are not applied/, 'the lead passes the hooks line to each worker when doctor gives a D4 WARN');
+  assert.match(step('Open'), /`sync register --me <your name> --name <worker> --dir/, 'the lead registers each worker');
+  assert.match(step('Open'), /the worker has no duty and joins nothing, though `join` stays an option the person can type/);
 });
 
 test('the lead is told the full script path, to stay small, and the script is not called by a relative path', () => {
@@ -102,4 +106,27 @@ test('the folder passes the security check without a BLOCK and its best-practice
   assert.ok([0, 3].includes(result.status), `exit ${result.status}: ${result.stdout.slice(0, 500)}`);
   const report = JSON.parse(result.stdout);
   assert.equal(report.bestPractices.verdict, 'PASS', JSON.stringify(report.bestPractices.findings));
+});
+
+test('an interrupted worker hands off its last verified state and accounts for shared resources', () => {
+  const brief = read('assets/brief.md');
+  for (const step of ['last verified step', 'pending checks', 'next action', 'release only resources you own', 'interactive prompt']) {
+    assert.ok(brief.includes(step), step);
+  }
+  const lead = read('SKILL.md');
+  for (const step of ['confirm the old worker stopped', 'ownership is unknown', 'unrelated work']) {
+    assert.ok(lead.includes(step), step);
+  }
+});
+
+test('SKILL.md has a Tier B section: no hooks, no Monitor and no session id variable outside Claude Code; the post line and a foreground wait instead', () => {
+  const text = read('SKILL.md');
+  const section = text.split('## Tier B tools')[1].split('\n## ')[0];
+  assert.match(section, /Codex, or any tool without turn-end hooks|Hooks, Monitor and `CLAUDE_CODE_SESSION_ID` are Claude Code specific/);
+  assert.match(section, /Tier B/);
+  assert.match(section, /last action of every turn is `post/);
+  assert.match(section, /in the foreground, never in the background/);
+  assert.match(section, /--session <id>/);
+  assert.match(text, /Claude Code's Monitor; other tools have none/);
+  for (const step of text.split('\n').filter((line) => /^\d\. .*`wait`.*as a background command/.test(line))) assert.match(step, /Tier B: in the foreground/, step.slice(0, 40));
 });
