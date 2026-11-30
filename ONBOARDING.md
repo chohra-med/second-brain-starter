@@ -52,9 +52,19 @@ Run `node ./bin/second-brain.mjs init --target ABSOLUTE_TARGET --apply EXACT_PLA
 
 Report the initializer receipt ID and the verification result. A stale digest, changed target, conflict, or failed verification stops the route. Do not work around a failure with `--force`; it does not exist in V1.
 
+After a successful verification, setup is not finished. Do not end the reply here: start stage 8 in the same reply.
+
 ## 8. Draft records and hand off
 
-After successful verification, open or point the user to the installed `Home.md` and follow `03-Resources/Procedures/first-use.md` inside that target. That installed procedure owns missing-only questions, the exact personalization approval, the first useful artifact, its check, close and new-chat continuation. Mark unknown facts as unknown. Do not draft or overwrite records before the approval gate of the way the user chooses. Home lists three ways to start, from fastest to fullest: quick start, init and complete init. Their procedures are in `03-Resources/Procedures/`.
+Start the setup questions in the same reply as the verification result. Say in one sentence that the files are installed and the questions come next.
+
+If the person already answered the setup page, its answers are applied as that skill says; do not ask them again, and follow the next step they picked there. Otherwise ask only what is still `Unknown`, with the first way that works. The person may say stop at any point.
+
+1. **A page on claude.ai**, when your tool can publish a Claude artifact page: follow the installed `.agents/skills/answer-page/SKILL.md` with the questions of `03-Resources/Procedures/init.md`. It publishes only after the person's yes that their answers are stored there. Ask question 5 (what must never be touched or shared) in the chat, not on a published page.
+2. **A local page:** the setup page of this starter copy (`.agents/skills/second-brain-setup-page/SKILL.md`, from its step 2). The workspace now exists: do not plan or run `init` again, whatever that page says about the folder; list only the records its answers write, and wait for a typed yes.
+3. **The chat:** the five questions of `init.md`, one at a time.
+
+Then open or point the user to the installed `Home.md` and follow `03-Resources/Procedures/first-use.md` inside that target. That installed procedure owns missing-only questions, the exact personalization approval, the first useful artifact, its check, close and new-chat continuation. Mark unknown facts as unknown. Do not draft or overwrite records before the approval gate of the way the user chooses. Home lists three ways to start, from fastest to fullest: quick start, init and complete init. Their procedures are in `03-Resources/Procedures/`.
 
 On repeated or interrupted setup, inspect the receipt and current installed state, verify, then fill only actual gaps through the same first-use owner. Do not replay completed writes or claim authenticated client discovery or universal client compatibility without separate observed evidence.
 

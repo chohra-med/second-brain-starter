@@ -45,6 +45,18 @@ The assistant opens a setup page on your computer. Pick an answer for each item,
 
 Ordinary web chat cannot do this setup. Your client and your operating system still control file access and permission prompts.
 
+### How the assistant asks you things
+
+When several decisions, drafts or setup questions wait for you, ask for an answer page. You pick or type, then the answer goes back to the assistant:
+
+| Your tool | What you do |
+|---|---|
+| It can publish a Claude artifact page, and you say yes to storing your answers on claude.ai (experimental: not yet confirmed on a live page) | Press **Send**, then tell the assistant to read your answers if it has not reacted. **Copy answers** stays on the page. |
+| It cannot, or you say no | Open the local page, press **Copy answers** and paste the text into the chat. |
+| No page can be opened | Reply to the numbered questions in the chat. |
+
+The [answer-page skill](template/shared-skills/answer-page/SKILL.md) holds the rules. An answer picks among the listed choices; a push, a send, a payment or a delete still needs a yes you type.
+
 <br>
 
 <details>
@@ -93,12 +105,12 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `Home.md` | The dashboard. It points to the next useful action. |
 | Numbered folders, `00-Meta` to `05-Daily` | Rules, projects, areas, resources, archives and daily notes. Each record has one home. |
 | [Keeping it clean](template/00-Meta/README.md) | Eight plain rules for where files go, how tasks look and when to review. |
-| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships thirty-one shared skills. The initializer installs them as thirty-one local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). |
+| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships thirty-two shared skills. The initializer installs them as thirty-two local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). |
 | Connect | Registers one repository you name with the workspace, one at a time. |
 | Safety | Plan first. Typed approval for a folder that already has files. A new or empty folder takes a plain yes. Rollback for each receipt. Verify for the managed files. Private files ignored by git. |
 
 <details>
-<summary><strong>The thirty-one skills, and the optional ones</strong></summary>
+<summary><strong>The thirty-two skills, and the optional ones</strong></summary>
 
 <br>
 
@@ -135,6 +147,7 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `second-brain-guide` | Explains what the starter is, how to read the installed version, how to update an older install and how to confirm that a fix landed. It only reads until you approve an update. |
 | `lead-session` | The `/lead-session` command: makes the current session the lead of several worker sessions. It proposes the workers, opens them after your one yes, wakes only on news and updates your list or board from a short digest. It builds on `session-sync`. |
 | `agent-portability` | Checks that Claude Code, Codex, Gemini CLI, Antigravity, Cursor, OpenCode, Hermes Agent and Copilot CLI can each load your skills, commands and rules, and writes the small command files two of them need. The check only reads; the sync shows its plan first, writes only with `--apply`, never overwrites a file it did not write and changes nothing in your home folder. |
+| `answer-page` | Puts the questions that wait for you on one page: choices with a recommendation, a note box, and what is waiting, sent or done. It is a local page with a Copy answers button, or, after your yes, a published Claude artifact page with a Send button (experimental: not yet confirmed on a live page). With no page, it asks in the chat. A page answer never approves a push, a send or a delete. |
 
 **Optional: `api-anything`.** It turns a website that has no API into calls your client can make directly, by driving an outside command that the starter does not bundle. `init` does not install it: the skill tells your client to fetch that command with `npx` from its project's default branch, and the command's `login` step can import cookies from your everyday browser. v1.8.0, v1.9.0 and v1.10.0 did install it, and an upgrade from one of those versions leaves it in place: the plan lists its four files as `DEPRECATED`, the upgrade deletes nothing, and your client still loads the skill. To remove it, delete `.claude/skills/api-anything/` and `.agents/skills/api-anything/` in your workspace. To add it, read `template/optional-skills/api-anything/SKILL.md` in the starter copy, then copy that folder into `.claude/skills/` and `.agents/skills/` in your workspace. `verify` and `upgrade` do not manage a skill you add by hand, or one an upgrade left in place. See [ATTRIBUTION.md](ATTRIBUTION.md).
 

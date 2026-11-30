@@ -35,7 +35,7 @@ Read each one before you add it. They live in your own files, so the starter nev
       - "/path/to/your/workspace/.agents/skills"
   ```
 
-- **Codex.** It lists skills within a budget: 2% of the context window, or 8,000 characters when the window is unknown. The starter's thirty-one skills alone list more than 8,000 characters of names and descriptions, so on Codex add this budget setting in `~/.codex/config.toml` (review it first; the installer writes none of it):
+- **Codex.** It lists skills within a budget: 2% of the context window, or 8,000 characters when the window is unknown. The starter's thirty-two skills alone list more than 8,000 characters of names and descriptions, so on Codex add this budget setting in `~/.codex/config.toml` (review it first; the installer writes none of it):
 
   ```toml
   [skills]

@@ -44,7 +44,7 @@
     {
       "source": "template/00-Meta/AGENTS.md",
       "destination": "00-Meta/AGENTS.md",
-      "sha256": "123d73e9712e45b5120fd6ace250b76509b7d7b61e129c96163826609e4c03b4",
+      "sha256": "2e22c0360f5f2e1f80e49b0e2e3bc1aa30a26245d792a6fa54d733f6ee2d8e29",
       "mergeKind": "managed-file"
     },
     {
@@ -68,7 +68,7 @@
     {
       "source": "template/privacy-gitignore.txt",
       "destination": ".gitignore",
-      "sha256": "f6982b52e31d8895c9c3ff4b4b2ef0c17245738ba7d9ecefb5fb1f016c44da14",
+      "sha256": "11732305acbf174ec58d8c66d94e4a99bfdafca6e5fe7b76d1eb8f69a71beac4",
       "mergeKind": "managed-block"
     },
     {
@@ -278,7 +278,7 @@
     {
       "source": "template/03-Resources/Procedures/first-use.md",
       "destination": "03-Resources/Procedures/first-use.md",
-      "sha256": "b362a7f09c5b09a307c7ef218a988567c890dbc2614fa4cc7e91af684a95c071",
+      "sha256": "ea50c10933ea22314f0027ffb8a29ae5ffd106e30086ada77bdcf38d7a759a85",
       "mergeKind": "managed-file"
     },
     {
@@ -320,7 +320,7 @@
     {
       "source": "template/03-Resources/Procedures/init.md",
       "destination": "03-Resources/Procedures/init.md",
-      "sha256": "93f0c8b48d83c82a9dadb8b9f25c23ebdf87d0b76cba8a394351df0054f261ec",
+      "sha256": "e4142f352c286f3a05f71d6b80db3b4f38594d3fcdd2470a2e774daf9ec4a992",
       "mergeKind": "managed-file"
     },
     {
@@ -1263,6 +1263,54 @@
       "source": "template/shared-skills/agent-portability/tools.mjs",
       "destination": ".claude/skills/agent-portability/tools.mjs",
       "sha256": "c405b858f8ccca886a2475e0e77c25940a03b2f24de0b82eab85c729732ac0fe",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/SKILL.md",
+      "destination": ".agents/skills/answer-page/SKILL.md",
+      "sha256": "5a5c9f6bdf00dabdc69ee14abfb11cabe6b116ad891ec62a413a72e518814ca0",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/SKILL.md",
+      "destination": ".claude/skills/answer-page/SKILL.md",
+      "sha256": "5a5c9f6bdf00dabdc69ee14abfb11cabe6b116ad891ec62a413a72e518814ca0",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/assets/page.css",
+      "destination": ".agents/skills/answer-page/assets/page.css",
+      "sha256": "8f6148af1ff86c148c925e1b47b930905163caca023a55115a8065f1f892e5bf",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/assets/page.css",
+      "destination": ".claude/skills/answer-page/assets/page.css",
+      "sha256": "8f6148af1ff86c148c925e1b47b930905163caca023a55115a8065f1f892e5bf",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/assets/page.js",
+      "destination": ".agents/skills/answer-page/assets/page.js",
+      "sha256": "e8e8b6ac69d04c3d251770f53796daa4421379d5f9ff4e9f04723a5890977358",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/assets/page.js",
+      "destination": ".claude/skills/answer-page/assets/page.js",
+      "sha256": "e8e8b6ac69d04c3d251770f53796daa4421379d5f9ff4e9f04723a5890977358",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/page.mjs",
+      "destination": ".agents/skills/answer-page/page.mjs",
+      "sha256": "49fcdd3425f7c49269a0b007ba2ddd68f6f1d597d20e857ec52b544809c4a0e3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/answer-page/page.mjs",
+      "destination": ".claude/skills/answer-page/page.mjs",
+      "sha256": "49fcdd3425f7c49269a0b007ba2ddd68f6f1d597d20e857ec52b544809c4a0e3",
       "mergeKind": "managed-file"
     }
   ]
