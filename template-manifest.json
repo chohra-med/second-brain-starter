@@ -1204,6 +1204,66 @@
       "destination": ".claude/skills/session-sync/state.mjs",
       "sha256": "b9147cf3c12837c8c27284d3ceeced53c67659ae06cca7455908fe0f1a62946d",
       "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/SKILL.md",
+      "destination": ".agents/skills/agent-portability/SKILL.md",
+      "sha256": "4c1ee3898b3d70631fe796e513bea56184e238f05a0146dc665092328e4f26b6",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/SKILL.md",
+      "destination": ".claude/skills/agent-portability/SKILL.md",
+      "sha256": "4c1ee3898b3d70631fe796e513bea56184e238f05a0146dc665092328e4f26b6",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/check.mjs",
+      "destination": ".agents/skills/agent-portability/check.mjs",
+      "sha256": "f56fefd8ab4c44468390ffb57afeb8fa053c405cc49aefcc7e6f8a57f5945c12",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/check.mjs",
+      "destination": ".claude/skills/agent-portability/check.mjs",
+      "sha256": "f56fefd8ab4c44468390ffb57afeb8fa053c405cc49aefcc7e6f8a57f5945c12",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/lib.mjs",
+      "destination": ".agents/skills/agent-portability/lib.mjs",
+      "sha256": "fb2603054c7ee874ed872840cf5c6f77ffb7cd1202060bd39f781786ef01c6b0",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/lib.mjs",
+      "destination": ".claude/skills/agent-portability/lib.mjs",
+      "sha256": "fb2603054c7ee874ed872840cf5c6f77ffb7cd1202060bd39f781786ef01c6b0",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/sync.mjs",
+      "destination": ".agents/skills/agent-portability/sync.mjs",
+      "sha256": "bb02f97e2e53c9dc524530b1fc34dd837ff2c317862109d34d2c577b7b28037f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/sync.mjs",
+      "destination": ".claude/skills/agent-portability/sync.mjs",
+      "sha256": "bb02f97e2e53c9dc524530b1fc34dd837ff2c317862109d34d2c577b7b28037f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/tools.mjs",
+      "destination": ".agents/skills/agent-portability/tools.mjs",
+      "sha256": "c405b858f8ccca886a2475e0e77c25940a03b2f24de0b82eab85c729732ac0fe",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/agent-portability/tools.mjs",
+      "destination": ".claude/skills/agent-portability/tools.mjs",
+      "sha256": "c405b858f8ccca886a2475e0e77c25940a03b2f24de0b82eab85c729732ac0fe",
+      "mergeKind": "managed-file"
     }
   ]
 }
