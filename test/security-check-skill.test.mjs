@@ -864,7 +864,7 @@ test('PRIVACY.md says what the security check reads and writes, which scripts th
     assert.equal(privacy.includes(stale), false, `PRIVACY.md still says: ${stale}`);
   }
   for (const script of ['`check.mjs`', '`sync.mjs`', '`contrast.mjs`', 'usage dashboard script']) assert.ok(privacy.includes(script), script);
-  assert.ok(privacy.includes('six shipped scripts can read files outside the workspace'));
+  assert.ok(privacy.includes('seven shipped scripts can read files outside the workspace'));
 });
 
 test('the skill is registered: both manifest entries per file carry the file SHA-256, and the allowlist lists each file', () => {

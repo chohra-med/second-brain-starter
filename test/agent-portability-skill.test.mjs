@@ -402,7 +402,7 @@ test('PRIVACY.md and the docs say what the two scripts read and write', () => {
   for (const phrase of ['`check.mjs`', '`sync.mjs`', 'The installer never runs', 'writes nothing', 'only with `--apply`', '`.gemini/commands/`', '`.opencode/commands/`', 'never overwrites a file it did not write', 'never writes `.gemini/settings.json`', 'nothing in your home folder', '`--include-user`', 'make no network call and start no program']) {
     assert.ok(paragraph.includes(phrase), `the Agent portability paragraph is missing: ${phrase}`);
   }
-  assert.ok(privacy.includes('six shipped scripts can read files outside the workspace'));
+  assert.ok(privacy.includes('seven shipped scripts can read files outside the workspace'));
   const docs = readFileSync(path.join(sourceRoot, 'docs', 'other-agent-tools.md'), 'utf8');
   assert.ok(docs.includes('`agent-portability`') && docs.includes('test/agent-portability-skill.test.mjs'));
 });

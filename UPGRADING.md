@@ -4,6 +4,8 @@
 
 `session-sync` changes how a lead reads events. Its `inbox`, `wait` and `follow` commands no longer move your read cursor. A digest ends with `ack: <token>`, and the cursor moves only when you run the `ack` command with your name and that token, after you handled the events (the exact line is in the commands table of the `session-sync` skill). A lead that never acknowledges sees the same events again (`not yet acked: N`), and a new `wait` wakes on them at once. If you wrote your own lead instructions or a monitor around `session-sync`, add that step before it re-arms. A hook copy you pinned earlier still writes every event; after the update, read the change, then pin the copy again.
 
+The new `answer-page` skill is added under `.agents/skills/` and `.claude/skills/`, with updates to `00-Meta/AGENTS.md`, the `.gitignore` privacy block and the procedures `first-use` and `init`. A file you edited is kept or merged as the plan shows. Measured on a scratch workspace made by `init` from the source before this change (no edits): the `upgrade` plan reads `Summary: 8 CREATE, 4 MANAGED-UPDATE, 202 IDENTICAL`. To remove the skill, delete its two folders; the next `upgrade` plan lists their files as `CREATE` again, and applying it brings them back.
+
 ## Upgrading to v1.12.0
 
 This version adds eight shared skills and updates files and skills that you already have: the measured plan below counts them. It deletes nothing.

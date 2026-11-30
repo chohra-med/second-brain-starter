@@ -6,6 +6,10 @@ Use this only for the selected project folders. Do not scan the broader vault, p
 
 To read this workspace's template version, update it from an older version, or confirm that a fix landed, use the `second-brain-guide` skill (`.agents/skills/second-brain-guide/SKILL.md`). The version is `templateVersion` in `.second-brain/installed-state.json`. The update command is in the starter source copy, not in this workspace: ask the person for that folder, and fetch nothing without their yes.
 
+## Asking on a page
+
+When two or more decisions, drafts or setup questions wait for the person, use the `answer-page` skill (`.agents/skills/answer-page/SKILL.md`) instead of a long list in the chat: one page with choices, a recommendation, a note box and what is waiting, sent or done. It publishes a page on claude.ai only after the person's yes; without that, or in a tool that cannot publish one, it is a local file or plain chat questions. A page answer is never an approval of a push, send, publication, payment, delete or install.
+
 ## Selecting projects
 
 Selection is explicit and may name one project, several, or `all`. `all` means every row of the [project index](../01-Projects/Index.md) and nothing outside it. Never infer the selection from a previous task.
