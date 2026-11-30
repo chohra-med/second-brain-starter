@@ -31,6 +31,7 @@
 - `session-sync`: `wait` and `follow` clear their deadline timer when they finish. `test/session-sync-skill.test.mjs` checks it.
 - `template-manifest.json` and `FILE-ALLOWLIST.txt` carry the new file and the changed hashes.
 - `session-sync`, review fixes: `doctor` D12 asks to delete files beside the hook script only when that script is a pinned copy (it has its hash file); before, a hook that ran a whole skill folder outside the workspace was told to delete `state.mjs`, `doctor.mjs` and `durable.mjs`. `PRIVACY.md`, `HOW-IT-WORKS.md` and `SKILL.md` now say that a worker the lead registered is recorded without a `join`, by its session label or its folder, and that a folder match also catches any other session working there. `HOW-IT-WORKS.md` section 10 no longer says Windows is covered by a stub test only. `test/state.test.mjs` checks D12.
+- Adds [docs/check-your-workspace.md](docs/check-your-workspace.md): what `security-check`, `skill-sync`, `writing-check` and `design-check` read, what they never do, how to start each and their exit codes, each claim quoted from the skill's own `SKILL.md`. The README says in one sentence that the workspace can check itself and links the page and `learning/`.
 
 ## v1.12.0 (2026-11-19)
 
