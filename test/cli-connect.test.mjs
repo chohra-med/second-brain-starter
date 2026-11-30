@@ -1567,6 +1567,12 @@ test('connect --register-only leaves an existing repository (CLAUDE.md and custo
   assert.match(applied.stdout, /^Status: registered \(register-only; repository untouched\)$/m);
   assert.deepEqual(await inventory(w.repo), repoBefore, 'repository remained byte-identical with zero added files');
 
+  const record = await readFile(rel(w.hub, '01-Projects/repo/Connection.md'), 'utf8');
+  assert.match(record, /^- Status: registered only \(--register-only\)\. Nothing was written into the repository\.$/m);
+  assert.doesNotMatch(record, /STAGED/);
+  const checked = await runCli(['verify', '--target', w.hub]);
+  assert.match(checked.stdout, /REGISTERED \(now: no harness files found\)/);
+
   const receipt = appliedReceipt(applied.stdout);
   assert.ok(receipt);
   const rolledBack = await runCli(['rollback', '--target', w.hub, '--receipt', receipt]);

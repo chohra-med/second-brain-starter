@@ -85,7 +85,7 @@ function help() {
 Usage:
   second-brain init --target /absolute/path [--apply PLAN_DIGEST]
   second-brain upgrade --target /absolute/path [--apply PLAN_DIGEST | --proposal PATH]
-  second-brain connect --target /absolute/path --repo /absolute/repository [--name NAME] [--apply PLAN_DIGEST]
+  second-brain connect --target /absolute/path --repo /absolute/repository [--name NAME] [--register-only] [--apply PLAN_DIGEST]
   second-brain verify --target /absolute/path [--records | --adopt PATH ... [--apply PLAN_DIGEST]]
   second-brain rollback --target /absolute/path --receipt RECEIPT_ID
   second-brain workspace-plan --parent /absolute/folder [--list-projects]
