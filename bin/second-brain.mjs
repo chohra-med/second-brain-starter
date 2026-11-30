@@ -106,6 +106,7 @@ version, under its own plan digest and receipt. verify --records only reads:
 it reports roadmap tables, status words and record sizes, and changes nothing.
 
 connect stages Spec Harness into the named repository and registers it here; it never runs git. Files it creates are uncommitted; your team decides whether they go in by pull request.
+With --register-only, connect registers the repository here and writes nothing into it.
 Run one connect at a time per workspace. Two at once are not supported: both can finish, and then only one connection is kept in the workspace records.
 workspace-plan reads one folder and writes nothing. It proposes <parent>/Second Brain and lists each direct child
 folder of the parent that holds a real .git folder, with a ready connect command for each. Symbolic links and
