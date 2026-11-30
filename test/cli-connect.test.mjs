@@ -1549,3 +1549,28 @@ test('a .git/config that is not a regular file refuses the connect with NON_REGU
   assert.match(refused.stdout, /^NON_REGULAR_FILE: Repository \.git\/config is not a regular file\./m);
   assert.deepEqual(await snapshot(w), before, 'nothing was written');
 });
+
+test('connect --register-only leaves an existing repository (CLAUDE.md and custom workflows) 100% untouched and rolls back cleanly', async (t) => {
+  const w = await workspace(t);
+  await writeFile(rel(w.repo, 'CLAUDE.md'), '# Existing project rules\nKeep untouched.\n');
+  await mkdir(rel(w.repo, '.claude/commands'), { recursive: true });
+  await writeFile(rel(w.repo, '.claude/commands/custom.md'), '# Custom command\n');
+  const repoBefore = await inventory(w.repo);
+
+  const planned = await runCli(connectArgs(w, ['--register-only']));
+  assert.equal(planned.code, undefined, planned.stdout + planned.stderr);
+  assert.match(planned.stdout, /^Repository writes: none \(register only\)$/m);
+  assert.match(planned.stdout, /--register-only/);
+
+  const applied = await runCli(connectArgs(w, ['--register-only', '--apply', planDigest(planned.stdout)]));
+  assert.equal(applied.code, undefined, applied.stdout + applied.stderr);
+  assert.match(applied.stdout, /^Status: registered \(register-only; repository untouched\)$/m);
+  assert.deepEqual(await inventory(w.repo), repoBefore, 'repository remained byte-identical with zero added files');
+
+  const receipt = appliedReceipt(applied.stdout);
+  assert.ok(receipt);
+  const rolledBack = await runCli(['rollback', '--target', w.hub, '--receipt', receipt]);
+  assert.equal(rolledBack.code, undefined, rolledBack.stdout + rolledBack.stderr);
+  assert.match(rolledBack.stdout, /The registration is removed\. The repository was not changed\./);
+  assert.deepEqual(await inventory(w.repo), repoBefore);
+});

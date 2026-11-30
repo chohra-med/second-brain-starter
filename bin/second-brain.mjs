@@ -66,12 +66,13 @@ function word(value) {
   return `'${text.replace(/'/g, "'\\''")}'`;
 }
 
-function cliCommand(subcommand, { target, repo, name, receipt, adopt, apply, proposal } = {}) {
+function cliCommand(subcommand, { target, repo, name, receipt, adopt, apply, proposal, registerOnly } = {}) {
   const parts = ['node', word(SCRIPT), subcommand];
   if (target !== undefined) parts.push('--target', word(target));
   for (const item of adopt ?? []) parts.push('--adopt', word(item));
   if (repo !== undefined) parts.push('--repo', word(repo));
   if (name !== undefined) parts.push('--name', word(name));
+  if (registerOnly) parts.push('--register-only');
   if (receipt !== undefined) parts.push('--receipt', word(receipt));
   if (apply !== undefined) parts.push('--apply', word(apply));
   if (proposal !== undefined) parts.push('--proposal', word(proposal));
@@ -352,7 +353,8 @@ function detectionLine(detection) {
 }
 
 // The reason a person reads never uses the engine's internal code word; the detection line carries it.
-function registerOnlyReason(detection) {
+function registerOnlyReason(detection, registerOnly = false) {
+  if (registerOnly) return '--register-only was passed, so connect registers the repository in the workspace and leaves all existing repository files (including CLAUDE.md and custom workflows) untouched.';
   if (detection.status === 'INITIALISED') return `the harness receipt ${HARNESS_RECEIPT} exists.`;
   return 'this repository already has Spec Harness files, so connect will only register it and will not write into it. If a teammate added the harness, that is expected. If /sdd commands do not work there, run /sdd init inside that repository.';
 }
@@ -365,7 +367,7 @@ function printConnectPlan(plan) {
     `Name: ${plan.name}`,
     detectionLine(plan.detection),
   ];
-  if (plan.detection.status === 'NONE') {
+  if (plan.stage === 'STAGED') {
     lines.push('Repository writes: harness files will be staged; files that already exist are kept as they are.');
     // One line on what the registration does in this plan. The merge line only when an entry is actually written.
     const registration = plan.entries.find((entry) => entry.kind === 'registration');
@@ -377,7 +379,7 @@ function printConnectPlan(plan) {
       lines.push('Hook registration: none. connect writes no edit guard entry and leaves .git/info/exclude alone. The registration line below says why.');
     }
   } else {
-    lines.push('Repository writes: none (register only)', `Reason: ${registerOnlyReason(plan.detection)}`);
+    lines.push('Repository writes: none (register only)', `Reason: ${registerOnlyReason(plan.detection, plan.registerOnly)}`);
   }
   for (const directory of plan.directories) {
     if (directory.status === 'CREATE') lines.push(`CREATE\t${directory.root}:${directory.destination}/\tundo=remove-created-directory`);
@@ -405,14 +407,14 @@ function printConnectPlan(plan) {
     output.write(plan.loaderBlock);
     output.write('The harness is not loaded by your client until you add that block.\n');
   }
-  if (plan.detection.status === 'NONE') {
+  if (plan.stage === 'STAGED') {
     output.write('Nothing is committed. These files are uncommitted in the repository; the team decides whether they go in by pull request.\n');
   } else {
     output.write('Nothing is committed: connect writes no repository files for this repository.\n');
   }
   output.write(`Harness: spec-harness ${plan.harness.harnessVersion} at ${plan.harness.commit}\n`);
   output.write(`Plan digest: ${plan.digest}\n`);
-  output.write(`Apply this exact plan with: ${cliCommand('connect', { target: plan.hub, repo: plan.repo, name: plan.name, apply: plan.digest })}\n`);
+  output.write(`Apply this exact plan with: ${cliCommand('connect', { target: plan.hub, repo: plan.repo, name: plan.name, registerOnly: plan.registerOnly, apply: plan.digest })}\n`);
 }
 
 // What to do about an edit guard connect did not register. When the hook itself was refused, the file at the hook
@@ -432,7 +434,9 @@ function registrationNextLines(plan, entry) {
 
 function printConnectHandoff(plan, receiptId) {
   const lines = [`Applied receipt: ${receiptId}`];
-  if (plan.detection.status === 'NONE') {
+  if (plan.registerOnly) {
+    lines.push('Status: registered (register-only; repository untouched)', 'Next: no repository file was written. Existing CLAUDE.md and custom workflows remain untouched.');
+  } else if (plan.detection.status === 'NONE') {
     lines.push(
       'Status: STAGED',
       `Next: open ${plan.repo} in your client and run /sdd init there. The repository is STAGED until ${HARNESS_RECEIPT} exists.`,
@@ -447,7 +451,7 @@ function printConnectHandoff(plan, receiptId) {
     if (entry.status === 'NOT-REGISTERED') lines.push(...registrationNextLines(plan, entry));
   }
   lines.push(`Record: ${path.join(plan.hub, '01-Projects', plan.name, 'Connection.md')}`);
-  if (plan.detection.status === 'NONE') {
+  if (plan.stage === 'STAGED') {
     lines.push('Nothing is committed: connect ran no git command. The files it created are uncommitted; your team decides whether they go in by pull request.');
   } else {
     lines.push('Nothing is committed: connect ran no git command and wrote no repository files.');
@@ -483,9 +487,9 @@ async function approvalForConnect(plan, suppliedDigest) {
   }
 }
 
-async function runConnect({ targetPath, repoPath, name, approvedDigest }) {
+async function runConnect({ targetPath, repoPath, name, registerOnly, approvedDigest }) {
   const payload = await source();
-  const plan = await planConnect({ ...payload, targetPath, repoPath, name });
+  const plan = await planConnect({ ...payload, targetPath, repoPath, name, registerOnly });
   printConnectPlan(plan);
   const { answer: approved, interrupted } = await approvalForConnect(plan, approvedDigest);
   // Ruling G: Ctrl-C and end of input exit 1; an empty answer prints the same line and exits 0, as init and upgrade do.
@@ -499,7 +503,7 @@ async function runConnect({ targetPath, repoPath, name, approvedDigest }) {
     return;
   }
   if (approved !== plan.digest) throw usageError('Plan digest did not match. No files were changed.', 'PLAN_DIGEST_MISMATCH');
-  const result = await applyConnect({ ...payload, targetPath, repoPath, name, approvedDigest: approved });
+  const result = await applyConnect({ ...payload, targetPath, repoPath, name, registerOnly, approvedDigest: approved });
   printConnectHandoff(result.plan, result.receiptId);
 }
 
