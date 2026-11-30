@@ -3,7 +3,7 @@
 //   node page.mjs build --data <questions.json> --out <page.html> [--target file|artifact]
 //   node page.mjs chat  --data <questions.json>
 //   node page.mjs read  --data <questions.json> [--file <pasted.txt> | --rows <rows.json>]   (default: standard input)
-// Only `build` writes, and only the --out file: a new file, or a page this script built before.
+// Only `build` writes, and only the --out file: a new file, or the same page as this script built it before.
 // Exit codes: 0 every open question answered, 3 usable but something to ask or read, 4 answers not usable, 2 usage or file error.
 import { createHash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
@@ -156,10 +156,20 @@ export function report(entries, spec) {
   return { page: spec.page, complete, answers, unanswered, comments, stale, ignored };
 }
 
-function writePage(out, html) {
+// Windows editors often start a text file with a byte order mark.
+const readText = (file) => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+
+// A page is replaced only when this script built it for the same page name.
+function builtHere(text, page) {
+  const lines = text.replace(/\r\n/g, '\n');
+  return (lines.startsWith('<!doctype html>') || lines.startsWith('<title>'))
+    && lines.includes(`${MARKER}\n<main id="app">`) && lines.includes(`<script type="application/json" id="page-data">{"page":"${page}",`);
+}
+
+function writePage(out, html, page) {
   let current = null;
   try { current = lstatSync(out); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-  if (current && (!current.isFile() || !readFileSync(out, 'utf8').includes(MARKER))) throw new Error(`${out} exists and is not a page this skill built; nothing written`);
+  if (current && (!current.isFile() || !builtHere(readFileSync(out, 'utf8'), page))) throw new Error(`${out} exists and is not this page as this skill built it; nothing written`);
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, html, current ? {} : { flag: 'wx' });
 }
@@ -174,7 +184,7 @@ function main(argv) {
     options[rest[at].slice(2)] = rest[at + 1];
   }
   if (!options.data) throw new Error('--data <questions.json> is required');
-  const spec = readSpec(JSON.parse(readFileSync(options.data, 'utf8')));
+  const spec = readSpec(JSON.parse(readText(options.data)));
   if (command === 'chat') {
     process.stdout.write(chatText(spec));
     return 0;
@@ -184,12 +194,12 @@ function main(argv) {
     if (target !== 'file' && target !== 'artifact') throw new Error('--target is file or artifact');
     if (!options.out?.endsWith('.html')) throw new Error('--out <page.html> is required');
     const out = path.resolve(options.out);
-    writePage(out, renderPage(spec, target));
+    writePage(out, renderPage(spec, target), spec.page);
     console.log(out);
     return 0;
   }
   if (options.file && options.rows) throw new Error('give --file or --rows, not both');
-  const source = readFileSync(options.rows ?? options.file ?? 0, 'utf8');
+  const source = readText(options.rows ?? options.file ?? 0);
   try {
     let entries;
     if (options.rows) {

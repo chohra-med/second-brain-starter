@@ -320,7 +320,7 @@
     {
       "source": "template/03-Resources/Procedures/init.md",
       "destination": "03-Resources/Procedures/init.md",
-      "sha256": "e4142f352c286f3a05f71d6b80db3b4f38594d3fcdd2470a2e774daf9ec4a992",
+      "sha256": "e93ea157fee979da40c53bf685e4be263975a484c6de6c04f64d25dcf761a41c",
       "mergeKind": "managed-file"
     },
     {
@@ -1292,25 +1292,25 @@
     {
       "source": "template/shared-skills/answer-page/assets/page.js",
       "destination": ".agents/skills/answer-page/assets/page.js",
-      "sha256": "e8e8b6ac69d04c3d251770f53796daa4421379d5f9ff4e9f04723a5890977358",
+      "sha256": "aa1f52a8f7f32bcd9c255ac6d4d6c4bbc3303d12ba9c667838800217f49e3ce2",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/answer-page/assets/page.js",
       "destination": ".claude/skills/answer-page/assets/page.js",
-      "sha256": "e8e8b6ac69d04c3d251770f53796daa4421379d5f9ff4e9f04723a5890977358",
+      "sha256": "aa1f52a8f7f32bcd9c255ac6d4d6c4bbc3303d12ba9c667838800217f49e3ce2",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/answer-page/page.mjs",
       "destination": ".agents/skills/answer-page/page.mjs",
-      "sha256": "49fcdd3425f7c49269a0b007ba2ddd68f6f1d597d20e857ec52b544809c4a0e3",
+      "sha256": "beb3675c72c03cf453209bfb56e9b34194632efba1daadfc58ef679cfc240583",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/answer-page/page.mjs",
       "destination": ".claude/skills/answer-page/page.mjs",
-      "sha256": "49fcdd3425f7c49269a0b007ba2ddd68f6f1d597d20e857ec52b544809c4a0e3",
+      "sha256": "beb3675c72c03cf453209bfb56e9b34194632efba1daadfc58ef679cfc240583",
       "mergeKind": "managed-file"
     }
   ]

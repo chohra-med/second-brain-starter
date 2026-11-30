@@ -321,3 +321,40 @@ test('the skill and the setup routes keep the consent, approval and fallback rul
   assert.ok(read('template/privacy-gitignore.txt').includes('**/local/answer-page/\n'));
   assert.equal(typeof chatText(spec()), 'string');
 });
+
+test('published page: a cleared answer replaces the saved row, and a reload never brings it back', async () => {
+  const host = runtime();
+  const page = browser(spec(), { claude: host.claude });
+  await page.settle();
+  page.type('first-result', 'Ship it');
+  await page.press('send');
+  const sentRow = host.saved.get('answers/week-plan--first-result');
+  page.type('first-result', '');
+  assert.equal(page.states()[1], 'Cleared, not sent yet');
+  assert.equal(page.byId('send').disabled, false);
+
+  const reloaded = browser(spec(), { claude: runtime({ rows: [sentRow] }).claude, stored: page.store.get('answer-page:week-plan') });
+  await reloaded.settle();
+  assert.equal(reloaded.byId('note-first-result').value, '', 'the saved row does not undo the clearing');
+
+  await page.press('send');
+  const row = host.saved.get('answers/week-plan--first-result');
+  assert.deepEqual([row.choice, row.note], ['', '']);
+  assert.ok(report([row], spec()).unanswered.includes('first-result'));
+  assert.equal(page.states()[1], 'Waiting for you');
+  assert.equal(page.byId('send').disabled, true);
+});
+
+test('build replaces only the same page it built, and a byte order mark is accepted', () => {
+  const dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'answer-page-own-')));
+  writeFileSync(path.join(dir, 'questions.json'), `\uFEFF${JSON.stringify(questions())}`);
+  const out = path.join(dir, 'page.html');
+  assert.equal(run(dir, ['build', '--data', 'questions.json', '--out', out]).status, 0);
+  assert.equal(run(dir, ['build', '--data', 'questions.json', '--out', out]).status, 0);
+  const quoting = path.join(dir, 'doc.html');
+  writeFileSync(quoting, `<p>notes</p>\n${MARKER}\n`);
+  assert.equal(run(dir, ['build', '--data', 'questions.json', '--out', quoting]).status, 2);
+  writeFileSync(path.join(dir, 'other.json'), JSON.stringify({ ...questions(), page: 'another-page' }));
+  assert.equal(run(dir, ['build', '--data', 'other.json', '--out', out]).status, 2);
+  assert.ok(read('template/03-Resources/Procedures/init.md').includes('Ask question 5 in the chat, never on a published page.'));
+});

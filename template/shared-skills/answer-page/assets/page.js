@@ -20,7 +20,13 @@
   function filled(saved) { return saved.choice !== '' || saved.note.trim() !== ''; }
   function fingerprint(saved) { return JSON.stringify([saved.choice, saved.note.trim()]); }
   function answered() { return open.filter(function (item) { return filled(entry(item)); }); }
-  function unsent() { return answered().filter(function (item) { return entry(item).sent !== fingerprint(entry(item)); }); }
+  // An answer that was sent and then changed or cleared still has to reach the saved row.
+  function unsent() {
+    return open.filter(function (item) {
+      var saved = entry(item);
+      return saved.sent ? saved.sent !== fingerprint(saved) : filled(saved);
+    });
+  }
   function block(items) {
     var lines = items.map(function (item) {
       var saved = entry(item);
@@ -64,6 +70,8 @@
       var saved = entry(item);
       var label = 'Waiting for you';
       if (!filled(saved)) waiting += 1;
+      if (!filled(saved) && saved.sent && saved.sent !== fingerprint(saved)) label = 'Cleared, not sent yet';
+      else if (!filled(saved)) label = 'Waiting for you';
       else if (saved.sent === fingerprint(saved)) label = 'Sent';
       else if (saved.copied === fingerprint(saved)) label = 'Copied: paste it into your chat';
       else label = 'Answered, not sent yet';
@@ -199,7 +207,7 @@
         var saved = entry(items[i]);
         var sent = fingerprint(saved);
         await db.doc('answers/' + data.page + '--' + items[i].id).set({ page: data.page, item: items[i].id, rev: saved.rev, choice: saved.choice, note: saved.note.trim(), sentAt: new Date().toISOString() });
-        saved.sent = sent;
+        saved.sent = filled(saved) || fingerprint(saved) !== sent ? sent : '';
         keep();
       }
     } catch (error) {
@@ -226,7 +234,8 @@
         if (row.page !== data.page || row.item !== item.id || row.rev !== item.rev) return;
         if (typeof row.choice !== 'string' || typeof row.note !== 'string') return;
         var saved = entry(item);
-        if (filled(saved)) {
+        // Something typed or cleared here wins over the saved row.
+        if (filled(saved) || saved.sent) {
           if (fingerprint(saved) === fingerprint(row)) saved.sent = fingerprint(saved);
           return;
         }
