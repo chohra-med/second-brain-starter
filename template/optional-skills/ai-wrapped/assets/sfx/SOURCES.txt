@@ -1,0 +1,4 @@
+Sounds for the AI Wrapped reel. All files are CC0-1.0 (public domain), by Kenney (kenney.nl).
+whoosh/card-slide-1.ogg, card-slide-2.ogg, tick/chips-stack-1..6.ogg: Casino Audio, https://kenney.nl/assets/casino-audio
+pop/click1.ogg, click2.ogg: UI Audio, https://kenney.nl/assets/ui-audio
+No music is included. Bring your own bed with --music and use only music you have the right to use.

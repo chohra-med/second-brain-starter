@@ -1,0 +1,13 @@
+{
+  "currency": "USD",
+  "unit": "per month",
+  "asOf": "2026-12-04",
+  "note": "Subscription list prices, each read from the provider's own page on the row's date, before tax. Used only by the card 'If you paid per token'. A plan missing here shows as plan price unknown and its tool is left out of the comparison. The logs name a plan, never what was charged: discounts, tax, annual billing and plan changes inside a month are not modelled, and every calendar month with token logs counts as one full month paid.",
+  "plans": {
+    "claude:pro":     {"name": "Claude Pro",     "perMonth": 20,  "source": "https://claude.com/pricing", "read": "2026-12-04"},
+    "claude:max_5x":  {"name": "Claude Max 5x",  "perMonth": 100, "source": "https://claude.com/pricing", "read": "2026-12-04"},
+    "claude:max_20x": {"name": "Claude Max 20x", "perMonth": 200, "source": "https://claude.com/pricing", "read": "2026-12-04"},
+    "codex:pro":      {"name": "ChatGPT Pro",    "perMonth": 200, "source": "https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro", "read": "2026-12-04", "assumed": "ChatGPT Pro has three tiers ($100, $200, $500 a month) and the logs only say \"pro\": $200 is assumed"},
+    "codex:free":     {"name": "ChatGPT Free",   "perMonth": 0,   "source": "plan_type in the logs", "read": "2026-12-04"}
+  }
+}
