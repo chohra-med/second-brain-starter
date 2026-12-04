@@ -23,11 +23,11 @@ Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_sou
 
 Every new chat starts blank. You explain the project again. The chat grows, contradicts the document you wrote last week, fills its context and starts making things up. Open a new chat and you paste everything back in.
 
-AI is a car, not magic. Nobody hands you the keys and a licence: you learn to drive it, and the good cars already ship with the mirror and the seat belt that other drivers' mistakes paid for. This starter is that mirror and that seat belt, for your files.
+AI is a car. Nobody hands you a licence with the keys: you learn to drive it, and the good cars already ship with the mirror and the seat belt that other drivers' mistakes paid for. This starter is that mirror and that seat belt, for your files.
 
 ## Get AI Wrapped in two commands
 
-AI Wrapped reads the usage logs your AI tools already keep on your machine and shows your year with them: sessions, tokens and an estimate at list prices, not a bill. It is also the fastest way to see what a skill in this starter feels like.
+AI Wrapped reads the usage logs your AI tools already keep on your machine and shows your year with them: sessions, tokens and a cost estimate at list prices that nobody will invoice. It is also the fastest way to see what a skill in this starter feels like.
 
 ```sh
 git clone https://github.com/chohra-med/second-brain-starter.git
