@@ -1,0 +1,250 @@
+{
+  "currency": "USD",
+  "unit": "per million tokens",
+  "asOf": "2026-12-04",
+  "source": "List prices for pay-per-token API use. Each row names the provider page it was read from and the date. Check a row against that page before you rely on it, and add a row for any model you want priced. A model with no row shows as price unknown.",
+  "note": "Cache write is 1.25 times input for 5 minutes and 2 times input for 1 hour. Haiku 5.5 prices are for prompts up to 100,000 tokens; larger prompts cost more and this file does not model that. Rows for OpenAI and Google models and, since 2026-12-04, for the older Anthropic models that Claude Code's day totals name (January to July). Each row is read from the provider's own price page on the row's date. Standard tier, short-context rate. OpenAI charges double input and 1.5 times output above 272,000 input tokens and this file does not model that, so long prompts are underestimated. Neither provider lists a cache write price, so cache writes are priced as fresh input. A model missing here and in the main table shows as price unknown and is left out of the estimate.",
+  "effortSuffixes": [
+    "-xhigh",
+    "-high",
+    "-medium",
+    "-low",
+    "-minimal"
+  ],
+  "anthropicRows": "Copied from the maintainer's own table dated 2026-11-22. Check them against https://platform.claude.com/docs/en/about-claude/pricing .",
+  "models": {
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "cacheRead": 0.2,
+      "cacheWrite5m": 5,
+      "cacheWrite1h": 8
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4
+    },
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "cacheRead": 0.01,
+      "cacheWrite5m": 0.125,
+      "cacheWrite1h": 0.2
+    },
+    "claude-fable-5-1": {
+      "input": 10,
+      "output": 50,
+      "cacheRead": 0.25,
+      "cacheWrite5m": 12.5,
+      "cacheWrite1h": 20
+    },
+    "claude-fable-5-2": {
+      "input": 8,
+      "output": 40,
+      "cacheRead": 0.2,
+      "cacheWrite5m": 10,
+      "cacheWrite1h": 16
+    },
+    "gpt-6-luna": {
+      "input": 0.1,
+      "output": 0.5,
+      "cacheRead": 0.01,
+      "cacheWrite5m": 0.1,
+      "cacheWrite1h": 0.1,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gpt-6.1-sol": {
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 2,
+      "cacheWrite1h": 2,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gpt-5.6-sol": {
+      "input": 5,
+      "output": 30,
+      "cacheRead": 0.5,
+      "cacheWrite5m": 5,
+      "cacheWrite1h": 5,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gpt-5.6-terra": {
+      "input": 2,
+      "output": 12,
+      "cacheRead": 0.2,
+      "cacheWrite5m": 2,
+      "cacheWrite1h": 2,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gpt-5.6-luna": {
+      "input": 0.2,
+      "output": 1.2,
+      "cacheRead": 0.02,
+      "cacheWrite5m": 0.2,
+      "cacheWrite1h": 0.2,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gpt-6-astra": {
+      "input": 10,
+      "output": 50,
+      "cacheRead": 1,
+      "cacheWrite5m": 10,
+      "cacheWrite1h": 10,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gpt-6-sol": {
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.2,
+      "cacheWrite5m": 2,
+      "cacheWrite1h": 2,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gemini-4-neon": {
+      "input": 3,
+      "output": 15,
+      "cacheRead": 0.15,
+      "cacheWrite5m": 3,
+      "cacheWrite1h": 3,
+      "source": "https://aistudio.google.com/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "gemini-4-hydrogen": {
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.075,
+      "cacheWrite5m": 1.5,
+      "cacheWrite1h": 1.5,
+      "source": "https://aistudio.google.com/docs/pricing",
+      "read": "2026-12-03"
+    },
+    "claude-fable-5": {
+      "input": 10,
+      "output": 50,
+      "cacheRead": 1,
+      "cacheWrite5m": 12.5,
+      "cacheWrite1h": 20,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-opus-5": {
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.5,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-opus-4-8": {
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.5,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-opus-4-7": {
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.5,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-opus-4-6": {
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.5,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-opus-4-5": {
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.5,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-opus-4-5-20251101": {
+      "input": 5,
+      "output": 25,
+      "cacheRead": 0.5,
+      "cacheWrite5m": 6.25,
+      "cacheWrite1h": 10,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-sonnet-5": {
+      "input": 2,
+      "output": 10,
+      "cacheRead": 0.2,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-sonnet-4-6": {
+      "input": 3,
+      "output": 15,
+      "cacheRead": 0.3,
+      "cacheWrite5m": 3.75,
+      "cacheWrite1h": 6,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-sonnet-4-5": {
+      "input": 3,
+      "output": 15,
+      "cacheRead": 0.3,
+      "cacheWrite5m": 3.75,
+      "cacheWrite1h": 6,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-sonnet-4-5-20250929": {
+      "input": 3,
+      "output": 15,
+      "cacheRead": 0.3,
+      "cacheWrite5m": 3.75,
+      "cacheWrite1h": 6,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-haiku-4-5": {
+      "input": 1,
+      "output": 5,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 1.25,
+      "cacheWrite1h": 2,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    },
+    "claude-haiku-4-5-20251001": {
+      "input": 1,
+      "output": 5,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 1.25,
+      "cacheWrite1h": 2,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-04"
+    }
+  }
+}

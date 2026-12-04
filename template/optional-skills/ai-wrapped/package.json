@@ -1,0 +1,16 @@
+{
+  "name": "ai-wrapped",
+  "version": "0.3.0",
+  "description": "Your year with AI coding tools as a 9:16 reel and a scroll page, built from the logs on your own machine.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "bin": { "ai-wrapped": "scripts/cli.mjs" },
+  "scripts": {
+    "reel": "node scripts/reel.mjs",
+    "reel:demo": "node scripts/reel.mjs --sample",
+    "wrapped": "node scripts/build.mjs",
+    "demo": "node scripts/build.mjs --sample"
+  }
+}

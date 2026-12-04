@@ -1,0 +1,71 @@
+/* AI Wrapped reel: a fixed 1080x1920 stage. Text sits on the safe axis (x 90 to 890, above y 1260). Two fonts only. */
+:root{--bg:#0E1210;--ink:#F0F0EE;--cream:#ECE5D5;--muted:#A3ADA6;--mint:#7FC9A0;--pink:#FF8AD0;--lemon:#FFE53B;--sky:#7ADAFF;--lilac:#B9A2FF;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;background:var(--bg);overflow:hidden;transform-origin:0 0}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#text{position:absolute;inset:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.tag{position:absolute;right:190px;top:56px;font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);background:var(--bg);border:2px solid var(--cream);padding:6px 14px;border-radius:999px}
+#over{position:absolute;inset:0;font-family:var(--sans);pointer-events:none}
+/* the colour block of a section: full frame, in the section's colour, with faint map lines; it carries the card */
+#block{position:absolute;inset:0;display:none;background-color:var(--mint);background-image:repeating-radial-gradient(ellipse 120% 70% at 78% 88%,transparent 0 62px,rgba(14,18,16,.15) 62px 65px);will-change:transform}
+.cardhost{display:none;position:absolute;left:-50px;top:-108px;width:1080px;height:1920px;transform-origin:50% 50%;border-radius:54px;overflow:hidden;background:var(--bg);box-shadow:0 40px 110px rgba(14,18,16,.45);color:var(--ink)}
+.brand{position:absolute;left:90px;top:1206px;font-weight:800;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.beat{position:absolute;left:90px;top:190px;width:800px;--a:var(--mint)}
+.beat>*{opacity:0;will-change:opacity,transform}
+.label{font-weight:800;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap}
+.label i{font-style:normal;color:var(--ink);margin-right:18px}
+.big{font-family:var(--sans);font-weight:900;line-height:.9;margin:16px 0 0;color:var(--a);white-space:nowrap;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.big small{font-size:.42em;margin-left:.1em;letter-spacing:-.02em}
+.line{font-family:var(--serif);font-size:50px;line-height:1.1;margin:18px 0 0;color:var(--ink);text-wrap:balance}
+.note{font-weight:500;font-size:26px;line-height:1.3;margin:10px 0 0;color:var(--muted)}
+.chart{margin:30px 0 0;position:relative}
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:4px;height:84px}
+.bars span{flex:1;min-width:2px;background:var(--a);opacity:.34;border-radius:3px 3px 0 0;transform-origin:50% 100%}
+.bars span.peak{opacity:1}
+.ticks{position:relative;height:30px;margin-top:8px;font-weight:800;font-size:24px;color:var(--muted)}
+.ticks b{position:absolute;transform:translateX(-50%);font-weight:800}
+.ticks b.peak{color:var(--ink)}
+/* rows */
+.rows{display:grid;grid-template-columns:auto 1fr auto;column-gap:20px;row-gap:12px;align-items:center;font-weight:800;font-size:28px}
+.rows .n{color:var(--ink);white-space:nowrap}
+.rows .t{color:var(--muted);text-align:right;white-space:nowrap}
+.rows .b{height:16px;border-radius:8px;background:rgba(240,240,238,.1);overflow:hidden}
+.rows .b u{display:block;height:100%;background:var(--a);border-radius:8px;transform-origin:0 50%}
+/* dots */
+.dots{display:flex;flex-wrap:wrap;gap:7px;max-height:96px;overflow:hidden}
+.dots span{width:13px;height:13px;border-radius:50%;background:var(--a)}
+/* track */
+.track{height:20px;border-radius:10px;background:rgba(240,240,238,.1);position:relative;margin-top:74px}
+.track u{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--a);transform-origin:0 50%}
+.track em{position:absolute;top:-10px;bottom:-10px;width:4px;border-radius:2px;background:var(--ink)}
+.track s{position:absolute;top:-44px;transform:translateX(-50%);text-decoration:none;font-weight:800;font-size:22px;color:var(--muted);white-space:nowrap}
+.track s.end{right:0;left:auto;transform:none}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tiles div{background:rgba(240,240,238,.07);border-radius:18px;padding:12px 14px 14px}
+.tiles b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;color:var(--a);white-space:nowrap}
+.tiles span{display:block;margin-top:4px;font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* opening: the title in the middle of the frame, on the safe axis (x 490), on top of the big brain */
+.open{position:absolute;left:90px;width:800px;top:585px;text-align:center}
+.open .t{margin:0;font-family:var(--sans);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.04em;color:var(--ink);text-shadow:0 0 44px var(--bg),0 0 14px var(--bg)}
+.open .t span{display:block;width:max-content;margin:0 auto;opacity:0;white-space:nowrap;will-change:transform,opacity}
+.open .t span.y{color:var(--lemon)}
+.open .sub{font-family:var(--serif);font-size:44px;line-height:1.1;margin:30px 0 0;color:var(--ink);opacity:0;text-shadow:0 0 24px var(--bg)}
+/* a year of days in one chart: no gaps between bars, a day with no token counts has no bar */
+.bars.dense{gap:0}
+.bars.dense span{min-width:0;border-radius:1px 1px 0 0;opacity:.5}
+/* which months the number covers: 12 small cells and one line of small type */
+.cov{display:flex;align-items:center;gap:16px;margin:22px 0 0;font-weight:500;font-size:22px;line-height:1.25;color:var(--muted);width:max-content;max-width:800px;background:rgba(14,18,16,.78);border-radius:10px;padding:6px 12px 6px 0}
+.cov .cs{display:flex;gap:4px;flex:none}
+.cov .cs i{width:24px;height:28px;border-radius:5px;font-style:normal;font-weight:800;font-size:16px;line-height:28px;text-align:center;color:var(--bg);background:var(--a)}
+.cov .cs i.c1{opacity:.45}
+.cov .cs i.c0{background:none;color:var(--muted);box-shadow:inset 0 0 0 2px var(--muted);opacity:.75}
+/* the closing ask: one line, the keyword large in the accent colour, centred on the safe axis (x 490) */
+.beat.ask{top:250px;text-align:center}
+.beat.ask .label{white-space:normal}
+.beat.ask .lead{font-family:var(--serif);font-size:96px;line-height:1;margin:40px 0 0;color:var(--ink)}
+.beat.ask .big{margin:6px auto 0;width:max-content}
+.beat.ask .line{font-size:96px;line-height:1;margin:10px 0 0}
