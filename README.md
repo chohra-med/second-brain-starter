@@ -2,9 +2,11 @@
 
 <h1><img src="docs/images/hero.svg" alt="Second Brain Starter: a memory your AI can continue" width="100%"></h1>
 
-**A workspace that connects your repositories to a memory your AI can continue.**
+**Your AI forgets everything, every chat. Give it a second brain.**
 
-A free, plain-Markdown foundation for keeping facts, decisions, progress and next work available across Claude Code or Codex sessions.
+A free, plain-Markdown workspace that keeps your facts, decisions, progress and next work where your AI reads them first, in Claude Code or Codex.
+
+**Came from the AI Wrapped reel?** Get the skill in two commands, [jump to it](#get-ai-wrapped-in-two-commands).
 
 [![license](https://img.shields.io/github/license/chohra-med/second-brain-starter.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chohra-med/second-brain-starter.svg?style=social)](https://github.com/chohra-med/second-brain-starter/stargazers)
@@ -16,6 +18,70 @@ Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_sou
 </div>
 
 ---
+
+## The problem, short
+
+Every new chat starts blank. You explain the project again. The chat grows, contradicts the document you wrote last week, fills its context and starts making things up. Open a new chat and you paste everything back in.
+
+AI is a car. Nobody hands you a licence with the keys: you learn to drive it, and the good cars already ship with the mirror and the seat belt that other drivers' mistakes paid for. This starter is that mirror and that seat belt, for your files.
+
+## Get AI Wrapped in two commands
+
+AI Wrapped reads the usage logs your AI tools already keep on your machine and shows your year with them: sessions, tokens and a cost estimate at list prices that nobody will invoice. It is also the fastest way to see what a skill in this starter feels like.
+
+```sh
+git clone https://github.com/chohra-med/second-brain-starter.git
+cp -r second-brain-starter/template/optional-skills/ai-wrapped ~/.claude/skills/
+```
+
+Then open Claude Code and say `Run AI Wrapped`. The renderer needs Node 18 or newer, ffmpeg and Python Playwright; the [skill folder](https://github.com/chohra-med/second-brain-starter/tree/main/template/optional-skills/ai-wrapped) lists the steps and has a sample reel made from invented data. It keeps counts only, on your computer. No prompt text.
+
+**One next step:** liked it? [Set up the whole second brain](#start) (clone is already done), or [subscribe to the newsletter](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=wrapped) for the next skill.
+
+## Why you need a second brain
+
+Each row is a problem you will meet, what fixes it, and where the fix ships. **Starter** is this free repository. **Builder AI OS** is the paid layer on top.
+
+| The problem | What fixes it | Ships in |
+|---|---|---|
+| Chats pile up logs and documents that contradict each other, so you re-explain everything | One home per record, plain Markdown, and a context skill that loads only the bounded context of one project ([`second-brain-context`](template/shared-skills/second-brain-context/SKILL.md)) | Starter |
+| The context fills, the AI starts to invent, and a new chat means pasting it all back | A [handover](template/shared-skills/handover/SKILL.md) note with only the essentials, and [end-session](template/shared-skills/end-session/SKILL.md) to write down what was done and what is left. You trigger them; nothing fires by itself at a percentage | Starter |
+| A fresh second brain is confusing: how to set it up, how it stays clean as it grows | Guided setup that drafts first and writes nothing until you approve the exact plan, then [eight plain rules](template/00-Meta/README.md) and `verify` | Starter. Builder AI OS adds prepared setup and diagnostics |
+| Your voice and brand drift between projects | `Brand.md` and voice DNA templates, checked by [`writing-check`](template/shared-skills/writing-check/SKILL.md) and [`design-check`](template/shared-skills/design-check/SKILL.md) | Starter |
+| AI text sounds like AI | `writing-check` runs the bundled `humanizer` on your text before it goes to people | Starter |
+| New skills appear daily and one of them may be malware | [`security-check`](template/shared-skills/security-check/SKILL.md) reads a skill, plugin, MCP config or hook folder before you install it. [`skill-sync`](template/shared-skills/skill-sync/SKILL.md) reports on the ones you have | Starter |
+| The AI repeats the same mistake | [`harness-session`](template/shared-skills/harness-session/SKILL.md) traces each correction you made to the rule that should have prevented it and fixes that rule after your yes | Starter. Builder AI OS adds the controlled learning ratchet with changelog history |
+| A pile of tasks and no way to see progress or answer in one go | `Home.md` dashboard, the [answer page](template/shared-skills/answer-page/SKILL.md) (choices, a recommendation, a note box) and the [factory](template/shared-skills/factory/SKILL.md) board | Starter |
+| Writing code with AI needs a process, not hope | [Spec Harness](vendor/spec-harness/README.md) is bundled: a router sizes each ticket, a planner plans, fresh contexts test and review. `connect` stages it into a repository you name | Starter |
+| You inherit tools and projects you do not want touched | `connect` registers one repository you name and `--register-only` keeps its own setup as it is | Starter |
+| Where do I even start learning this? | [Day 1, day 7, day 14](#day-1-day-7-and-day-14) and [one job path](#one-job-path-publish-one-article) | Starter. Builder AI OS adds worked sessions and the failure clinic |
+
+**Not claimed here, because this repository does not ship it:** an automatic handover at 60% of the context, a safety net of pre-hooks that blocks the AI from touching keys, API-first tooling in place of MCP, and a built-in Obsidian graph. [`api-anything`](template/optional-skills/api-anything/SKILL.md) (optional) turns a site into direct API calls, and `security-check` reads hook folders, but neither is that guarantee.
+
+## The path: free first, upgrade later
+
+| Step | What | Cost |
+|---|---|---|
+| 1 | Read [Code Meet AI](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=ladder): the "Using AI, properly" series. Subscribe to get the next one | Free |
+| 2 | Use the Second Brain Starter, this repository. Start with [Start](#start) below | Free, MIT |
+| 2b | Stuck? Ask for a free setup call. It is a free user-test conversation, offered to newsletter readers by [replying to the newsletter](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=setup-call). It is not support, and nothing is installed for you | Free |
+| 3 | Move to **[Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_source=github&utm_medium=readme&utm_campaign=builder-ai-os)** when you want the prepared layer on top | Paid, founding price on the Gumroad page |
+
+### Starter or Builder AI OS
+
+| | Second Brain Starter | Builder AI OS |
+|---|---|---|
+| For | One workspace and the repositories you connect to it | Builders who want the prepared layer on top of the same foundation |
+| Licence and price | MIT, free | Paid on Gumroad. Currently a beta build, tested in Codex CLI only |
+| Setup | Guided setup page, `init`, `verify`, `rollback`, `connect` | Prepared setup and ownership diagnostics |
+| Skills | Thirty-two shared skills, listed below | More skills and adapters for Claude, Codex and Hermes |
+| Learning | The recorded-correction procedure and `harness-session` | Controlled learning ratchet: approved improvements are recorded in the changelog |
+| Practice | Day 1, 7 and 14 plan | Worked sessions and a failure clinic |
+| Updates | Community source updates | Paid product updates and private repository access |
+| Support | None | No support calls, no installation service, no hosted service |
+
+The longer side-by-side is in [Free foundation and Builder AI OS](docs/free-and-builder-ai-os.md). Start free: nothing in the Starter needs the paid layer.
+
 
 ## Start
 
@@ -171,8 +237,6 @@ Recorded on a live page built with the skill ([casainnov.com/second-brain](https
 </details>
 
 <br>
-
-> **Need the learning layer too?** Start free here. **[Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_source=github&utm_medium=readme&utm_campaign=builder-ai-os)** is the optional paid version. It adds prepared diagnostics, worked sessions and a controlled learning ratchet that records approved improvements in the changelog. [Free foundation and Builder AI OS](docs/free-and-builder-ai-os.md) sets the two side by side.
 
 <br>
 
