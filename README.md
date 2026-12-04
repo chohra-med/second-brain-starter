@@ -31,10 +31,10 @@ AI Wrapped reads the usage logs your AI tools already keep on your machine and s
 
 ```sh
 git clone https://github.com/chohra-med/second-brain-starter.git
-cp -r second-brain-starter/template/shared-skills/ai-wrapped ~/.claude/skills/
+cp -r second-brain-starter/template/optional-skills/ai-wrapped ~/.claude/skills/
 ```
 
-Then open Claude Code and say `Run AI Wrapped`. The skill lives at [`template/shared-skills/ai-wrapped/SKILL.md`](https://github.com/chohra-med/second-brain-starter/blob/main/template/shared-skills/ai-wrapped/SKILL.md). It reads counts only, on your computer. No prompt text.
+Then open Claude Code and say `Run AI Wrapped`. The renderer needs Node 18 or newer, ffmpeg and Python Playwright; the [skill folder](https://github.com/chohra-med/second-brain-starter/tree/main/template/optional-skills/ai-wrapped) lists the steps and has a sample reel made from invented data. It keeps counts only, on your computer. No prompt text.
 
 **One next step:** liked it? [Set up the whole second brain](#start) (clone is already done), or [subscribe to the newsletter](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=wrapped) for the next skill.
 
