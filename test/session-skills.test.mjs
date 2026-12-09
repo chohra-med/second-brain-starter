@@ -134,3 +134,45 @@ test('positive control: each planted fault is caught', async () => {
   assert.ok((await harnessProblems(harness.replace('E. Preference', 'E. Taste'))).includes('has no cause row: E. Preference'));
   assert.ok((await harnessProblems(`${harness}—`)).includes('contains an em dash'));
 });
+
+// The two signs and the resume rules: each skill names the idle sign, and the procedure carries the rules the skills point to.
+test('the two handover skills name the idle sign, and the procedure carries the resume rules', async () => {
+  for (const skill of ['next-session', 'handover']) {
+    assert.ok((await read(`template/shared-skills/${skill}/SKILL.md`)).includes('sat idle for 60 minutes or more'), `${skill} names the idle sign`);
+    assert.ok((await read(`template/shared-skills/${skill}/SKILL.md`)).includes('has passed the context limit'), `${skill} names the context sign`);
+  }
+  const procedure = await read(`${PROCEDURES}/handover.md`);
+  assert.ok(procedure.includes('## Resume or start fresh') && procedure.includes('add a model flag when resuming') && procedure.includes('narrow reads'), 'the procedure carries the resume rules');
+  assert.ok(procedure.includes('sat idle for 60 minutes or more') && procedure.includes('rewrites its whole cache') && procedure.includes('Read the note, then only its Read first paths'), 'the procedure carries the two signs, the cache reason and the read-the-note step');
+});
+
+// A session that starts outside the workspace loads the rules of its own folder, so the paste line must name the workspace rules.
+function handoffProblems(text) {
+  const problems = [];
+  const block = text.split('## The hand-off block')[1]?.split('\n## ')[0] ?? '';
+  if (!block.includes('outside this workspace')) problems.push('the hand-off block does not cover a start outside the workspace');
+  if (!block.includes('Read "<full absolute path of the workspace AGENTS.md>" and "<full absolute path of the note>"')) problems.push('no paste line names the workspace AGENTS.md before the note');
+  return problems;
+}
+
+// An agreement on how the work is done goes into the project record before the note is written.
+function agreementProblems(text) {
+  const step = text.split('## Steps')[1]?.split('\n')?.find((line) => line.startsWith('2. ')) ?? '';
+  return step.includes('`Decisions.md`') ? [] : ['step 2 does not send an agreement to the project Decisions.md'];
+}
+
+test('handover: the paste line names the workspace AGENTS.md for a start outside the workspace, and rejects a block with the note alone', async () => {
+  const text = await read(`${PROCEDURES}/handover.md`);
+  assert.deepEqual(handoffProblems(text), []);
+  const paragraph = text.split('\n').find((line) => line.startsWith('When the new session starts in a folder outside this workspace'));
+  assert.ok(paragraph && paragraph.includes('so without this the workspace gates and skills are not loaded there'));
+  const noteOnly = text.replace(paragraph, '');
+  assert.deepEqual(handoffProblems(noteOnly), ['the hand-off block does not cover a start outside the workspace', 'no paste line names the workspace AGENTS.md before the note']);
+});
+
+test('handover: step 2 sends an agreed way of working to Decisions.md first, and rejects a step 2 without it', async () => {
+  const text = await read(`${PROCEDURES}/handover.md`);
+  assert.deepEqual(agreementProblems(text), []);
+  assert.ok(text.includes('A note is read once; the next tool reads the project record.'));
+  assert.deepEqual(agreementProblems(text.replace(/ If this chat agreed how a kind of work is done[^\n]*/, '')), ['step 2 does not send an agreement to the project Decisions.md']);
+});

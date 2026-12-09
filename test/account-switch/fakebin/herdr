@@ -1,0 +1,27 @@
+#!/bin/bash
+# Test stand-in for `herdr`, used only by run-tests.sh. It simulates one pane, P1.
+# State in $FAKE_DIR/herdr/: pane.json (what `pane get` returns), screen.txt (what `pane read`
+# shows), session.pid and session.reg (the fake open Claude session), calls.log (every call).
+# `/exit` + Enter ends the fake session the way Claude does: the process ends, its registry
+# file goes, and the resume line appears. `pane run` runs the command line in the background.
+set -u
+H="$FAKE_DIR/herdr"
+printf '%s\n' "$*" >> "$H/calls.log"
+case "${1:-} ${2:-}" in
+  "pane get") cat "$H/pane.json" ;;
+  "pane read") cat "$H/screen.txt" 2>/dev/null ;;
+  "pane send-text") printf '%s' "${4:-}" > "$H/lasttext" ;;
+  "pane send-keys")
+    if [ "${4:-}" = "Enter" ] && [ "$(cat "$H/lasttext" 2>/dev/null)" = "/exit" ]; then
+      kill "$(cat "$H/session.pid")" 2>/dev/null
+      rm -f "$(cat "$H/session.reg")"
+      printf 'Resume this session with:\nclaude --resume %s\n' "$(cat "$H/session.id")" >> "$H/screen.txt"
+      sed -i '' 's/"agent":"claude","agent_status"/"agent":"","agent_status"/' "$H/pane.json"   # the shell is back
+      : > "$H/lasttext"
+    fi ;;
+  "pane run")
+    nohup bash -c "$4" >> "$H/run.out" 2>&1 < /dev/null &
+    sed -i '' 's/"agent":"","agent_status"/"agent":"claude","agent_status"/' "$H/pane.json"
+    ;;
+  *) echo "fake herdr: unsupported: $*" >&2; exit 1 ;;
+esac

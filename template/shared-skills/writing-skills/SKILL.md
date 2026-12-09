@@ -50,6 +50,14 @@ Do not write prices, version numbers, people's names or private paths into a ski
 
 Write numbered steps. Each step says three things: what to read, what to write, and what to check before the next step. A step with no check cannot be verified.
 
+## Let a script do the heavy reading
+
+When a skill has to read many files or long output, put a script beside `SKILL.md` that does the counting, searching or filtering and prints a short result: about 40 lines at most, with numbers and names instead of raw content. The step in `SKILL.md` gives the one command and says what a good result looks like.
+
+Everything a tool prints stays in the conversation and is paid for again on every later call. A result the script has already reduced is small and stays small.
+
+Rejected: a step that says "read every file in the folder", or one that prints a whole log and asks the assistant to find the line.
+
 ## A tiny complete example
 
 ```markdown
@@ -82,3 +90,4 @@ Check: the report lists every relative link in the file. Each broken link has a 
 8. There is a short example.
 9. The sentences are plain. There are no em dashes.
 10. In a fresh session, the assistant picks the skill for a matching request and skips it for a wrong one.
+11. A step that reads many files or long output runs a script that prints a short result.

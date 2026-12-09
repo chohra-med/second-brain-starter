@@ -302,6 +302,18 @@ function adapterItems(workspace, inv, adapters) {
     const trailing = lines.slice(8);
     const recognized = JSON.stringify(trailing) === JSON.stringify(approvedExtra) && lines[0] === '---' && lines[1] === `name: ${row.name}` && lines[2] === `description: ${row.description}` && lines[3] === '---' && lines[4] === '' && lines[5] === `# ${row.name}` && lines[6] === '' && lines[7] === required;
     if (!recognized) items.push(item('review', 'adapter-misdirected', row.name, `Adapter does not link to mapped owner ${row.owner}.`));
+    else if (owner) {
+      // The owner's one-line description is the text a tool that reads only the adapter folder chooses the skill by. Report a difference; never edit a skill.
+      let ownerText = '';
+      try { ownerText = readFileSync(path.join(workspace, row.owner), 'utf8'); } catch {}
+      const front = ownerText.split(/\r?\n/);
+      const close = front[0] === '---' ? front.indexOf('---', 1) : -1;
+      const line = close > 0 ? front.slice(1, close).find((entry) => entry.startsWith('description: ')) : undefined;
+      const ownerDescription = line === undefined ? '' : line.slice('description: '.length).trim();
+      if (ownerDescription && !/^["'>|]/.test(ownerDescription) && ownerDescription !== row.description) {
+        items.push(item('review', 'adapter-description-drift', row.name, `The mapped description differs from the owner's. Set line 3 of ${row.adapter} and the description of "${row.name}" in ${STATE}/${ADAPTERS} to the owner's text: ${ownerDescription}`));
+      }
+    }
   }
   return items;
 }

@@ -1,0 +1,366 @@
+{
+  "version": "2.3.0",
+  "tiers": {
+    "top": [
+      "opus",
+      "fable"
+    ],
+    "sonnet": [
+      "sonnet"
+    ],
+    "haiku": [
+      "haiku"
+    ]
+  },
+  "metrics": {
+    "bigResultTokens": 10000,
+    "bashResultTokens": 2000,
+    "contextLimitTokens": 150000,
+    "excessLimitsTokens": [
+      100000,
+      150000,
+      200000
+    ],
+    "bandEdgesTokens": [
+      50000,
+      100000,
+      150000,
+      200000,
+      300000
+    ],
+    "coldGapMinutes": 60,
+    "warmGapMinutes": 5,
+    "firstCallsPerSkillUse": 15,
+    "scheduledContextFloorTokens": 40000,
+    "workingActiveRatio": 0.25,
+    "shortWindowDays": 7,
+    "topRows": 20,
+    "stubToolNames": [
+      "authenticate",
+      "complete_authentication"
+    ],
+    "priceSensitivity": {
+      "midTierCacheReadAlt": 0.2
+    },
+    "scheduledContextFactor": 2,
+    "modelAliases": {
+      "opus": "claude-opus-5-5",
+      "sonnet": "claude-sonnet-5-5",
+      "haiku": "claude-haiku-5-5",
+      "fable": "claude-fable-5-2"
+    },
+    "ignoreServers": {
+      "prefixes": [
+        "ccd_"
+      ],
+      "names": [
+        "scheduled-tasks",
+        "terminal",
+        "plugin-authoring",
+        "mcp-registry",
+        "easel"
+      ],
+      "uuidNames": true
+    },
+    "gateTypeSuffixes": [
+      "tester",
+      "verifier",
+      "reviewer",
+      "merger",
+      "planner",
+      "router",
+      "implementer",
+      "goldfish",
+      "learner"
+    ],
+    "stageSuffixes": {
+      "plan": ["planner", "architect", "goldfish", "router"],
+      "implement": ["implementer"],
+      "review": ["reviewer", "verifier", "tester", "merger", "learner"]
+    },
+    "cacheBreakMinWriteTokens": 20000,
+    "cacheBreakMinWriteShare": 0.5
+  },
+  "rules": [
+    {
+      "id": "R01-top-tier-main",
+      "title": "Top-tier models do most of the main-thread work",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "topShare": 0.5
+      },
+      "huge": true,
+      "hugeReason": "Changes a default model.",
+      "safeToApply": false,
+      "priceCaveat": "The mid-tier cache-read price is from a bundled reference dated 2026-11-03 and is not confirmed against the live price page. The estimate also assumes the same number of tokens.",
+      "fix": "Use a mid-tier model as the default for main-thread work and keep a top-tier model for hard tasks only.",
+      "copyInstruction": "Set the default model for this project to the mid-tier model. Keep the top-tier model for tasks that need deep reasoning, and say so when you switch. Report the reason for each switch.",
+      "unpricedCaveat": "Some top-tier calls have no price on the list. The saving counts the priced ones only, so it is an underestimate of the same kind."
+    },
+    {
+      "id": "R02-context-excess",
+      "title": "Main-thread context goes far above the limit",
+      "enabled": true,
+      "savingKind": "measured",
+      "threshold": {
+        "costShare": 0.1
+      },
+      "huge": true,
+      "hugeReason": "Changes the context threshold rule.",
+      "safeToApply": false,
+      "fix": "Compact or start a new session before the main-thread context passes {limitTokens} tokens, the level where the excess cost starts.",
+      "copyInstruction": "Before the conversation context passes the configured limit, summarise the open work and start a fresh session with that summary. Keep the summary to the decisions and the next steps. Do not carry old tool output forward."
+    },
+    {
+      "id": "R03-start-context",
+      "title": "Each session starts with a large context",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "medianStartTokens": 40000,
+        "controllableComponents": [
+          "skillListing",
+          "deferredToolNames",
+          "agentListing",
+          "mcpInstructions",
+          "claudeMd",
+          "memoryMd",
+          "hookOutput",
+          "reminders"
+        ]
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": false,
+      "fix": "Shorten the controllable start-context parts: skill listings, deferred tool names, agent listings, MCP instructions, instruction and memory files, hook output and reminders.",
+      "copyInstruction": "Find what is loaded at the start of each session from the listed parts: skill and agent listings, MCP instructions, instruction and memory files, and hook output. Remove or shorten the parts that are rarely needed. Keep instruction files short and move long reference text into separate files that are read on demand.",
+      "needsOwnerOk": true
+    },
+    {
+      "id": "R04-unused-skills",
+      "title": "Skills that are listed but never used",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "unusedListingTokens": 3000
+      },
+      "shortWindowCaveat": "The window is shorter than {shortWindowDays} days, so a skill or server with no use in it may still be used over a longer period. Do not disable or disconnect on this evidence alone.",
+      "huge": true,
+      "hugeReason": "Disables skills or plugins.",
+      "safeToApply": false,
+      "fix": "Disable the listed skills or plugins that were not used in the window of {windowDaysText}.",
+      "copyInstruction": "Turn off the listed skills that have had no use in the review window, and keep their files so they can be restored. Do not delete any skill folder. Tell the owner which skills were turned off."
+    },
+    {
+      "id": "R05-unused-connectors",
+      "title": "Connected tool servers that are never called",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {},
+      "shortWindowCaveat": "The window is shorter than {shortWindowDays} days, so a skill or server with no use in it may still be used over a longer period. Do not disable or disconnect on this evidence alone.",
+      "huge": true,
+      "hugeReason": "Disconnects a connector.",
+      "safeToApply": false,
+      "fix": "Disconnect the tool servers that are listed in sessions but were not called in the window of {windowDaysText}.",
+      "copyInstruction": "Disconnect the listed tool servers that were not called in the review window. Keep their configuration so they can be reconnected. Tell the owner which servers were disconnected and why."
+    },
+    {
+      "id": "R06-instruction-files",
+      "title": "Instruction and memory files are large",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "instructionTokens": 8000
+      },
+      "huge": true,
+      "hugeReason": "Shortens rule files.",
+      "safeToApply": false,
+      "fix": "Shorten the instruction and memory files so that together they load fewer tokens at each session start.",
+      "copyInstruction": "Shorten the instruction and memory files so that together they stay under the configured token budget. Keep each rule once, remove duplicates, and move long examples into separate files that are read on demand. Do not drop any rule the owner marked as required."
+    },
+    {
+      "id": "R07-hook-output",
+      "title": "Hook output adds tokens to every later call",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.01
+      },
+      "huge": true,
+      "hugeReason": "Changes hooks.",
+      "safeToApply": false,
+      "fix": "Shorten the hook output or print it only when it is needed.",
+      "copyInstruction": "Find the hooks that print output into the conversation. Make them print only the lines that matter, or print nothing when there is nothing to report. Do not change what the hooks check."
+    },
+    {
+      "id": "R08-bash-output",
+      "title": "Large shell output is carried through later calls",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.1,
+        "savingShare": 0.5
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": true,
+      "fix": "Limit the size of shell command output, for example with a line count or a filter, before it enters the conversation.",
+      "copyInstruction": "When running shell commands that print a lot, limit the output to the lines that matter, for example with head, tail or a filter. Write long logs to a file and read only the part needed. Say when output was cut short."
+    },
+    {
+      "id": "R09-big-results",
+      "title": "Many very large tool results",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "bigResultCount": 20,
+        "savingShare": 0.7
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": true,
+      "fix": "Ask tools for less data, such as a narrower query or a range of lines, so that each result stays small.",
+      "copyInstruction": "Keep each tool request narrow. Ask for a range of lines or a filtered result instead of a whole file or a full listing. When a result is large, keep only the facts needed for the next step."
+    },
+    {
+      "id": "R10-repeated-reads",
+      "title": "The same file is read again in one session",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.01
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": true,
+      "fix": "Keep the content of a file in the conversation and do not read the same file again in the same session.",
+      "copyInstruction": "Before reading a file, check whether its content is already in this conversation. If it is, use that content. Read again only when the file may have changed, and read only the lines needed."
+    },
+    {
+      "id": "R11-skill-in-main",
+      "title": "A skill that is expensive in the main thread",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.03,
+        "savingShare": 0.6
+      },
+      "caveat": "The attribution field outlives the skill, so the uncapped attributed cost can include calls that did not use the skill. The first-15 figure limits that, and the estimate is only as good as that limit.",
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": false,
+      "fix": "Run the expensive skill in a sub-agent on a smaller model so that its work does not stay in the main context.",
+      "copyInstruction": "Run this skill in a separate sub-agent on a smaller model. Pass it only the inputs it needs. Ask the sub-agent to return a short result, and use that result in the main conversation.",
+      "needsOwnerOk": true
+    },
+    {
+      "id": "R12-subagent-model",
+      "title": "Sub-agents run on top-tier models",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.05
+      },
+      "huge": true,
+      "hugeReason": "Changes agent models.",
+      "safeToApply": false,
+      "priceCaveat": "The mid-tier cache-read price is from a bundled reference dated 2026-11-03 and is not confirmed against the live price page. The estimate also assumes the same number of tokens.",
+      "fix": "Run sub-agents on a mid-tier model unless the task needs the top tier.",
+      "copyInstruction": "Set the model of each sub-agent type to a mid-tier model. Keep a top-tier model only for sub-agent types that need deep reasoning. Record which types were changed.",
+      "unpricedCaveat": "Some top-tier calls have no price on the list. The saving counts the priced ones only, so it is an underestimate of the same kind."
+    },
+    {
+      "id": "R13-gate-rounds",
+      "title": "Gate agents run many rounds in one session",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "runsPerGate": 4,
+        "gateShare": 0.4
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": false,
+      "fix": "Fix the cause of repeated gate failures before running the gate again, so that fewer rounds are needed.",
+      "copyInstruction": "Read the last result of a failed review or test gate and fix every finding it names. After two failed rounds of the same gate, stop and ask the owner how to go on. Do not skip, override or weaken a gate."
+    },
+    {
+      "id": "R14-scheduled-prompt",
+      "title": "Scheduled tasks start with a large context",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.02,
+        "costUsd": 10
+      },
+      "huge": false,
+      "hugeReason": null,
+      "needsOwnerOk": true,
+      "safeToApply": false,
+      "fixWhenLong": "Run the recurring task in its own fresh session, so each run does not re-read the long host session.",
+      "fixWhenShort": "Shorten the prompt of the recurring task so that each run loads only the files it needs.",
+      "copyInstruction": "Shorten the prompt of the scheduled task so that it loads only the files it needs. Do not change its schedule or its target. Ask the owner before you move or disable the task.",
+      "copyInstructionWhenLong": "Run the recurring task in a separate fresh session, with a short prompt that loads only what that run needs. Do not change its schedule or its target. Ask the owner before you move or disable the task.",
+      "copyInstructionWhenShort": "Shorten the prompt of the recurring task so that each run loads only the files it needs. Do not change its schedule or its target. Ask the owner before you move or disable the task."
+    },
+    {
+      "id": "R15-cold-rewrites",
+      "title": "Sessions pay to rewrite a cold cache after long gaps",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.02
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": true,
+      "fix": "Finish a session in one sitting or start a new one, instead of resuming a session after a long gap.",
+      "copyInstruction": "When resuming work after {coldGapMinutes} minutes or more, start a fresh session with a short summary of the open work. Do not resume a long old session just to ask a small question."
+    },
+    {
+      "id": "R16-long-sessions",
+      "title": "Very long sessions carry most of the excess context",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "minMainCalls": 300,
+        "minPeakTokens": 300000
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": false,
+      "fix": "Split very long sessions; the saving is counted under the context-excess rule.",
+      "copyInstruction": "Split long sessions into shorter ones at natural points. Carry a short summary across each split. Do not count the saving twice when you also apply the context-excess rule."
+    },
+    {
+      "id": "R17-stage-cost",
+      "title": "Where the money goes by ticket stage",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "stageShare": 0.05
+      },
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": false,
+      "fix": "Look at the largest stage first. If review costs more than implementing, check how many rounds the gates ran. If planning leads, check whether small tickets were planned on the top-tier model.",
+      "copyInstruction": "Show me the cost per ticket stage from the last view-usage run and name the largest stage."
+    },
+    {
+      "id": "R18-warm-cache-breaks",
+      "title": "Calls rewrite the cache although the session was warm",
+      "enabled": true,
+      "savingKind": "upper bound",
+      "threshold": {
+        "costShare": 0.01
+      },
+      "caveat": "A compaction rewrites the cache too and is counted here.",
+      "huge": false,
+      "hugeReason": null,
+      "safeToApply": true,
+      "fix": "Keep the start of the conversation unchanged inside a session: do not switch the model, connect or disconnect a tool server, or edit an instruction file in the middle. Do these at the start of a session.",
+      "copyInstruction": "From now on in this session, do not switch the model or change tool servers or instruction files; tell me to start a new session if one of those is needed."
+    }
+  ]
+}

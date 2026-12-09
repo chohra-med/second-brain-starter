@@ -1,0 +1,508 @@
+/* asx-components.css: the components of the Astryx page kit.
+   Rule: every colour, size and space comes from a var(--...) token of a theme-<slug>.css file. There is no colour
+   value in this file. A brand swap changes the theme file only.
+   Prefix: asx-.
+   Surfaces: two levels. The page ground, and one surface on it (card, lead box, decision card, table, dialog).
+   Inside a surface only a control (button, input) or the quiet fill (a code line, a tag) may have a fill or border.
+   Statuses: one class each, always with its word: is-you, is-wait, is-prog, is-todo, is-done, is-block.
+   Spacing: calc(var(--spacing-1) * n), where --spacing-1 is 4px. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page-ground);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--page-text-m);
+  line-height: var(--page-line-height);
+}
+h1, h2, h3, h4 { font-family: var(--page-font-heading); line-height: 1.25; margin: 0; }
+p { margin: 0 0 calc(var(--spacing-1) * 2); }
+ul, ol { margin: 0 0 calc(var(--spacing-1) * 2); padding-left: calc(var(--spacing-1) * 5); }
+a { color: var(--page-accent-text); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre, kbd { font-family: var(--page-font-mono); font-size: var(--page-text-s); }
+code { background: var(--page-quiet); border-radius: var(--radius-inner); padding: 0 calc(var(--spacing-1) * 1); }
+time, .asx-mono { font-variant-numeric: tabular-nums; }
+
+/* visible focus on everything that can be used */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--page-focus-ring);
+  outline-offset: 2px;
+}
+.asx-skip { position: absolute; left: -999px; top: 0; }
+.asx-skip:focus { left: calc(var(--spacing-1) * 4); top: calc(var(--spacing-1) * 2); z-index: 10; background: var(--color-background-surface); padding: calc(var(--spacing-1) * 2); }
+
+/* ---------- shell ---------- */
+.asx-wrap { max-width: var(--page-measure); margin: 0 auto; padding: 0 calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 12); }
+.asx-header { padding: calc(var(--spacing-1) * 6) 0 calc(var(--spacing-1) * 4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); }
+.asx-header h1 { font-size: var(--page-text-2xl); font-weight: 700; }
+.asx-session { margin: 0; color: var(--page-text-secondary); font-size: var(--page-text-s); }
+.asx-session time { color: var(--color-text-primary); }
+/* a stack rule written as :not(:first-child) has a higher specificity than the margin:0 of a part */
+.asx-main > :not(:first-child) { margin-top: calc(var(--spacing-1) * 4); }
+.asx-main > .asx-section { margin-top: calc(var(--spacing-1) * 8); }
+
+/* ---------- sections: a hairline, a heading and content on the ground (not a box) ---------- */
+.asx-section { border-top: 1px solid var(--color-border); padding-top: calc(var(--spacing-1) * 4); margin-top: calc(var(--spacing-1) * 8); }
+.asx-section__title { font-size: var(--page-text-xl); font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--spacing-1) * 2); }
+.asx-section__count { font-size: var(--page-text-s); font-weight: 500; color: var(--page-text-secondary); }
+.asx-section__hint { color: var(--page-text-secondary); font-size: var(--page-text-s); margin-bottom: 0; }
+.asx-section > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+.asx-section > .asx-section__hint { margin-top: calc(var(--spacing-1) * 1); }
+.asx-stack > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+/* a list of consecutive path lines in a section reads as a list: a small gap, not a block gap */
+.asx-section > .asx-path + .asx-path { margin-top: calc(var(--spacing-1) * 1); }
+.asx-grid { display: grid; gap: calc(var(--spacing-1) * 4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; }
+
+/* ---------- lead box: the answer in one or two lines ---------- */
+.asx-lead { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 5); box-shadow: var(--shadow-low); }
+.asx-lead__label { margin: 0 0 calc(var(--spacing-1) * 1); font-size: var(--page-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-lead__answer { margin: 0; font-family: var(--page-font-heading); font-size: var(--page-text-l); font-weight: 600; line-height: 1.4; }
+
+/* ---------- counts nav: the counts are the links ---------- */
+.asx-counts { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); }
+.asx-count { display: inline-flex; align-items: center; gap: calc(var(--spacing-1) * 2); min-height: var(--page-target-min); padding: 0 calc(var(--spacing-1) * 3); background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--page-radius-pill); color: var(--color-text-primary); text-decoration: none; font-size: var(--page-text-s); font-weight: 500; }
+.asx-count:hover { background: var(--page-accent-soft); }
+.asx-count[aria-current="true"], .asx-count[aria-pressed="true"] { background: var(--page-accent-soft); border-color: var(--page-accent-text); }
+.asx-count__num { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- card: one surface ---------- */
+.asx-card { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4); box-shadow: var(--shadow-low); }
+.asx-card > :not(:first-child) { margin-top: calc(var(--spacing-1) * 2); }
+.asx-card > :last-child { margin-bottom: 0; }
+.asx-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); }
+.asx-card__title { font-size: var(--page-text-l); font-weight: 600; margin: 0; }
+.asx-card__meta { color: var(--page-text-secondary); font-size: var(--page-text-s); margin: 0; }
+/* a card that needs the person stands out with a rule, not a fill; a done card is quiet */
+.asx-card.is-you { border-left: calc(var(--spacing-1) * 1) solid var(--page-status-you-text); }
+.asx-card.is-block { border-left: calc(var(--spacing-1) * 1) solid var(--page-status-block-text); }
+.asx-card.is-done { box-shadow: none; }
+.asx-card.is-done .asx-card__title { font-weight: 500; color: var(--page-text-secondary); }
+.asx-tag { display: inline-block; background: var(--page-quiet); border-radius: var(--radius-inner); padding: 0 calc(var(--spacing-1) * 2); font-family: var(--page-font-mono); font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+
+/* ---------- status badge: always the word, then colour and icon ---------- */
+.asx-badge { display: inline-flex; align-items: center; gap: calc(var(--spacing-1) * 1); padding: 0 calc(var(--spacing-1) * 2); min-height: calc(var(--spacing-1) * 6); border-radius: var(--page-radius-pill); font-size: var(--page-text-xs); font-weight: 600; white-space: nowrap; background: var(--page-quiet); color: var(--page-text-secondary); }
+.asx-badge::before { content: ""; display: inline-block; width: 1.25em; height: 1.25em; line-height: 1.1em; text-align: center; border: 1.5px solid currentColor; border-radius: var(--page-radius-pill); font-size: 0.85em; font-weight: 700; }
+.asx-badge.is-you { background: var(--page-status-you-fill); color: var(--page-status-you-text); }
+.asx-badge.is-you::before { content: "!"; }
+.asx-badge.is-wait { background: var(--page-status-wait-fill); color: var(--page-status-wait-text); }
+/* waiting is a pause sign, in progress a half-filled ring; both are shapes, so no font can change them */
+.asx-badge.is-wait::before { content: ""; width: 0.6em; height: 0.8em; border: 0; border-left: 0.2em solid currentColor; border-right: 0.2em solid currentColor; border-radius: 0; }
+.asx-badge.is-prog { background: var(--page-status-prog-fill); color: var(--page-status-prog-text); }
+.asx-badge.is-prog::before { content: ""; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.asx-badge.is-todo { background: var(--page-status-todo-fill); color: var(--page-status-todo-text); border: 1px solid var(--page-control-border); }
+.asx-badge.is-todo::before { content: ""; }
+.asx-badge.is-done { background: var(--page-status-done-fill); color: var(--page-status-done-text); }
+.asx-badge.is-done::before { content: "\2713"; }
+.asx-badge.is-block { background: var(--page-status-block-fill); color: var(--page-status-block-text); }
+.asx-badge.is-block::before { content: "\2715"; }
+
+/* ---------- banner: info, warning, negative, positive ---------- */
+.asx-banner { display: flex; gap: calc(var(--spacing-1) * 3); align-items: flex-start; border-radius: var(--radius-element); padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); background: var(--page-quiet); color: var(--color-text-primary); }
+.asx-banner__label { font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; padding-top: 0.2em; }
+.asx-banner__label::before { margin-right: calc(var(--spacing-1) * 1); }
+.asx-banner__body { margin: 0; }
+.asx-banner.is-info .asx-banner__label { color: var(--color-text-primary); }
+.asx-banner.is-info .asx-banner__label::before { content: "i"; font-style: italic; font-weight: 700; }
+.asx-banner.is-warning { background: var(--page-status-you-fill); color: var(--page-status-you-text); }
+.asx-banner.is-warning .asx-banner__label::before { content: "!"; }
+.asx-banner.is-negative { background: var(--page-status-block-fill); color: var(--page-status-block-text); }
+.asx-banner.is-negative .asx-banner__label::before { content: "\2715"; }
+.asx-banner.is-positive { background: var(--page-status-done-fill); color: var(--page-status-done-text); }
+.asx-banner.is-positive .asx-banner__label::before { content: "\2713"; }
+
+/* ---------- table ---------- */
+.asx-table-wrap { overflow-x: auto; background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); }
+.asx-table { width: 100%; border-collapse: collapse; font-size: var(--page-text-s); }
+.asx-table caption { text-align: left; padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4) 0; font-weight: 600; font-size: var(--page-text-m); }
+.asx-table th, .asx-table td { text-align: left; vertical-align: top; padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); border-bottom: 1px solid var(--color-border); }
+.asx-table th { white-space: nowrap; font-size: var(--page-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-table tbody tr:last-child td { border-bottom: 0; }
+/* a table never breaks a word letter by letter; when it does not fit, its wrap scrolls sideways */
+.asx-table th, .asx-table td { overflow-wrap: normal; word-break: normal; }
+.asx-table td { min-width: 6rem; }
+.asx-table td.asx-num { min-width: 0; white-space: nowrap; }
+/* above the phone breakpoint a path in a table may wrap (hyphens and, when a part is longer than the column, anywhere); at phone width it stays on one line and the table scrolls */
+.asx-table .asx-path { white-space: normal; word-break: normal; overflow-wrap: anywhere; hyphens: none; min-width: 12rem; }
+.asx-table td.asx-num, .asx-table th.asx-num { text-align: right; font-variant-numeric: tabular-nums; }
+/* key column: a short id such as Q1, D2 or a ticket key, as narrow as its text, left-aligned, on one line */
+.asx-table th.asx-id, .asx-table td.asx-id { width: 1%; min-width: 0; white-space: nowrap; padding-right: calc(var(--spacing-1) * 2); }
+.asx-table td.asx-id { font-weight: 600; font-variant-numeric: tabular-nums; }
+.asx-swatch { display: inline-block; width: calc(var(--spacing-1) * 4); height: calc(var(--spacing-1) * 4); border-radius: var(--radius-inner); border: 1px solid var(--page-control-border); vertical-align: -0.2em; margin-right: calc(var(--spacing-1) * 2); }
+
+/* ---------- buttons and form controls ---------- */
+.asx-button { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--spacing-1) * 2); min-height: var(--page-target-min); padding: 0 calc(var(--spacing-1) * 4); font: inherit; font-size: var(--page-text-s); font-weight: 600; color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--radius-element); cursor: pointer; text-decoration: none; }
+.asx-button:hover { background: var(--page-accent-soft); }
+.asx-button.is-primary { background: var(--page-accent-fill); color: var(--page-on-accent); border-color: var(--page-accent-fill); }
+.asx-button.is-primary:hover { background: var(--page-accent-fill); box-shadow: var(--shadow-med); }
+.asx-button[aria-pressed="true"], .asx-button[aria-expanded="true"] { background: var(--page-accent-soft); border-color: var(--page-accent-text); }
+.asx-field { display: block; margin-bottom: calc(var(--spacing-1) * 3); }
+.asx-label { display: block; font-size: var(--page-text-s); font-weight: 600; margin-bottom: calc(var(--spacing-1) * 1); }
+.asx-input { width: 100%; min-height: var(--page-target-min); padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3); font: inherit; font-size: var(--page-text-m); color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--radius-element); }
+.asx-input:focus { background: var(--page-input-focus); }
+textarea.asx-input { min-height: calc(var(--spacing-1) * 24); resize: vertical; }
+
+/* ---------- tabs: buttons with aria-selected, panels shown by a small script ---------- */
+.asx-tabs__list { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 1); border-bottom: 1px solid var(--color-border); }
+.asx-tab { min-height: var(--page-target-min); padding: 0 calc(var(--spacing-1) * 4); font: inherit; font-size: var(--page-text-s); font-weight: 600; color: var(--page-text-secondary); background: none; border: 0; border-bottom: calc(var(--spacing-1) * 1) solid var(--page-ground); cursor: pointer; }
+.asx-tab[aria-selected="true"] { color: var(--color-text-primary); border-bottom-color: var(--page-accent-text); }
+.asx-tab:hover { color: var(--color-text-primary); }
+.asx-tabs__panel { padding-top: calc(var(--spacing-1) * 4); }
+.asx-tabs__panel[hidden] { display: none; }
+/* the first section of a panel has no rule of its own, the tab list already draws one */
+.asx-tabs__panel > .asx-section:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+
+/* ---------- folds: details for detail on request ---------- */
+.asx-fold { border-top: 1px solid var(--color-border); padding: calc(var(--spacing-1) * 2) 0; }
+.asx-fold > summary { cursor: pointer; font-weight: 600; font-size: var(--page-text-s); min-height: calc(var(--spacing-1) * 6); display: list-item; }
+.asx-fold[open] > summary { margin-bottom: calc(var(--spacing-1) * 2); }
+
+/* ---------- dialog (native) ---------- */
+.asx-dialog { width: min(36rem, calc(100vw - calc(var(--spacing-1) * 8))); max-height: calc(100vh - calc(var(--spacing-1) * 8)); overflow: auto; background: var(--color-background-surface); color: var(--color-text-primary); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 5); box-shadow: var(--shadow-high); }
+.asx-dialog::backdrop { background: var(--page-backdrop); }
+.asx-dialog__title { font-size: var(--page-text-xl); font-weight: 700; margin-bottom: calc(var(--spacing-1) * 3); }
+.asx-dialog__actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); justify-content: flex-end; margin-top: calc(var(--spacing-1) * 4); }
+
+/* ---------- empty state ---------- */
+.asx-empty { text-align: center; padding: calc(var(--spacing-1) * 8) calc(var(--spacing-1) * 4); border: 1px dashed var(--page-control-border); border-radius: var(--radius-container); color: var(--page-text-secondary); }
+.asx-empty__title { font-family: var(--page-font-heading); font-weight: 600; font-size: var(--page-text-l); color: var(--color-text-primary); margin: 0 0 calc(var(--spacing-1) * 1); }
+.asx-empty__body { margin: 0; }
+
+/* ---------- decision card: one question, the recommendation, alternatives, what happens after ---------- */
+.asx-decision { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 5); box-shadow: var(--shadow-low); }
+.asx-decision.is-you { border-left: calc(var(--spacing-1) * 1) solid var(--page-status-you-text); }
+.asx-decision > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+.asx-decision > .asx-decision__why { margin-top: calc(var(--spacing-1) * 1); }
+.asx-decision__head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); }
+.asx-decision__question { font-size: var(--page-text-l); font-weight: 700; margin: 0; }
+.asx-decision__why { margin: 0; color: var(--page-text-secondary); font-size: var(--page-text-s); }
+/* a recommendation is a neutral small-caps label, normal ink, one neutral rule at its left; never green, never a filled box */
+.asx-decision__rec { margin: 0; padding-left: calc(var(--spacing-1) * 3); border-left: 2px solid var(--page-control-border); }
+.asx-decision__label { display: block; margin-bottom: calc(var(--spacing-1) * 1); font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-decision__alt, .asx-decision__after { margin: 0; font-size: var(--page-text-s); }
+.asx-decision__alt ul { margin: calc(var(--spacing-1) * 1) 0 0; }
+/* compact decision, the kit default: the question, the recommendation, then one fold
+   (summary "Why, other options, what happens after") that holds __why, __alt and __after. About half the height of the open form. */
+.asx-decision > .asx-fold { border-top: 0; padding: 0; }
+.asx-decision > .asx-fold > summary { color: var(--page-text-secondary); }
+.asx-decision > .asx-fold > summary:hover { color: var(--color-text-primary); }
+.asx-decision > .asx-fold > :not(summary) + :not(summary) { margin-top: calc(var(--spacing-1) * 3); }
+
+/* ---------- changed list: a sign and a label ---------- */
+.asx-changed { list-style: none; margin: 0; padding: 0; }
+.asx-changed li { display: grid; grid-template-columns: calc(var(--spacing-1) * 5) 5.5em minmax(0, 1fr); gap: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 1) 0; border-bottom: 1px solid var(--color-border); font-size: var(--page-text-s); }
+.asx-changed li:last-child { border-bottom: 0; }
+.asx-sign { flex: none; width: calc(var(--spacing-1) * 5); text-align: center; font-family: var(--page-font-mono); font-weight: 700; }
+.asx-changed__word { flex: none; width: 5.5em; font-weight: 600; color: var(--page-text-secondary); }
+
+/* ---------- source and time line ---------- */
+.asx-source { margin: 0; font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+.asx-source time { color: var(--color-text-primary); }
+
+/* ---------- copy row: the text, then the button ---------- */
+.asx-copyrow { display: flex; flex-wrap: wrap; align-items: stretch; gap: calc(var(--spacing-1) * 2); }
+.asx-copyrow pre { flex: 1 1 16rem; margin: 0; padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3); background: var(--page-quiet); border-radius: var(--radius-element); white-space: pre-wrap; overflow-wrap: anywhere; }
+.asx-copyrow .asx-button { align-self: flex-start; }
+.asx-copytext { background: var(--page-quiet); border-radius: var(--radius-element); padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+/* a path is 14 px, the floor the decks use. A file card shows its path once,
+   in its copy row: a title, one meta line and the copy row. build-page.mjs warns when a card prints a path twice. */
+.asx-path { display: block; font-family: var(--page-font-mono); font-size: var(--page-text-s); overflow-wrap: anywhere; color: var(--page-text-secondary); }
+/* the archive line: the last line of a status-first page; finished work lives on the archive page it names */
+.asx-archive { margin: calc(var(--spacing-1) * 8) 0 0; padding-top: calc(var(--spacing-1) * 3); border-top: 1px solid var(--color-border); font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-archive .asx-path { margin-top: calc(var(--spacing-1) * 1); }
+
+/* ---------- notes box ---------- */
+.asx-notes { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4); }
+/* a label that follows a field gets air above it */
+.asx-notes .asx-input + .asx-label { margin-top: calc(var(--spacing-1) * 3); }
+.asx-notes .asx-input + .asx-notes__actions { margin-top: calc(var(--spacing-1) * 3); }
+.asx-notes__actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); }
+.asx-notes__msg { min-height: 1.5em; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+
+/* ================= FIGURES AND CHOICES ================= */
+
+/* ---------- stat tiles: a label, one number that never wraps, a short note ---------- */
+.asx-stats { display: grid; gap: calc(var(--spacing-1) * 3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.asx-stat { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+.asx-stat__label { margin: 0; font-size: var(--page-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-stat__value { margin: 0; font-family: var(--page-font-heading); font-size: var(--page-text-xl); font-weight: 700; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.asx-stat__note { margin: 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+
+/* ---------- figure: the finding as its title, then rows or one share bar. It sits on the ground or in a card; it is not a box. ---------- */
+.asx-figures { display: grid; gap: calc(var(--spacing-1) * 8) calc(var(--spacing-1) * 10); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
+.asx-figure { margin: 0; min-width: 0; }
+.asx-figure > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+.asx-figure__title { font-family: var(--page-font-heading); font-size: var(--page-text-m); font-weight: 700; line-height: 1.35; margin: 0; }
+.asx-figure > .asx-figure__sub { margin: calc(var(--spacing-1) * 1) 0 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-figure__note { margin-bottom: 0; font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+
+/* bar rows: label, bar, value on one line; the value is text, so no separate text version is needed */
+.asx-bars { --asx-bars-label: 9.5rem; --asx-bars-value: 5.5rem; list-style: none; margin: 0; padding: 0; font-size: var(--page-text-s); }
+.asx-bars li { display: grid; grid-template-columns: var(--asx-bars-label) minmax(2rem, 1fr) var(--asx-bars-value); align-items: center; column-gap: calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 1) 0; }
+.asx-bars__label { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.asx-bars__label small { display: block; font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+.asx-bars__track { height: calc(var(--spacing-1) * 3); background: var(--color-border); border-radius: var(--page-radius-pill); overflow: hidden; }
+.asx-bars__fill { --asx-v: 0%; display: block; height: 100%; width: var(--asx-v); min-width: 2px; background: var(--page-series-1); border-radius: var(--page-radius-pill); }
+.asx-bars__value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.asx-bars li.asx-bars__mark { display: block; margin: calc(var(--spacing-1) * 1) 0; padding: calc(var(--spacing-1) * 1) 0 0; border-top: 2px dashed var(--page-control-border); font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+
+/* share bar: at most three series and "other"; segments are split by a gap and named in the key below */
+.asx-share { display: flex; gap: 2px; height: calc(var(--spacing-1) * 5); border-radius: var(--radius-inner); overflow: hidden; }
+.asx-share__seg { --asx-n: 1; flex: var(--asx-n) 1 0; min-width: 3px; }
+.asx-share__name { margin: 0; font-size: var(--page-text-s); font-weight: 600; }
+.asx-figure > .asx-share__name + .asx-share { margin-top: calc(var(--spacing-1) * 1); }
+.is-s1 { background: var(--page-series-1); }
+.is-s2 { background: var(--page-series-2); }
+.is-s3 { background: var(--page-series-3); }
+.is-other { background: var(--page-quiet); box-shadow: inset 0 0 0 1px var(--page-control-border); }
+.asx-key { list-style: none; margin: 0; padding: 0; font-size: var(--page-text-s); }
+.asx-key li { display: grid; grid-template-columns: calc(var(--spacing-1) * 3) minmax(0, 1fr) auto; align-items: baseline; column-gap: calc(var(--spacing-1) * 2); padding: calc(var(--spacing-1) * 1) 0; border-bottom: 1px solid var(--color-border); }
+.asx-key li:last-child { border-bottom: 0; }
+.asx-key__dot { width: calc(var(--spacing-1) * 3); height: calc(var(--spacing-1) * 3); border-radius: var(--radius-inner); align-self: center; }
+.asx-key__value { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.asx-key__value small { font-weight: 400; color: var(--page-text-secondary); font-size: inherit; }
+
+/* ---------- key and value list: plain-word labels at the left, values at the right ---------- */
+.asx-kv { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 4); margin: 0; font-size: var(--page-text-s); }
+.asx-kv dt { color: var(--page-text-secondary); }
+.asx-kv dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* ---------- two-way choice: Validate is the main button; the chosen button keeps a tick and a strong border ---------- */
+.asx-choice { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); }
+.asx-choice__state { margin: 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-choice .asx-button[aria-pressed="true"] { background: var(--page-accent-soft); color: var(--color-text-primary); border-color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-text-primary); }
+.asx-choice .asx-button[aria-pressed="true"]::before { content: "\2713"; font-weight: 700; }
+.asx-choice[data-asx-chosen] .asx-button.is-primary[aria-pressed="false"] { background: var(--color-background-surface); color: var(--color-text-primary); border-color: var(--page-control-border); }
+/* the bar that counts the choices and copies them; it stays in view while the cards scroll */
+.asx-choicebar { position: sticky; top: calc(var(--spacing-1) * 2); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); box-shadow: var(--shadow-med); }
+.asx-choicebar__count { margin: 0; font-size: var(--page-text-s); }
+.asx-choicebar__count strong { font-variant-numeric: tabular-nums; }
+
+/* ---------- flow: the overview diagram of a status-first page ----------
+   Steps in order, left to right; two steps per row on a phone. Each step: a number, a short name, one note line.
+   The step that waits for the person is li.is-you and carries the "Needs you" badge, so colour is never the only cue.
+   A page that needs a drawing the steps cannot show keeps its own SVG in the page block, tokens only. */
+.asx-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--spacing-1) * 2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.asx-flow > li { position: relative; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); background: var(--color-background-surface); border: 1px solid var(--color-border); border-top: calc(var(--spacing-1) * 1) solid var(--page-control-border); border-radius: var(--radius-element); padding: calc(var(--spacing-1) * 3); }
+.asx-flow > li.is-you { border-top-color: var(--page-status-you-text); }
+.asx-flow__n { font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); font-variant-numeric: tabular-nums; }
+.asx-flow__step { margin: 0; font-family: var(--page-font-heading); font-size: var(--page-text-m); font-weight: 700; line-height: 1.3; }
+.asx-flow__note { margin: 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-flow > li > .asx-badge { align-self: flex-start; }
+
+/* ---------- small helpers ---------- */
+.asx-rule { color: var(--page-text-secondary); font-size: var(--page-text-s); }
+.asx-pending { display: inline-block; font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--page-status-you-text); background: var(--page-status-you-fill); border-radius: var(--page-radius-pill); padding: 0 calc(var(--spacing-1) * 2); }
+.asx-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 40rem) {
+  .asx-table .asx-path { overflow-wrap: normal; white-space: nowrap; min-width: 0; }
+  .asx-header h1 { font-size: var(--page-text-xl); }
+  .asx-lead { padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+  .asx-decision { padding: calc(var(--spacing-1) * 4); }
+  .asx-changed li { grid-template-columns: calc(var(--spacing-1) * 5) minmax(0, 1fr); }
+  .asx-changed li > :nth-child(3) { grid-column: 2; }
+  .asx-stat__value { font-size: var(--page-text-l); }
+  .asx-bars { --asx-bars-label: 7.5rem; --asx-bars-value: 4.5rem; }
+  .asx-kv { grid-template-columns: minmax(0, 1fr); }
+  .asx-kv dd { margin-bottom: calc(var(--spacing-1) * 1); }
+  .asx-choicebar { position: static; }
+}
+/* table rows as cards on a phone: opt in with .asx-table.is-stack. Below 30rem (480 px) each row
+   is a card; asx-page.js writes each cell's column name into data-asx-label and keeps the table roles for screen readers.
+   The id cell (td.asx-id) and the cell after it form the card's first line, without labels. A table of numbers stays
+   a table (no is-stack) and scrolls sideways in its frame. */
+@media (max-width: 30rem) {
+  .asx-table.is-stack, .asx-table.is-stack tbody, .asx-table.is-stack tr, .asx-table.is-stack td, .asx-table.is-stack tbody th { display: block; width: auto; }
+  .asx-table.is-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .asx-table.is-stack tr { padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); border-bottom: 1px solid var(--color-border); }
+  .asx-table.is-stack tbody tr:last-child { border-bottom: 0; }
+  .asx-table.is-stack td, .asx-table.is-stack tbody th { min-width: 0; padding: 0; border-bottom: 0; }
+  .asx-table.is-stack tbody th { white-space: normal; font-size: var(--page-text-s); letter-spacing: 0; text-transform: none; color: var(--color-text-primary); }
+  .asx-table.is-stack td + td, .asx-table.is-stack th + td { margin-top: calc(var(--spacing-1) * 2); }
+  .asx-table.is-stack td[data-asx-label]::before { content: attr(data-asx-label) ": "; font-weight: 600; color: var(--page-text-secondary); }
+  .asx-table.is-stack td.asx-id { display: inline; padding-right: calc(var(--spacing-1) * 2); }
+  .asx-table.is-stack td.asx-id + td { display: inline; margin-top: 0; font-weight: 600; }
+  .asx-table.is-stack td.asx-id::before, .asx-table.is-stack td.asx-id + td::before { content: none; }
+  .asx-table.is-stack .asx-path { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .asx-button, .asx-count, .asx-tab { transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease; }
+}
+@media print {
+  .asx-button, .asx-counts, .asx-notes, .asx-choicebar { display: none; }
+}
+
+/* ================= ASTRYX DOCUMENTATION FRAME (asx-doc) =================
+   Follows the official `documentation-technical` template: content column 960 px,
+   page padding 32 px, section gap 32 px, inner gap 16 px, a sticky "On this page" rail at the end (desktop only),
+   the rail moves inline under the title at 768 px or below. The frame and layout rules are scoped under .asx-doc; the new parts with their own class names (asx-radiolist,
+   asx-radio, asx-form, asx-banner, asx-outline and the like) are not, and no older page uses those names, so pages built with
+   the older classes keep their look. No colour value here: every colour is a var(--...) of the theme file.
+   The values below are the Astryx numbers (type, radius, sizes, focus); the names start with
+   --asx- because they are the kit's own names, not Astryx token names. Spacing uses calc(var(--spacing-1) * n) only,
+   n in 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10 (the 4 px scale). */
+.asx-doc {
+  --asx-content-width: 960px;          /* Astryx: Layout contentWidth 960 */
+  --asx-text-width: 640px;             /* Astryx: text and form pages are 640 wide */
+  --asx-rail-width: 240px;             /* own choice: Astryx gives no rail width for this template */
+  --asx-radius-element: 12px;          /* Astryx: element radius */
+  --asx-radius-container: 16px;        /* Astryx: container radius */
+  --asx-radius-full: 9999px;           /* Astryx: pills, badges */
+  --asx-size-sm: 28px; --asx-size-md: 32px; --asx-size-lg: 36px;   /* Astryx: control heights */
+  --asx-text-supporting: 0.75rem;      /* Astryx: Supporting */
+  --asx-text-base: 0.875rem;           /* Astryx: Body, Label */
+  --asx-text-large: 1.0625rem;         /* Astryx: Large, H3 */
+  --asx-text-h2: 1.25rem;              /* Astryx: H2 */
+  --asx-text-display: 2.625rem;        /* Astryx: Display 1 */
+  display: grid;
+  grid-template-columns: minmax(0, var(--asx-content-width)) var(--asx-rail-width);
+  justify-content: center;
+  align-items: start;
+  column-gap: calc(var(--spacing-1) * 8);
+  row-gap: calc(var(--spacing-1) * 8);
+  padding: calc(var(--spacing-1) * 8);
+  font-size: var(--asx-text-base);
+  line-height: 1.4286;
+  transition: none;
+}
+.asx-doc *, .asx-doc *::before, .asx-doc *::after { transition: none; animation: none; }
+.asx-doc p { margin: 0; }
+.asx-doc :is(p, li, dd) { overflow-wrap: anywhere; }
+.asx-doc h1, .asx-doc h2, .asx-doc h3, .asx-doc h4 { margin: 0; font-weight: 600; }
+.asx-doc h1 { font-size: var(--asx-text-display); line-height: 3.25rem; }
+.asx-doc h2 { font-size: var(--asx-text-h2); line-height: 1.4; }
+.asx-doc h3 { font-size: var(--asx-text-large); line-height: 1.4118; }
+.asx-doc h4 { font-size: var(--asx-text-base); line-height: 1.4286; }
+.asx-doc a { color: var(--page-accent-text); }
+.asx-doc :focus-visible { outline: 2px solid var(--page-focus-ring); outline-offset: 3px; }
+.asx-doc [id] { scroll-margin-top: calc(var(--spacing-1) * 6); }
+.asx-doc__title { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); }
+.asx-doc__body { grid-column: 1; grid-row: 2; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 8); }
+.asx-supporting { font-size: var(--asx-text-supporting); line-height: 1.6667; color: var(--page-text-secondary); }
+.asx-supporting time { color: var(--color-text-primary); }
+.asx-hint { color: var(--page-text-secondary); }   /* body text ranks by the secondary colour, not by a smaller size (Astryx guidance) */
+.asx-doc__section > h3 { margin-top: calc(var(--spacing-1) * 4); }
+.asx-doc__summary { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 4); }
+.asx-doc__lead { max-width: var(--asx-text-width); font-size: var(--asx-text-large); font-weight: 600; line-height: 1.4118; }
+
+/* "On this page" rail: end slot, sticky, top 24 px, a divider at its start; the current section is marked by asx-page.js */
+.asx-outline { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: calc(var(--spacing-1) * 6); border-inline-start: 1px solid var(--color-border); padding-inline-start: calc(var(--spacing-1) * 4); display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); }
+.asx-outline__title { font-weight: 500; color: var(--page-text-secondary); }
+.asx-doc .asx-outline ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 0.5); }
+.asx-doc .asx-outline a { display: block; min-height: var(--asx-size-sm); padding: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 2); border-radius: var(--asx-radius-element); color: var(--page-text-secondary); text-decoration: none; }
+.asx-doc .asx-outline a:hover { color: var(--color-text-primary); background: var(--page-quiet); }
+.asx-doc .asx-outline a[aria-current="true"] { color: var(--color-text-primary); font-weight: 600; background: var(--page-quiet); }
+
+/* section: Divider, h2, content; inner gap 16 */
+.asx-doc__section { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 4); min-width: 0; }
+.asx-divider { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--color-border); }
+.asx-doc__section > .asx-group + .asx-group, .asx-doc__section > .asx-records + .asx-group, .asx-doc__section > .asx-group + .asx-records { margin-top: calc(var(--spacing-1) * 4); }
+.asx-doc__head { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-doc__head h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--spacing-1) * 2); }
+.asx-doc__count { font-size: var(--asx-text-base); font-weight: 500; color: var(--page-text-secondary); }
+.asx-group { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 3); min-width: 0; }
+.asx-doc .asx-group > :is(p, ul, ol) { max-width: var(--asx-text-width); }
+.asx-doc .asx-doc__section > :is(p, ul, ol), .asx-doc__head p { max-width: var(--asx-text-width); }
+.asx-doc ul, .asx-doc ol { margin: 0; padding-left: calc(var(--spacing-1) * 5); }
+.asx-doc li + li { margin-top: calc(var(--spacing-1) * 1); }
+
+/* records as rows separated by dividers (List pattern), never one card each */
+.asx-records { display: flex; flex-direction: column; min-width: 0; }
+.asx-record { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 4) 0; border-top: 1px solid var(--color-border); min-width: 0; }
+.asx-record:first-child { border-top: 0; padding-top: 0; }
+.asx-record:last-child { padding-bottom: 0; }
+.asx-record__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--spacing-1) * 2); }
+.asx-record > :is(p, ul, ol) { max-width: var(--asx-text-width); }
+.asx-doc .asx-tag { border-radius: var(--asx-radius-full); font-size: var(--asx-text-supporting); padding: 0 calc(var(--spacing-1) * 2); }
+
+/* status as a dot plus its word (StatusDot + Text), never colour alone */
+.asx-dot { display: inline-flex; align-items: center; gap: calc(var(--spacing-1) * 1.5); font-size: var(--asx-text-supporting); font-weight: 500; color: var(--page-text-secondary); white-space: nowrap; }
+.asx-dot::before { content: ""; width: calc(var(--spacing-1) * 2); height: calc(var(--spacing-1) * 2); border-radius: var(--asx-radius-full); background: var(--page-text-secondary); flex: none; }
+.asx-dot.is-done::before { background: var(--page-status-done-text); }
+.asx-dot.is-wait::before { background: transparent; box-shadow: inset 0 0 0 2px var(--page-text-secondary); }
+
+/* Banner: status, a short title that names the status, at most one sentence */
+.asx-doc .asx-banner { display: flex; align-items: flex-start; gap: calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 4); border-radius: var(--asx-radius-container); }
+.asx-banner__icon { flex: none; display: grid; place-items: center; width: calc(var(--spacing-1) * 5); height: calc(var(--spacing-1) * 5); border: 1.5px solid currentColor; border-radius: var(--asx-radius-full); font-size: var(--asx-text-supporting); font-weight: 700; line-height: 1; }
+.asx-banner__icon::before { content: "i"; font-style: italic; }
+.asx-banner.is-warning .asx-banner__icon::before { content: "!"; font-style: normal; }
+.asx-banner.is-negative .asx-banner__icon::before { content: "\2715"; font-style: normal; }
+.asx-banner.is-positive .asx-banner__icon::before { content: "\2713"; font-style: normal; }
+.asx-banner__text { min-width: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-banner__title { font-weight: 600; }
+
+/* KPI grid: min width 240, at most 4 columns, gap 12, reflows (never a fixed column count) */
+.asx-doc .asx-stats { display: grid; gap: calc(var(--spacing-1) * 3); grid-template-columns: repeat(auto-fit, minmax(min(100%, max(240px, calc((100% - calc(var(--spacing-1) * 9)) / 4))), 1fr)); }
+.asx-doc .asx-stat { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); padding: calc(var(--spacing-1) * 4); border-radius: var(--asx-radius-container); }
+.asx-doc .asx-stat__label { font-size: var(--asx-text-base); font-weight: 500; letter-spacing: normal; text-transform: none; }
+.asx-doc .asx-stat__value { font-size: var(--asx-text-h2); font-weight: 600; line-height: 1.4; }
+.asx-doc .asx-stat__note { font-size: var(--asx-text-supporting); line-height: 1.6667; }
+
+/* RadioList: a fieldset with a legend, real radio inputs, one choice, nothing pre-selected */
+.asx-radiolist { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-radiolist__legend { padding: 0; margin-bottom: calc(var(--spacing-1) * 2); font-weight: 500; color: var(--page-text-secondary); }
+.asx-radio { display: flex; align-items: flex-start; gap: calc(var(--spacing-1) * 3); min-height: var(--asx-size-md); padding: calc(var(--spacing-1) * 1) 0; cursor: pointer; max-width: var(--asx-text-width); }
+/* a real radio input, drawn from tokens (appearance: none) so the ring keeps 3:1 against the ground in light and dark, whatever the browser draws */
+.asx-radio input { flex: none; appearance: none; -webkit-appearance: none; display: grid; place-content: center; width: calc(var(--spacing-1) * 6); height: calc(var(--spacing-1) * 6); margin: calc(var(--spacing-1) * -0.5) 0 0; border: 2px solid var(--page-control-border); border-radius: var(--asx-radius-full); background: var(--color-background-surface); }
+.asx-radio input::before { content: ""; width: calc(var(--spacing-1) * 3); height: calc(var(--spacing-1) * 3); border-radius: var(--asx-radius-full); background: var(--page-accent-text); transform: scale(0); }
+.asx-radio input:checked { border-color: var(--page-accent-text); }
+.asx-radio input:checked::before { transform: scale(1); }
+.asx-radio__text { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 0.5); min-width: 0; }
+.asx-radio__hint { font-size: var(--asx-text-supporting); line-height: 1.6667; color: var(--page-text-secondary); }
+
+/* Decisions bar: the count at the start, the one primary action at the end (Toolbar rule) */
+.asx-doc .asx-choicebar { position: static; border-radius: var(--asx-radius-container); box-shadow: none; padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+
+/* Buttons, inputs: control heights 28/32/36, element radius, no glow */
+.asx-doc .asx-button { min-height: var(--asx-size-md); padding: 0 calc(var(--spacing-1) * 4); border-radius: var(--asx-radius-element); font-size: var(--asx-text-base); }
+.asx-doc .asx-button.is-primary:hover { box-shadow: none; }
+.asx-doc .asx-input { min-height: var(--asx-size-md); padding: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 3); border-radius: var(--asx-radius-element); font-size: var(--asx-text-base); }
+.asx-doc textarea.asx-input { min-height: calc(var(--spacing-1) * 24); }
+.asx-form { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 4); max-width: var(--asx-text-width); }
+.asx-form .asx-field { margin: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-doc .asx-label { margin: 0; font-size: var(--asx-text-base); font-weight: 500; }
+.asx-form__actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); }
+
+/* CodeBlock: a title, a copy button, wrapped lines */
+.asx-codeblock { border: 1px solid var(--color-border); border-radius: var(--asx-radius-container); background: var(--color-background-surface); overflow: hidden; min-width: 0; }
+.asx-codeblock__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--spacing-1) * 2); padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); border-bottom: 1px solid var(--color-border); }
+.asx-codeblock__title { font-weight: 600; }
+.asx-doc .asx-codeblock .asx-button { min-height: var(--asx-size-sm); padding: 0 calc(var(--spacing-1) * 3); }
+.asx-codeblock pre { margin: 0; padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--asx-text-base); }
+
+/* Table: rows divided, balanced density; below 768 px it becomes a list of rows (Astryx responsive guidance) */
+.asx-doc .asx-table-wrap { border: 0; border-radius: 0; background: none; overflow-x: visible; }
+.asx-doc .asx-table { font-size: var(--asx-text-base); }
+.asx-doc .asx-table th, .asx-doc .asx-table td { padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 2) 0; border-bottom: 1px solid var(--color-border); }
+.asx-doc .asx-table th { font-size: var(--asx-text-supporting); letter-spacing: normal; text-transform: none; font-weight: 600; }
+.asx-doc .asx-table tbody tr:last-child td { border-bottom: 0; }
+.asx-doc .asx-table .asx-path { min-width: 0; }
+
+/* Pictures: scale to the column width, real width and height attributes, a caption, a link to the full size */
+.asx-shot { margin: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); min-width: 0; }
+.asx-shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--asx-radius-element); background: var(--color-background-surface); }
+.asx-shot figcaption { font-size: var(--asx-text-supporting); line-height: 1.6667; color: var(--page-text-secondary); }
+.asx-shot figcaption a { margin-left: calc(var(--spacing-1) * 1); }
+
+/* Tablet and phone: 768 px or below. The rail moves inline under the title, one column, page padding 16 px. */
+@media (max-width: 768px) {
+  .asx-doc { grid-template-columns: minmax(0, 1fr); padding: calc(var(--spacing-1) * 4); row-gap: calc(var(--spacing-1) * 6); }
+  .asx-doc__body { grid-row: 3; }
+  .asx-outline { grid-column: 1; grid-row: 2; position: static; border-inline-start: 0; padding-inline-start: 0; }
+  .asx-doc .asx-outline ul { flex-direction: row; flex-wrap: wrap; gap: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 3); }
+  .asx-doc h1 { font-size: 1.8125rem; line-height: 2.25rem; }
+  .asx-doc .asx-table thead { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .asx-doc .asx-table, .asx-doc .asx-table tbody, .asx-doc .asx-table tr, .asx-doc .asx-table td { display: block; width: 100%; }
+  .asx-doc .asx-table tr { padding: calc(var(--spacing-1) * 3) 0; border-bottom: 1px solid var(--color-border); }
+  .asx-doc .asx-table tbody tr:last-child { border-bottom: 0; }
+  .asx-doc .asx-table td, .asx-doc .asx-table td.asx-num { border: 0; padding: calc(var(--spacing-1) * 0.5) 0; min-width: 0; text-align: left; white-space: normal; }
+  .asx-doc .asx-table td::before { content: attr(data-label); display: block; font-size: var(--asx-text-supporting); color: var(--page-text-secondary); }
+  .asx-doc .asx-table .asx-path { white-space: normal; overflow-wrap: anywhere; }
+  .asx-doc .asx-choicebar { flex-direction: column; align-items: stretch; }
+}
+@media print { .asx-outline { display: none; } }

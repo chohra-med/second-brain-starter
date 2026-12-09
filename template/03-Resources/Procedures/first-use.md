@@ -26,6 +26,10 @@ Record anything the person cannot or will not answer as `Unknown` and list it un
 
 Do not record credentials, tokens, client names or anything confidential. `Never touch` names paths and areas, not secrets. It holds standing boundaries only; a scoped, dated permission goes in `Decisions.md`.
 
+## 2b. Brand file: only when it is missing
+
+If `00-Meta/Brand.md` does not exist and the person wants pages, slides or texts that follow their brand, offer to create it from the template `assets/Brand.md` in the `writing-check` skill folder (`.agents/skills/writing-check/assets/Brand.md` or `.claude/skills/writing-check/assets/Brand.md`). Fill only what the person gives you and leave the other parts as the template has them. `design-check` and `writing-check` read this file; without it they use their built-in floor. The copy is a personalized record: it goes into the exact plan of the next section and waits for that approval. If the person does not want one, skip this step.
+
 ## 3. Approve the exact personalization
 
 Show the exact personalized-record plan: file paths, proposed edits, evidence/source and unknowns. Use the existing [Facts](../../01-Projects/Selected-Project/FACTS.md), [Roadmap](../../01-Projects/Selected-Project/roadmap.md), [Decisions](../../01-Projects/Selected-Project/Decisions.md), [Progress](../../01-Projects/Selected-Project/progress.md) and [Daily task plan](../../00-Meta/Daily-Task-Plan.md) as state owners, only when their actual gaps require edits.

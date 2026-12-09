@@ -32,13 +32,13 @@
     {
       "source": "template/shared-skills/handover/SKILL.md",
       "destination": ".agents/skills/handover/SKILL.md",
-      "sha256": "f1f9dc9dd0d74b2aadd640a254fed6840f66c114ba4db91d4c9f7bb8f59d7f7a",
+      "sha256": "374236f5cb3b0b04bdb4584be7c4c7822f40e32c5ff06a98f2b9bad04c225a8f",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/handover/SKILL.md",
       "destination": ".claude/skills/handover/SKILL.md",
-      "sha256": "f1f9dc9dd0d74b2aadd640a254fed6840f66c114ba4db91d4c9f7bb8f59d7f7a",
+      "sha256": "374236f5cb3b0b04bdb4584be7c4c7822f40e32c5ff06a98f2b9bad04c225a8f",
       "mergeKind": "managed-file"
     },
     {
@@ -50,7 +50,7 @@
     {
       "source": "template/03-Resources/Procedures/handover.md",
       "destination": "03-Resources/Procedures/handover.md",
-      "sha256": "c423315cbfa794b8f91e8c337e3433772048ddb5c5feb4ea2fc4ede364c89451",
+      "sha256": "9786f4fef1a3bfefe4a66227497d1340261fc1f6d3fdb3182eab429ccb9a9dd5",
       "mergeKind": "managed-file"
     },
     {
@@ -74,7 +74,7 @@
     {
       "source": "template/Home.md",
       "destination": "Home.md",
-      "sha256": "08dec0618f558902f98380ee41ccfcb12a10efe84acb881dd185175361bbe450",
+      "sha256": "64fd3e42f7280fc2b0972512b6ac541694944094c3562ee0148d783ce5b7ed92",
       "mergeKind": "seed-file"
     },
     {
@@ -98,7 +98,7 @@
     {
       "source": "template/00-Meta/Working-Agreement.md",
       "destination": "00-Meta/Working-Agreement.md",
-      "sha256": "7344de36f8603ba5c6cb94e8602aca1c50294907a13011ca295f3318e35347aa",
+      "sha256": "367aeb736119ca437ec50bc4472405e757645eafe6fe0b81f61ca173cc5d5108",
       "mergeKind": "seed-file"
     },
     {
@@ -278,7 +278,7 @@
     {
       "source": "template/03-Resources/Procedures/first-use.md",
       "destination": "03-Resources/Procedures/first-use.md",
-      "sha256": "ea50c10933ea22314f0027ffb8a29ae5ffd106e30086ada77bdcf38d7a759a85",
+      "sha256": "80af3dc21db6a8448c264e2cf2692ae0e31678e8b7163b6eb5f442b3fae512c9",
       "mergeKind": "managed-file"
     },
     {
@@ -716,13 +716,13 @@
     {
       "source": "template/shared-skills/writing-skills/SKILL.md",
       "destination": ".agents/skills/writing-skills/SKILL.md",
-      "sha256": "8328bb5fd54689e3e10d6b1f5c54ccf3afc5a95415d4d12302b8646e3964c23a",
+      "sha256": "b4439d600c623e90a00812eb9e6bbc9096712aa11c2981645ffb99d20eb2f1d9",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/writing-skills/SKILL.md",
       "destination": ".claude/skills/writing-skills/SKILL.md",
-      "sha256": "8328bb5fd54689e3e10d6b1f5c54ccf3afc5a95415d4d12302b8646e3964c23a",
+      "sha256": "b4439d600c623e90a00812eb9e6bbc9096712aa11c2981645ffb99d20eb2f1d9",
       "mergeKind": "managed-file"
     },
     {
@@ -794,13 +794,13 @@
     {
       "source": "template/shared-skills/next-session/SKILL.md",
       "destination": ".agents/skills/next-session/SKILL.md",
-      "sha256": "2eedbaceccfea27882bd8bbd6c2bf799ee7c3a5415d2f305aec74b8911bc6138",
+      "sha256": "03dcf1b013ab4a3c372232b960e3c50d0939b2395e06513951d5bd4ed0956509",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/next-session/SKILL.md",
       "destination": ".claude/skills/next-session/SKILL.md",
-      "sha256": "2eedbaceccfea27882bd8bbd6c2bf799ee7c3a5415d2f305aec74b8911bc6138",
+      "sha256": "03dcf1b013ab4a3c372232b960e3c50d0939b2395e06513951d5bd4ed0956509",
       "mergeKind": "managed-file"
     },
     {
@@ -866,13 +866,13 @@
     {
       "source": "template/shared-skills/skill-sync/SKILL.md",
       "destination": ".agents/skills/skill-sync/SKILL.md",
-      "sha256": "99d2423fd61573d12a04d8c025ccc4bf76c3b890cd495f85b8ab8026b69b2ec5",
+      "sha256": "5f43139dfad6f47455c468a0f0b2e279c1f86f8ba8e94dce42ee9fc4203eacfe",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/skill-sync/SKILL.md",
       "destination": ".claude/skills/skill-sync/SKILL.md",
-      "sha256": "99d2423fd61573d12a04d8c025ccc4bf76c3b890cd495f85b8ab8026b69b2ec5",
+      "sha256": "5f43139dfad6f47455c468a0f0b2e279c1f86f8ba8e94dce42ee9fc4203eacfe",
       "mergeKind": "managed-file"
     },
     {
@@ -890,13 +890,13 @@
     {
       "source": "template/shared-skills/skill-sync/sync.mjs",
       "destination": ".agents/skills/skill-sync/sync.mjs",
-      "sha256": "91c0e0089b8e71c99ca3c840e140a538d9fcc1e662ee890a119a8ec7be7673f8",
+      "sha256": "12d59f68431d38031c00538f5d81e0e6423a73a9b25793e90741da8100d7e0b6",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/skill-sync/sync.mjs",
       "destination": ".claude/skills/skill-sync/sync.mjs",
-      "sha256": "91c0e0089b8e71c99ca3c840e140a538d9fcc1e662ee890a119a8ec7be7673f8",
+      "sha256": "12d59f68431d38031c00538f5d81e0e6423a73a9b25793e90741da8100d7e0b6",
       "mergeKind": "managed-file"
     },
     {
@@ -974,13 +974,13 @@
     {
       "source": "template/shared-skills/design-check/SKILL.md",
       "destination": ".agents/skills/design-check/SKILL.md",
-      "sha256": "767d0e4233ae71ee888edaa16a9e231c2ed2ded23a71a20a385565b3cbed0a2f",
+      "sha256": "9950896f5809d22f09aad687f3afc4bf8886bbffb31aba8c90bc099d5cc3d32f",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/design-check/SKILL.md",
       "destination": ".claude/skills/design-check/SKILL.md",
-      "sha256": "767d0e4233ae71ee888edaa16a9e231c2ed2ded23a71a20a385565b3cbed0a2f",
+      "sha256": "9950896f5809d22f09aad687f3afc4bf8886bbffb31aba8c90bc099d5cc3d32f",
       "mergeKind": "managed-file"
     },
     {
@@ -1112,25 +1112,25 @@
     {
       "source": "template/shared-skills/session-sync/HOW-IT-WORKS.md",
       "destination": ".agents/skills/session-sync/HOW-IT-WORKS.md",
-      "sha256": "2a951edeb5a38ccc8565dbbd6a92b98feddc7790de5fab466b8b44395db64791",
+      "sha256": "f5598ca94ddbfe8ba54792d8a00338d4efac1b636dd3b2c046285c8230a44be8",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/HOW-IT-WORKS.md",
       "destination": ".claude/skills/session-sync/HOW-IT-WORKS.md",
-      "sha256": "2a951edeb5a38ccc8565dbbd6a92b98feddc7790de5fab466b8b44395db64791",
+      "sha256": "f5598ca94ddbfe8ba54792d8a00338d4efac1b636dd3b2c046285c8230a44be8",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/SKILL.md",
       "destination": ".agents/skills/session-sync/SKILL.md",
-      "sha256": "5024c40e4facb2bab67db2d018e4221cce063bf0e7dd715106519d6870e84970",
+      "sha256": "0726941862706ea66744b78ee3191398fb783a353c5f96ae2b758ed0892789fa",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/SKILL.md",
       "destination": ".claude/skills/session-sync/SKILL.md",
-      "sha256": "5024c40e4facb2bab67db2d018e4221cce063bf0e7dd715106519d6870e84970",
+      "sha256": "0726941862706ea66744b78ee3191398fb783a353c5f96ae2b758ed0892789fa",
       "mergeKind": "managed-file"
     },
     {
@@ -1148,25 +1148,25 @@
     {
       "source": "template/shared-skills/lead-session/SKILL.md",
       "destination": ".agents/skills/lead-session/SKILL.md",
-      "sha256": "3ed0f558cd90ccfc5eac15b5eed9271b21ccfdb343946b4d49ede37f1143ae09",
+      "sha256": "d4f8706b049bc3bdbae3b3ee62971dfc397fcb8f93711fa7cb0ef137d1057efa",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/lead-session/SKILL.md",
       "destination": ".claude/skills/lead-session/SKILL.md",
-      "sha256": "3ed0f558cd90ccfc5eac15b5eed9271b21ccfdb343946b4d49ede37f1143ae09",
+      "sha256": "d4f8706b049bc3bdbae3b3ee62971dfc397fcb8f93711fa7cb0ef137d1057efa",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/lead-session/assets/brief.md",
       "destination": ".agents/skills/lead-session/assets/brief.md",
-      "sha256": "eeccbe0d2d127b45a4dac37ec9d33a9bbdb86962b71fd480bdb1d42ff3c6ba9f",
+      "sha256": "fef854564b32a50ee545cb4a940da4260eaef0c78cae4885bd0d4063dc1b5ed3",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/lead-session/assets/brief.md",
       "destination": ".claude/skills/lead-session/assets/brief.md",
-      "sha256": "eeccbe0d2d127b45a4dac37ec9d33a9bbdb86962b71fd480bdb1d42ff3c6ba9f",
+      "sha256": "fef854564b32a50ee545cb4a940da4260eaef0c78cae4885bd0d4063dc1b5ed3",
       "mergeKind": "managed-file"
     },
     {
@@ -1196,37 +1196,37 @@
     {
       "source": "template/shared-skills/session-sync/state.mjs",
       "destination": ".agents/skills/session-sync/state.mjs",
-      "sha256": "b9147cf3c12837c8c27284d3ceeced53c67659ae06cca7455908fe0f1a62946d",
+      "sha256": "30d441bc0082b70aed3f367c23b7639b3f7f3fc26aeaa3b0e39a0c41498f562c",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/session-sync/state.mjs",
       "destination": ".claude/skills/session-sync/state.mjs",
-      "sha256": "b9147cf3c12837c8c27284d3ceeced53c67659ae06cca7455908fe0f1a62946d",
+      "sha256": "30d441bc0082b70aed3f367c23b7639b3f7f3fc26aeaa3b0e39a0c41498f562c",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/agent-portability/SKILL.md",
       "destination": ".agents/skills/agent-portability/SKILL.md",
-      "sha256": "4c1ee3898b3d70631fe796e513bea56184e238f05a0146dc665092328e4f26b6",
+      "sha256": "7dbafb6301dfc446960e1871bedc803b6820804c274ae6f36bd50595b63974d5",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/agent-portability/SKILL.md",
       "destination": ".claude/skills/agent-portability/SKILL.md",
-      "sha256": "4c1ee3898b3d70631fe796e513bea56184e238f05a0146dc665092328e4f26b6",
+      "sha256": "7dbafb6301dfc446960e1871bedc803b6820804c274ae6f36bd50595b63974d5",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/agent-portability/check.mjs",
       "destination": ".agents/skills/agent-portability/check.mjs",
-      "sha256": "f56fefd8ab4c44468390ffb57afeb8fa053c405cc49aefcc7e6f8a57f5945c12",
+      "sha256": "67e1d2e353297a724c5e3e110db985c99241c77b6338a5c50bcba40473b6ebbb",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/agent-portability/check.mjs",
       "destination": ".claude/skills/agent-portability/check.mjs",
-      "sha256": "f56fefd8ab4c44468390ffb57afeb8fa053c405cc49aefcc7e6f8a57f5945c12",
+      "sha256": "67e1d2e353297a724c5e3e110db985c99241c77b6338a5c50bcba40473b6ebbb",
       "mergeKind": "managed-file"
     },
     {
@@ -1244,13 +1244,13 @@
     {
       "source": "template/shared-skills/agent-portability/sync.mjs",
       "destination": ".agents/skills/agent-portability/sync.mjs",
-      "sha256": "bb02f97e2e53c9dc524530b1fc34dd837ff2c317862109d34d2c577b7b28037f",
+      "sha256": "e9a95d84a6de4d8260442cf63d9fcf28d50f0c114d9561fb88c460e63e3c4f1a",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/agent-portability/sync.mjs",
       "destination": ".claude/skills/agent-portability/sync.mjs",
-      "sha256": "bb02f97e2e53c9dc524530b1fc34dd837ff2c317862109d34d2c577b7b28037f",
+      "sha256": "e9a95d84a6de4d8260442cf63d9fcf28d50f0c114d9561fb88c460e63e3c4f1a",
       "mergeKind": "managed-file"
     },
     {
@@ -1311,6 +1311,594 @@
       "source": "template/shared-skills/answer-page/page.mjs",
       "destination": ".claude/skills/answer-page/page.mjs",
       "sha256": "beb3675c72c03cf453209bfb56e9b34194632efba1daadfc58ef679cfc240583",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/REFERENCE.md",
+      "destination": ".agents/skills/view-usage/REFERENCE.md",
+      "sha256": "b6064c8c391594210cc3f44705d4a79535f72f81703029bc0619d726ae4fbdc8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/REFERENCE.md",
+      "destination": ".claude/skills/view-usage/REFERENCE.md",
+      "sha256": "b6064c8c391594210cc3f44705d4a79535f72f81703029bc0619d726ae4fbdc8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/SKILL.md",
+      "destination": ".agents/skills/view-usage/SKILL.md",
+      "sha256": "8ab700e73249ff2839b137df7cfab040a7779338ca08e383930636807c0ffa51",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/SKILL.md",
+      "destination": ".claude/skills/view-usage/SKILL.md",
+      "sha256": "8ab700e73249ff2839b137df7cfab040a7779338ca08e383930636807c0ffa51",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/findings.mjs",
+      "destination": ".agents/skills/view-usage/lib/findings.mjs",
+      "sha256": "54487239d44f76360c32b38eee8194f9f3c53dc2bd4356f529917c4b7ca488ec",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/findings.mjs",
+      "destination": ".claude/skills/view-usage/lib/findings.mjs",
+      "sha256": "54487239d44f76360c32b38eee8194f9f3c53dc2bd4356f529917c4b7ca488ec",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/metrics.mjs",
+      "destination": ".agents/skills/view-usage/lib/metrics.mjs",
+      "sha256": "2017ddeb4b7652f50c9ccf668acf3aa0cd68c0d5d2df0e26f7c3e1a680860075",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/metrics.mjs",
+      "destination": ".claude/skills/view-usage/lib/metrics.mjs",
+      "sha256": "2017ddeb4b7652f50c9ccf668acf3aa0cd68c0d5d2df0e26f7c3e1a680860075",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/report.mjs",
+      "destination": ".agents/skills/view-usage/lib/report.mjs",
+      "sha256": "8792f7cbf507c4bd3f15efad7dc3f35f50a74e4a0344dfbed5ca3a8d14f12dc3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/report.mjs",
+      "destination": ".claude/skills/view-usage/lib/report.mjs",
+      "sha256": "8792f7cbf507c4bd3f15efad7dc3f35f50a74e4a0344dfbed5ca3a8d14f12dc3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/scan.mjs",
+      "destination": ".agents/skills/view-usage/lib/scan.mjs",
+      "sha256": "66383ddfa11724df76e788b9ab26af6c53a83a550c27134dcc1d0ddfefc124b1",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/scan.mjs",
+      "destination": ".claude/skills/view-usage/lib/scan.mjs",
+      "sha256": "66383ddfa11724df76e788b9ab26af6c53a83a550c27134dcc1d0ddfefc124b1",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/words.mjs",
+      "destination": ".agents/skills/view-usage/lib/words.mjs",
+      "sha256": "bebaf300a26297020342473a211cba4ba92a86cae0a11805064972ee92eaa97b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/lib/words.mjs",
+      "destination": ".claude/skills/view-usage/lib/words.mjs",
+      "sha256": "bebaf300a26297020342473a211cba4ba92a86cae0a11805064972ee92eaa97b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/prices.json",
+      "destination": ".agents/skills/view-usage/prices.json",
+      "sha256": "b260212365a03a95118aa498d229482d097bb0b1d06ed8d9e84018270dcfa4cc",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/prices.json",
+      "destination": ".claude/skills/view-usage/prices.json",
+      "sha256": "b260212365a03a95118aa498d229482d097bb0b1d06ed8d9e84018270dcfa4cc",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/render-page.mjs",
+      "destination": ".agents/skills/view-usage/render-page.mjs",
+      "sha256": "1610710aedfba2a57e7e6b160d17111d33bc89549aaca8b627e9541f9f20f2c9",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/render-page.mjs",
+      "destination": ".claude/skills/view-usage/render-page.mjs",
+      "sha256": "1610710aedfba2a57e7e6b160d17111d33bc89549aaca8b627e9541f9f20f2c9",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/rules.json",
+      "destination": ".agents/skills/view-usage/rules.json",
+      "sha256": "25047362b2955e920cbfffd41a6198572fd4b9303d7c2b8040677bfb8da96d1f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/rules.json",
+      "destination": ".claude/skills/view-usage/rules.json",
+      "sha256": "25047362b2955e920cbfffd41a6198572fd4b9303d7c2b8040677bfb8da96d1f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/view-usage.mjs",
+      "destination": ".agents/skills/view-usage/view-usage.mjs",
+      "sha256": "7144411bdbcd8efdcf58f3060b8f5d7983e62b5f24547a08ba8fbe7069c25c1d",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/view-usage/view-usage.mjs",
+      "destination": ".claude/skills/view-usage/view-usage.mjs",
+      "sha256": "7144411bdbcd8efdcf58f3060b8f5d7983e62b5f24547a08ba8fbe7069c25c1d",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/code-mode/SKILL.md",
+      "destination": ".agents/skills/code-mode/SKILL.md",
+      "sha256": "07bff1e7f968431d924d91cf564bb4ad99192aabdc723fb5264b24d14a71d716",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/code-mode/SKILL.md",
+      "destination": ".claude/skills/code-mode/SKILL.md",
+      "sha256": "07bff1e7f968431d924d91cf564bb4ad99192aabdc723fb5264b24d14a71d716",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/session-control/SKILL.md",
+      "destination": ".agents/skills/session-control/SKILL.md",
+      "sha256": "4fe6184b37145e479b6ef9a4f077907aada3f9a8a0ed488755e7e42abe5563f8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/session-control/SKILL.md",
+      "destination": ".claude/skills/session-control/SKILL.md",
+      "sha256": "4fe6184b37145e479b6ef9a4f077907aada3f9a8a0ed488755e7e42abe5563f8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/session-control/session-control.sh",
+      "destination": ".agents/skills/session-control/session-control.sh",
+      "sha256": "6a1e09c0698e2bd66978bdafef20f1d0ebf14be6199bca3d224f81e0b4d72bce",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/session-control/session-control.sh",
+      "destination": ".claude/skills/session-control/session-control.sh",
+      "sha256": "6a1e09c0698e2bd66978bdafef20f1d0ebf14be6199bca3d224f81e0b4d72bce",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/account-switch/SKILL.md",
+      "destination": ".agents/skills/account-switch/SKILL.md",
+      "sha256": "157ef9f8b353e3cf1129e7acd307183df9c36cc00cf6b76fdddde4d087f3ac5a",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/account-switch/SKILL.md",
+      "destination": ".claude/skills/account-switch/SKILL.md",
+      "sha256": "157ef9f8b353e3cf1129e7acd307183df9c36cc00cf6b76fdddde4d087f3ac5a",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/account-switch/claude-switch",
+      "destination": ".agents/skills/account-switch/claude-switch",
+      "sha256": "7656044c869d09034ac59dd6f922ea1d8186ec9c107e63efad656c30f45651cc",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/account-switch/claude-switch",
+      "destination": ".claude/skills/account-switch/claude-switch",
+      "sha256": "7656044c869d09034ac59dd6f922ea1d8186ec9c107e63efad656c30f45651cc",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/SKILL.md",
+      "destination": ".agents/skills/design-inspiration/SKILL.md",
+      "sha256": "3a37cd0b846e6b8ada26081e4049c6534b7be7f60462aab4affebe95c3aee9cd",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/SKILL.md",
+      "destination": ".claude/skills/design-inspiration/SKILL.md",
+      "sha256": "3a37cd0b846e6b8ada26081e4049c6534b7be7f60462aab4affebe95c3aee9cd",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/examples/design-brief.example.json",
+      "destination": ".agents/skills/design-inspiration/examples/design-brief.example.json",
+      "sha256": "5cf61d316d0ec72b91326a19344e2258f1fc92b4d5f2650b39ebffd5ad7fd2ae",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/examples/design-brief.example.json",
+      "destination": ".claude/skills/design-inspiration/examples/design-brief.example.json",
+      "sha256": "5cf61d316d0ec72b91326a19344e2258f1fc92b4d5f2650b39ebffd5ad7fd2ae",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/examples/tokens.example.json",
+      "destination": ".agents/skills/design-inspiration/examples/tokens.example.json",
+      "sha256": "66dea54e03c144fc90f0822cf33a008f1ab437b03c4dc4377f7e2db607b0b3de",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/examples/tokens.example.json",
+      "destination": ".claude/skills/design-inspiration/examples/tokens.example.json",
+      "sha256": "66dea54e03c144fc90f0822cf33a008f1ab437b03c4dc4377f7e2db607b0b3de",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/inspire.mjs",
+      "destination": ".agents/skills/design-inspiration/inspire.mjs",
+      "sha256": "a7191fff4e1122bf19c06bb7293ffa0c8592ff17954870f012d47f19e008aeea",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/inspire.mjs",
+      "destination": ".claude/skills/design-inspiration/inspire.mjs",
+      "sha256": "a7191fff4e1122bf19c06bb7293ffa0c8592ff17954870f012d47f19e008aeea",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/brief-schema.md",
+      "destination": ".agents/skills/design-inspiration/references/brief-schema.md",
+      "sha256": "6c9e4bb2ae48ed5298ff6a2ba7b124e7f6d0afab1a1aedb9ddcb80572912e962",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/brief-schema.md",
+      "destination": ".claude/skills/design-inspiration/references/brief-schema.md",
+      "sha256": "6c9e4bb2ae48ed5298ff6a2ba7b124e7f6d0afab1a1aedb9ddcb80572912e962",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/contrast-rules.md",
+      "destination": ".agents/skills/design-inspiration/references/contrast-rules.md",
+      "sha256": "c7ce46ed6aeae3b56d9d6d9ba138941cdf0bcb932c4c4b9ff52398fe971eec86",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/contrast-rules.md",
+      "destination": ".claude/skills/design-inspiration/references/contrast-rules.md",
+      "sha256": "c7ce46ed6aeae3b56d9d6d9ba138941cdf0bcb932c4c4b9ff52398fe971eec86",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/editions.md",
+      "destination": ".agents/skills/design-inspiration/references/editions.md",
+      "sha256": "93d630c7ab3966a4c6f34b938ce86bda7b9a76342aa8cc57f4eb2a0b262fe2a5",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/editions.md",
+      "destination": ".claude/skills/design-inspiration/references/editions.md",
+      "sha256": "93d630c7ab3966a4c6f34b938ce86bda7b9a76342aa8cc57f4eb2a0b262fe2a5",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/fix-catalogue.md",
+      "destination": ".agents/skills/design-inspiration/references/fix-catalogue.md",
+      "sha256": "59b00e7fd0706a477bd49f4ac061763f9a4d750420671e597e64e717cdb5767c",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/fix-catalogue.md",
+      "destination": ".claude/skills/design-inspiration/references/fix-catalogue.md",
+      "sha256": "59b00e7fd0706a477bd49f4ac061763f9a4d750420671e597e64e717cdb5767c",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/interview.md",
+      "destination": ".agents/skills/design-inspiration/references/interview.md",
+      "sha256": "2edbca84a76e94583bdeb99e8393af612dec2805902b1239cd9a26c2b54866f0",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/interview.md",
+      "destination": ".claude/skills/design-inspiration/references/interview.md",
+      "sha256": "2edbca84a76e94583bdeb99e8393af612dec2805902b1239cd9a26c2b54866f0",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/profile-board.md",
+      "destination": ".agents/skills/design-inspiration/references/profile-board.md",
+      "sha256": "58c611a4293e0acb98af92648fcdf0215451792366b3917fd33a98199915c229",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/profile-board.md",
+      "destination": ".claude/skills/design-inspiration/references/profile-board.md",
+      "sha256": "58c611a4293e0acb98af92648fcdf0215451792366b3917fd33a98199915c229",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/profile-calm-system.md",
+      "destination": ".agents/skills/design-inspiration/references/profile-calm-system.md",
+      "sha256": "d5358a9f5e0f43915b10f922e81903284b68c9e2a3892d649286731693a82d6a",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/profile-calm-system.md",
+      "destination": ".claude/skills/design-inspiration/references/profile-calm-system.md",
+      "sha256": "d5358a9f5e0f43915b10f922e81903284b68c9e2a3892d649286731693a82d6a",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/test/inspire.test.mjs",
+      "destination": ".agents/skills/design-inspiration/test/inspire.test.mjs",
+      "sha256": "3a921d31527a672f9f9ae0d29cfbb8046a184570c3fb74803075db0d791d942b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/test/inspire.test.mjs",
+      "destination": ".claude/skills/design-inspiration/test/inspire.test.mjs",
+      "sha256": "3a921d31527a672f9f9ae0d29cfbb8046a184570c3fb74803075db0d791d942b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/SKILL.md",
+      "destination": ".agents/skills/astryx-pages/SKILL.md",
+      "sha256": "010321344a34f233737bcb6e425945d0aa413a3e8b225c9fef1973476ba913c3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/SKILL.md",
+      "destination": ".claude/skills/astryx-pages/SKILL.md",
+      "sha256": "010321344a34f233737bcb6e425945d0aa413a3e8b225c9fef1973476ba913c3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/NOTICE.md",
+      "destination": ".agents/skills/astryx-pages/kit/NOTICE.md",
+      "sha256": "a45183971f8c0cacb70c8f7484566a20af10d99f54a643e96d4a9e89cca84d06",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/NOTICE.md",
+      "destination": ".claude/skills/astryx-pages/kit/NOTICE.md",
+      "sha256": "a45183971f8c0cacb70c8f7484566a20af10d99f54a643e96d4a9e89cca84d06",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/README.md",
+      "destination": ".agents/skills/astryx-pages/kit/README.md",
+      "sha256": "ab50a8460703aa897a93fb316d31e50ccbff9396145bd290e322d9988850c507",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/README.md",
+      "destination": ".claude/skills/astryx-pages/kit/README.md",
+      "sha256": "ab50a8460703aa897a93fb316d31e50ccbff9396145bd290e322d9988850c507",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/asx-components.css",
+      "destination": ".agents/skills/astryx-pages/kit/asx-components.css",
+      "sha256": "6348fd48f6f6b8369a255a4723dcedafc4688f69c8a0ea9d40f9d8e3a659cec7",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/asx-components.css",
+      "destination": ".claude/skills/astryx-pages/kit/asx-components.css",
+      "sha256": "6348fd48f6f6b8369a255a4723dcedafc4688f69c8a0ea9d40f9d8e3a659cec7",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/asx-page.js",
+      "destination": ".agents/skills/astryx-pages/kit/asx-page.js",
+      "sha256": "10ee427e77f3fb21896c63b45a8f66569bf7b3f26316f55267134dca0167020e",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/asx-page.js",
+      "destination": ".claude/skills/astryx-pages/kit/asx-page.js",
+      "sha256": "10ee427e77f3fb21896c63b45a8f66569bf7b3f26316f55267134dca0167020e",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/build-page.mjs",
+      "destination": ".agents/skills/astryx-pages/kit/build-page.mjs",
+      "sha256": "20983f4880134c03a7bb7493300d324f0ee594c82b8fe5742eea55bbd7964c99",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/build-page.mjs",
+      "destination": ".claude/skills/astryx-pages/kit/build-page.mjs",
+      "sha256": "20983f4880134c03a7bb7493300d324f0ee594c82b8fe5742eea55bbd7964c99",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/sample-Brand.md",
+      "destination": ".agents/skills/astryx-pages/kit/sample-Brand.md",
+      "sha256": "ce350c5b6cf57652289b8df4599f72740025a3ad100c859ae03f26c8249fbd23",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/sample-Brand.md",
+      "destination": ".claude/skills/astryx-pages/kit/sample-Brand.md",
+      "sha256": "ce350c5b6cf57652289b8df4599f72740025a3ad100c859ae03f26c8249fbd23",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/archive-page.html",
+      "destination": ".agents/skills/astryx-pages/kit/templates/archive-page.html",
+      "sha256": "510506549009bf6d16e06ed7147811b56d67ac10727f7774889841ea8ea82b20",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/archive-page.html",
+      "destination": ".claude/skills/astryx-pages/kit/templates/archive-page.html",
+      "sha256": "510506549009bf6d16e06ed7147811b56d67ac10727f7774889841ea8ea82b20",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/communication-page.html",
+      "destination": ".agents/skills/astryx-pages/kit/templates/communication-page.html",
+      "sha256": "c7f20fc5e59038fe22894a417ee874a46e808ffed331e0bff86a8afe5fc6d421",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/communication-page.html",
+      "destination": ".claude/skills/astryx-pages/kit/templates/communication-page.html",
+      "sha256": "c7f20fc5e59038fe22894a417ee874a46e808ffed331e0bff86a8afe5fc6d421",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/status-first-page.html",
+      "destination": ".agents/skills/astryx-pages/kit/templates/status-first-page.html",
+      "sha256": "1898ff2eb0ff46d01842616331de39492e9332f74632b6037f35c6fcd06e70d3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/status-first-page.html",
+      "destination": ".claude/skills/astryx-pages/kit/templates/status-first-page.html",
+      "sha256": "1898ff2eb0ff46d01842616331de39492e9332f74632b6037f35c6fcd06e70d3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/test/asx-page.test.mjs",
+      "destination": ".agents/skills/astryx-pages/kit/test/asx-page.test.mjs",
+      "sha256": "4fb7f463addd48a8e36efb44f277a0a2fabfb1ff29c7c165686b225c977c7869",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/test/asx-page.test.mjs",
+      "destination": ".claude/skills/astryx-pages/kit/test/asx-page.test.mjs",
+      "sha256": "4fb7f463addd48a8e36efb44f277a0a2fabfb1ff29c7c165686b225c977c7869",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/theme-sample.css",
+      "destination": ".agents/skills/astryx-pages/kit/theme-sample.css",
+      "sha256": "9e37ebad3380895300ea18f12a084fd03a3b9b383049411bf8685f3a8066604d",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/theme-sample.css",
+      "destination": ".claude/skills/astryx-pages/kit/theme-sample.css",
+      "sha256": "9e37ebad3380895300ea18f12a084fd03a3b9b383049411bf8685f3a8066604d",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/SKILL.md",
+      "destination": ".agents/skills/reviewer-slides/SKILL.md",
+      "sha256": "bc019235656b04264ba47a49e6337398a29e11306432fc55fb82868472e69be9",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/SKILL.md",
+      "destination": ".claude/skills/reviewer-slides/SKILL.md",
+      "sha256": "bc019235656b04264ba47a49e6337398a29e11306432fc55fb82868472e69be9",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/assets/body.html",
+      "destination": ".agents/skills/reviewer-slides/assets/body.html",
+      "sha256": "31eb030e184cd65c4b9c7942476b2fad05dac3977519024f757b997f5a3e5443",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/assets/body.html",
+      "destination": ".claude/skills/reviewer-slides/assets/body.html",
+      "sha256": "31eb030e184cd65c4b9c7942476b2fad05dac3977519024f757b997f5a3e5443",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/assets/reviewer.js",
+      "destination": ".agents/skills/reviewer-slides/assets/reviewer.js",
+      "sha256": "1009e26070931c682edb0f24676b48815e6b1d98fa7474ff1a8dc5c01e7ce168",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/assets/reviewer.js",
+      "destination": ".claude/skills/reviewer-slides/assets/reviewer.js",
+      "sha256": "1009e26070931c682edb0f24676b48815e6b1d98fa7474ff1a8dc5c01e7ce168",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/assets/shoot.html",
+      "destination": ".agents/skills/reviewer-slides/assets/shoot.html",
+      "sha256": "56933e943555007caa1e0b023924b5e3907b823806bd5b62e68556b99aaca843",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/assets/shoot.html",
+      "destination": ".claude/skills/reviewer-slides/assets/shoot.html",
+      "sha256": "56933e943555007caa1e0b023924b5e3907b823806bd5b62e68556b99aaca843",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/scripts/make_review.py",
+      "destination": ".agents/skills/reviewer-slides/scripts/make_review.py",
+      "sha256": "debd95f7b4092fa79c7c287b3443e09f7dfe052ffe787a427352c82a858a22dd",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/scripts/make_review.py",
+      "destination": ".claude/skills/reviewer-slides/scripts/make_review.py",
+      "sha256": "debd95f7b4092fa79c7c287b3443e09f7dfe052ffe787a427352c82a858a22dd",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/scripts/pdf_pages.swift",
+      "destination": ".agents/skills/reviewer-slides/scripts/pdf_pages.swift",
+      "sha256": "f3d1187d1d3405066aaa728c7ecda42b489b6ca7ee10bdcbb5c9ffa41b005a63",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/scripts/pdf_pages.swift",
+      "destination": ".claude/skills/reviewer-slides/scripts/pdf_pages.swift",
+      "sha256": "f3d1187d1d3405066aaa728c7ecda42b489b6ca7ee10bdcbb5c9ffa41b005a63",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/scripts/read_review.py",
+      "destination": ".agents/skills/reviewer-slides/scripts/read_review.py",
+      "sha256": "59ef9a29405e79533cc478e8c5fc35e0bbd7e8368e1a9d3f128db7bccb686f3b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/reviewer-slides/scripts/read_review.py",
+      "destination": ".claude/skills/reviewer-slides/scripts/read_review.py",
+      "sha256": "59ef9a29405e79533cc478e8c5fc35e0bbd7e8368e1a9d3f128db7bccb686f3b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/frames.md",
+      "destination": ".agents/skills/design-inspiration/references/frames.md",
+      "sha256": "57ea4b66b4685c3b8f5f6843eabd60b165d32332354f1846714432fe3e4f806e",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-inspiration/references/frames.md",
+      "destination": ".claude/skills/design-inspiration/references/frames.md",
+      "sha256": "57ea4b66b4685c3b8f5f6843eabd60b165d32332354f1846714432fe3e4f806e",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/optmise-workflow/SKILL.md",
+      "destination": ".agents/skills/optmise-workflow/SKILL.md",
+      "sha256": "59502807a22824cfd63cd69b97ad78555e8c18bc8a84723984d788eca4fc8fc8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/optmise-workflow/SKILL.md",
+      "destination": ".claude/skills/optmise-workflow/SKILL.md",
+      "sha256": "59502807a22824cfd63cd69b97ad78555e8c18bc8a84723984d788eca4fc8fc8",
       "mergeKind": "managed-file"
     }
   ]

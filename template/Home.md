@@ -50,4 +50,5 @@ Current values live in these owners. Home only points to them. Any other project
 - Daily work: [Focus](00-Meta/Daily-Task-Plan.md), [Capture](03-Resources/Procedures/capture.md), [Review](03-Resources/Procedures/review.md).
 - Maps: [Operating](00-Meta/README.md), [Projects](01-Projects/README.md), [Project index](01-Projects/Index.md), [Seeded project](01-Projects/Selected-Project/README.md), [Resources](03-Resources/README.md), [Procedures](03-Resources/Procedures/README.md).
 - Who I am: [Profile](00-Meta/Profile.md) sets how answers are given and what is never touched.
+- Your brand: `00-Meta/Brand.md` gives the colours, type and voice that `design-check` and `writing-check` follow. [First use](03-Resources/Procedures/first-use.md) offers to create it from the template when it is missing.
 - Reference: [Assistant route](00-Meta/AGENTS.md), [Cross-project decisions](00-Meta/Decisions.md), [PARA + CODE](03-Resources/PARA-CODE.md), [Areas](02-Areas/Areas.md), [Learning and scaling](03-Resources/Procedures/learning-and-scaling.md), [Archive guide](04-Archives/Projects/Archive-Guide.md), [Daily template](05-Daily/daily-template.md).

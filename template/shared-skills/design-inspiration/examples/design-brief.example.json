@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "brand": {
+    "name": "Quillbrook Studio",
+    "colours": {
+      "primary": "#3E6B5A",
+      "secondary": "#C9822B",
+      "neutral": "#6B7A74"
+    },
+    "fontName": "Quillsans"
+  },
+  "purpose": "decide",
+  "audience": "me-laptop-phone",
+  "density": "balanced",
+  "mood": "calm",
+  "themes": "follow-device",
+  "never": ["red-unless-blocked", "jargon", "self-moving", "unsourced-numbers"],
+  "neverOwn": ["Decorative gradients"],
+  "inspirations": [
+    {
+      "kind": "board",
+      "profile": "board",
+      "mood": "cards in columns, you can see the state of the work at a glance"
+    },
+    {
+      "kind": "calm-system",
+      "profile": "calm-system",
+      "mood": "big titles, tidy grouped lists, nothing shouting",
+      "named": "a phone settings app"
+    }
+  ],
+  "answers": {
+    "q1": "A and B: a board of cards, and calm settings-style lists",
+    "q2": "B: deciding what needs me next",
+    "q3": "B: me, on laptop and phone",
+    "q4": "B: balanced",
+    "q5": "A: calm with one green accent; colours #3E6B5A, #C9822B, #6B7A74; brand name Quillbrook Studio; font Quillsans",
+    "q6": "A: follow my device",
+    "q7": "All four, plus no decorative gradients"
+  }
+}

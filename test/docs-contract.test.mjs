@@ -443,3 +443,39 @@ test('the harness count check fires on a planted wrong number and passes on the 
   assert.ok(harnessCountProblems(wrongFolders, creates).length > 0);
   assert.deepEqual(harnessCountProblems(`up to ${creates.files.length} harness files and ${creates.folders.length} folders`, creates), []);
 });
+
+test('a fresh install has a first-run path to Brand.md: First use offers the template and Home names the file', async () => {
+  const firstUse = await readFile(path.join(sourceRoot, 'template/03-Resources/Procedures/first-use.md'), 'utf8');
+  const step = firstUse.match(/^## 2b\. Brand file[^\n]*\n([\s\S]*?)^## 3\./m)?.[1] ?? '';
+  for (const required of ['`00-Meta/Brand.md`', '`writing-check` skill folder', 'exact plan', 'approval']) {
+    assert.ok(step.includes(required), `first-use.md step 2b is missing: ${required}`);
+  }
+  const home = await readFile(path.join(sourceRoot, 'template/Home.md'), 'utf8');
+  assert.match(home, /^- Your brand: `00-Meta\/Brand\.md`/m, 'Home.md does not name the brand file');
+  await readFile(path.join(sourceRoot, 'template/shared-skills/writing-check/assets/Brand.md'), 'utf8');
+});
+
+test('the Codex bullet says the starter skills pass the default listing budget and what to do, and names the command-family route', async () => {
+  const docs = await read('docs/other-agent-tools.md');
+  const codex = docs.match(/^- \*\*Codex\.\*\*[\s\S]*?(?=^- \*\*|^## )/m)?.[0] ?? '';
+  for (const required of ['8,000', 'already go past', 'raise the budget right after install', 'P9 REVIEW']) {
+    assert.ok(codex.includes(required), `the Codex bullet is missing: ${required}`);
+  }
+  for (const required of ['saves an approval as the exact command', 'one small script', 'lists its allowed subcommands', 'keep a `not_match` line', 'never change anything outside the machine', 'matches every command that starts with the listed words', 'whose listed subcommands only read', '--print-user-config codex']) {
+    assert.ok(codex.includes(required), `the Codex bullet is missing the command-family route: ${required}`);
+  }
+});
+
+test('the skill-sync text says where the drift item appears and what it skips', async () => {
+  const text = await read('template/shared-skills/skill-sync/SKILL.md');
+  for (const required of ['adapter-description-drift', 'appears under Need your review', 'in quotes or over several lines is not compared']) {
+    assert.ok(text.includes(required), `the skill-sync text is missing: ${required}`);
+  }
+});
+
+test('the working agreement template offers the named-go and bug-layer examples', async () => {
+  const text = await read('template/00-Meta/Working-Agreement.md');
+  for (const required of ['changes only when I name the change', 'label each observation as screen, client state or server']) {
+    assert.ok(text.includes(required), `the working agreement template is missing: ${required}`);
+  }
+});

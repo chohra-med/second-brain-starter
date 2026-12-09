@@ -1,0 +1,28 @@
+#!/bin/bash
+# Test stand-in for `claude`, used only by run-tests.sh.
+# - `auth status --json`: runs the real binary (throwaway profile, never signed in) and marks it
+#   signed in, unless FAKE_SIGNED_OUT=1. No sign-in happens and no account is read.
+# - anything else (an interactive `--resume <id>`): runs ONE turn of the real Claude Code binary in
+#   --bare print mode against the local stub API, so the transcript, the registry and the resume
+#   lookup are the real ones. The prompt comes from $FAKE_PROMPT_FILE when it exists.
+set -u
+cfg="${CLAUDE_CONFIG_DIR:-unset}"
+printf 'config=%s args=%s\n' "$cfg" "$*" >> "$FAKE_DIR/wrapper.log"
+netenv=(HTTPS_PROXY="http://127.0.0.1:9" HTTP_PROXY="http://127.0.0.1:9" NO_PROXY="127.0.0.1,localhost"
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 DISABLE_TELEMETRY=1 DISABLE_ERROR_REPORTING=1 DISABLE_AUTOUPDATER=1)
+if [ "${1:-} ${2:-}" = "auth status" ]; then
+  out=$(env "${netenv[@]}" "$REAL_CLAUDE" auth status --json </dev/null 2>/dev/null)
+  python3 -I -c '
+import json, os, sys
+d = json.loads(sys.argv[1])
+if os.environ.get("FAKE_SIGNED_OUT") != "1":
+    d["loggedIn"] = True
+    d["authMethod"] = "claude.ai"
+    d["orgName"] = "Testorg Fakename"   # must show in `status` only, never in logs, asks or switch output
+print(json.dumps(d))' "$out"
+  exit 0
+fi
+prompt="resumed turn"
+[ -n "${FAKE_PROMPT_FILE:-}" ] && [ -f "$FAKE_PROMPT_FILE" ] && prompt=$(cat "$FAKE_PROMPT_FILE")
+exec env "${netenv[@]}" ANTHROPIC_BASE_URL="http://127.0.0.1:$STUB_PORT" ANTHROPIC_API_KEY="stub-not-a-real-key" \
+  "$REAL_CLAUDE" --bare -p "$prompt" "$@" --output-format json < /dev/null >> "$FAKE_DIR/claude-out.jsonl" 2>> "$FAKE_DIR/claude-err.txt"

@@ -15,11 +15,18 @@ A fresh chat that reads one clean note beats a long chat that remembers everythi
 - You corrected the same thing twice.
 - The chat holds several finished side trails that the next step does not need.
 - You are about to stop for a while and want to restart without rereading.
+- The context has passed the context limit you work with. Hand over instead of carrying on.
+- The session sat idle for 60 minutes or more with its context above that limit. Hand over instead of resuming it.
+
+## Resume or start fresh
+
+- A cold large session rewrites its whole cache on each wake, so waking a large idle session costs more than a fresh start. A small session may be resumed.
+- The fresh session starts on the default model. A resumed session keeps the model it was saved on, so add a model flag when resuming.
 
 ## Steps
 
 1. State the goal in one sentence. If you cannot, stop and ask the person what the work is for.
-2. Collect from this chat only what the next chat needs, in the five parts below. Keep each part short.
+2. Collect from this chat only what the next chat needs, in the five parts below. Keep each part short. If this chat agreed how a kind of work is done from now on (a flow, a template, a design), write it into the project's `Decisions.md` first and link that record in the note. A note is read once; the next tool reads the project record.
 3. Check every line of State against the file or output it rests on. A line you cannot check is written as `unverified`. Never write `done` because it was discussed.
 4. Leave out dead ends, tool output, old drafts, long logs and anything a workspace record already holds. Point to that record by its full path instead of copying it. Never write a secret, a key or a password.
 5. Write the note at once. Asking for a handover is the yes, so do not stop at a draft. Save it to `00-Meta/Handovers/<session-name>-YYYY-MM-DD-part<N>.md`: the session's name (the name the person gave the chat, else a short slug), the date, and the next free part number for that session name, starting at `part1`. Never overwrite a note.
@@ -77,9 +84,11 @@ To look at the note first: `open "<full absolute path of the note>"`.
 
 Always use the full absolute path in double quotes, because workspace paths can contain spaces. A bare file name or a relative path is wrong: the new session may start in another folder.
 
+When the new session starts in a folder outside this workspace (a connected repository or one of its working trees), the paste line names the workspace rules first: `Read "<full absolute path of the workspace AGENTS.md>" and "<full absolute path of the note>", then continue from the note's Next action. Ask before reading anything they do not name.` A tool loads the rules file and the skills of the folder it starts in, so without this the workspace gates and skills are not loaded there.
+
 ## In the fresh chat
 
-1. Read the note, then only the paths it names.
+1. Read the note, then only its Read first paths, with narrow reads. Do not reopen the old session to look something up; read the note or the files it names instead.
 2. Say the goal back in one line.
 3. If the note and a file disagree, the file wins. Say so, and correct the note.
 4. Do the Next action.
