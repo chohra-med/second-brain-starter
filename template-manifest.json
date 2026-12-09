@@ -74,7 +74,7 @@
     {
       "source": "template/Home.md",
       "destination": "Home.md",
-      "sha256": "64fd3e42f7280fc2b0972512b6ac541694944094c3562ee0148d783ce5b7ed92",
+      "sha256": "0d89c5351faeb96d16856f310ddd9076d2cd12e91d31a4467b2b7c4de7712eed",
       "mergeKind": "seed-file"
     },
     {
@@ -98,7 +98,7 @@
     {
       "source": "template/00-Meta/Working-Agreement.md",
       "destination": "00-Meta/Working-Agreement.md",
-      "sha256": "367aeb736119ca437ec50bc4472405e757645eafe6fe0b81f61ca173cc5d5108",
+      "sha256": "88309d722155017bb5253e8d24b8c6c90ebff3af3b6603e990973b8b78517f6e",
       "mergeKind": "seed-file"
     },
     {
@@ -270,6 +270,18 @@
       "mergeKind": "managed-file"
     },
     {
+      "source": "template/03-Resources/Learning/Workflows-Learning-openOS.html",
+      "destination": "03-Resources/Learning/Workflows-Learning-openOS.html",
+      "sha256": "87935a3f1449daf46a97ae28e4dfbba88ae688321ffad8bd810e6854c9db608c",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/03-Resources/Learning/ADDED-VALUE.md",
+      "destination": "03-Resources/Learning/ADDED-VALUE.md",
+      "sha256": "9dd2133e3642d42a897388b2bd327ab4e003a4092e412a705b1beb9ac9afb3e6",
+      "mergeKind": "managed-file"
+    },
+    {
       "source": "template/03-Resources/Procedures/README.md",
       "destination": "03-Resources/Procedures/README.md",
       "sha256": "edc6b2462e413201d46bd148e69c7939f22eb08d2e6dd8f3016996d123e3b088",
@@ -314,7 +326,7 @@
     {
       "source": "template/03-Resources/Procedures/quick-start.md",
       "destination": "03-Resources/Procedures/quick-start.md",
-      "sha256": "606617dd6a4e75d60698ac1cb490404a40b7a90a51505f7bf1caf3aa59ed09a5",
+      "sha256": "d755cd2e660e057b04de47e49e718d27386602e462a54d9266e24f9476b13bca",
       "mergeKind": "managed-file"
     },
     {
@@ -1899,6 +1911,54 @@
       "source": "template/shared-skills/optmise-workflow/SKILL.md",
       "destination": ".claude/skills/optmise-workflow/SKILL.md",
       "sha256": "59502807a22824cfd63cd69b97ad78555e8c18bc8a84723984d788eca4fc8fc8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/SKILL.md",
+      "destination": ".agents/skills/design-from-tokens/SKILL.md",
+      "sha256": "11ad4c4b8eaddafdaa8c7550481bdccc568bffad6d914cbc7b475df6d16fb975",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/SKILL.md",
+      "destination": ".claude/skills/design-from-tokens/SKILL.md",
+      "sha256": "11ad4c4b8eaddafdaa8c7550481bdccc568bffad6d914cbc7b475df6d16fb975",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/assets/options-page.html",
+      "destination": ".agents/skills/design-from-tokens/assets/options-page.html",
+      "sha256": "a5ffcf8d7308a6fa4c4c79454852c1f8a884a6064e1455384cbfd617304c4217",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/assets/options-page.html",
+      "destination": ".claude/skills/design-from-tokens/assets/options-page.html",
+      "sha256": "a5ffcf8d7308a6fa4c4c79454852c1f8a884a6064e1455384cbfd617304c4217",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/references/local-bindings.md",
+      "destination": ".agents/skills/design-from-tokens/references/local-bindings.md",
+      "sha256": "e3592a5db5ff0c55ef6bb6f334f815c2696e9448fef62560e9b6b8a281555110",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/references/local-bindings.md",
+      "destination": ".claude/skills/design-from-tokens/references/local-bindings.md",
+      "sha256": "e3592a5db5ff0c55ef6bb6f334f815c2696e9448fef62560e9b6b8a281555110",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/scripts/theme-tokens.mjs",
+      "destination": ".agents/skills/design-from-tokens/scripts/theme-tokens.mjs",
+      "sha256": "2ec3fd55cf64fdd651b65b856ed1668b467a2cedbb07705b369151769e4a76b8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/design-from-tokens/scripts/theme-tokens.mjs",
+      "destination": ".claude/skills/design-from-tokens/scripts/theme-tokens.mjs",
+      "sha256": "2ec3fd55cf64fdd651b65b856ed1668b467a2cedbb07705b369151769e4a76b8",
       "mergeKind": "managed-file"
     }
   ]

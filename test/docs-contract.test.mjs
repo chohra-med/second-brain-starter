@@ -475,7 +475,7 @@ test('the skill-sync text says where the drift item appears and what it skips', 
 
 test('the working agreement template offers the named-go and bug-layer examples', async () => {
   const text = await read('template/00-Meta/Working-Agreement.md');
-  for (const required of ['changes only when I name the change', 'label each observation as screen, client state or server']) {
+  for (const required of ['changes only when I name the change', 'label each observation as screen, client state or server', 'Never ask me to turn on a browser or extension security setting']) {
     assert.ok(text.includes(required), `the working agreement template is missing: ${required}`);
   }
 });

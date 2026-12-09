@@ -45,6 +45,21 @@ p{margin:0}
 .steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
 .steps b{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
 @media (max-width:620px){.steps{grid-template-columns:1fr}}
+.path{margin:0}
+.path ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;counter-reset:path}
+.path li{counter-increment:path;display:flex;align-items:center;gap:6px;border:1px solid var(--field);border-radius:999px;padding:4px 12px 4px 6px;font-size:.9rem;color:var(--muted);background:var(--surface)}
+.path li::before{content:counter(path);display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:1px solid var(--field);font:600 .78rem/1 var(--mono)}
+.path li[aria-current]{border-color:var(--accent);color:var(--ink);font-weight:650;background:var(--accent-soft)}
+.path li[aria-current]::before{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.path small{font-weight:400;color:var(--muted);font-size:.85rem}
+.secn{display:block;font:600 .78rem/1.4 var(--mono);letter-spacing:.04em;margin-bottom:2px}
+.tour{position:fixed;right:16px;bottom:76px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;display:grid;gap:8px;z-index:15}
+.tour[hidden]{display:none}
+.tour h2{font-size:1rem;color:var(--ink);text-transform:none;letter-spacing:0}
+.tour .tn{font:600 .78rem/1 var(--mono);color:var(--muted)}
+.tour-on{outline:3px solid var(--accent);outline-offset:4px;border-radius:12px}
+button:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){button:active{transform:none}}
 .always{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
 .always ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .sec{display:grid;gap:12px}
@@ -95,7 +110,7 @@ details.preview summary{cursor:pointer;font-weight:600;color:var(--accent);min-h
 .count{font-weight:650}
 .noscript{background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn);border-radius:10px;padding:12px 14px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
-@media print{.sticky,.row,.send button{display:none}}
+@media print{.sticky,.row,.send button,.tour{display:none}}
 </style>
 </head>
 <body>
@@ -104,6 +119,7 @@ details.preview summary{cursor:pointer;font-weight:600;color:var(--accent);min-h
   <header class="top">
     <div class="bar"><span class="tag">{{TOOL}} setup · stays on your computer</span><button type="button" class="quiet" id="theme" aria-label="Colour theme: automatic. Change theme">Theme: auto</button></div>
     <h1>{{TITLE}}</h1>
+    <nav class="path" aria-label="Where you are in the setup"><ol><li>Package given</li><li aria-current="step">Setup questions <small>you are here</small></li><li>The plan and your yes</li><li>Your first task</li></ol></nav>
     <p class="lede">{{LEDE}}</p>
     <ol class="steps">
       <li><b>Step 1</b>Answer what you want. Skip the rest.</li>
@@ -111,7 +127,7 @@ details.preview summary{cursor:pointer;font-weight:600;color:var(--accent);min-h
       <li><b>Step 3</b>Paste in the chat and send. The assistant shows its plan and waits for your yes.</li>
     </ol>
     <noscript><p class="noscript">This page needs JavaScript to copy your answers. Tell the assistant in the chat: "ask me the setup questions here instead".</p></noscript>
-    <div class="row"><button type="button" class="primary" data-action="rec-rest">Do what you recommend for everything I have not picked</button><span class="state" id="top-state" aria-live="polite"></span></div>
+    <div class="row"><button type="button" class="primary" id="rec-top" data-action="rec-rest">Do what you recommend for everything I have not picked</button><button type="button" class="quiet" id="tour-open" data-action="tour">Show me around (4 short steps)</button><span class="state" id="top-state" aria-live="polite"></span></div>
     <section class="always" aria-labelledby="always-h">
       <h2 id="always-h">Always true, whatever you pick</h2>
       <ul>{{ALWAYS}}</ul>
@@ -141,6 +157,7 @@ details.preview summary{cursor:pointer;font-weight:600;color:var(--accent);min-h
   </section>
 </div>
 <div class="sticky" aria-label="Progress"><div class="in"><span class="count" id="count" aria-live="polite"></span><button type="button" class="primary" data-action="copy" data-copy="answers-text">Copy answers</button></div></div>
+<div class="tour" id="tour" role="dialog" aria-labelledby="tour-h" aria-describedby="tour-p" hidden><span class="tn" id="tour-n"></span><h2 id="tour-h" tabindex="-1"></h2><p id="tour-p"></p><div class="row"><button type="button" class="quiet" data-action="tour-back">Back</button><button type="button" class="primary" data-action="tour-next">Next</button><button type="button" class="quiet" data-action="tour-close">Close</button></div></div>
 <script type="application/json" id="setup-data">{{DATA}}</script>
 <script>{{SCRIPT}}</script>
 </body>

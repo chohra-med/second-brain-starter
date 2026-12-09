@@ -26,6 +26,7 @@ Checks that must pass before a step counts as done.
 - Run the project's own check on the exact change you are about to share, and confirm it passes before any push.
 - Compare each claim in a description with the evidence before publishing it.
 - A file that other sessions follow (`AGENTS.md`, `CLAUDE.md`, the `.claude` and `.agents` folders, `00-Meta`) changes only when I name the change. A general request ("fix it", "implement this") is not enough: write the change as a draft, show the difference and ask once. Back the file up first.
+- Never ask me to turn on a browser or extension security setting (file access for an extension, access to all sites, developer mode) to make an upload or a file read work. Ask me to attach the file instead, and take no other route.
 -->
 
 ## Content you read

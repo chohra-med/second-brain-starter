@@ -236,3 +236,19 @@ test('the openOS security check gives the skill folder PASS, with best practices
   assert.equal(report.verdict, 'PASS');
   assert.equal(report.bestPractices.verdict, 'PASS');
 });
+
+test('the page shows the path, numbers its sections, and its tour starts only from its button with targets that exist', () => {
+  const html = read(PAGE);
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  assert.match(html, /<nav class="path" aria-label="Where you are in the setup">/);
+  assert.equal((html.match(/aria-current="step"/g) ?? []).length, 1, 'one stop is marked as the current one');
+  assert.match(html, /<button type="button" class="quiet" id="tour-open" data-action="tour">/);
+  assert.match(html, /<div class="tour" id="tour" role="dialog" aria-labelledby="tour-h" aria-describedby="tour-p" hidden>/, 'the tour card is hidden until asked for');
+  for (const id of ['rec-top', 'send', 'tour-open', 'tour-h', 'tour-p', 'tour-n']) assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) ?? []).length, 1, `one element with id ${id}`);
+  assert.equal((script.match(/tourShow\(0\)/g) ?? []).length, 1, 'the tour is started in one place only');
+  assert.match(script, /if \(action === 'tour'\) \{ tourShow\(0\); return; \}/, 'and that place is the click on its button');
+  assert.match(script, /event\.key === 'Escape' && tourAt !== -1/, 'Escape closes the tour');
+  assert.match(script, /\$\('tour-open'\)\.focus\(\)/, 'closing returns focus to the button');
+  assert.match(script, /'Section ' \+ \(index \+ 1\) \+ ' of ' \+ shown\.length/);
+  assert.match(html, /class="quiet" data-note="/, 'the comment button the tour points at is on the page');
+});

@@ -65,6 +65,16 @@
         if (state.textContent !== next) state.textContent = next;
       }
     });
+    // "Section x of y" over each section that is shown.
+    var shown = data.sections.filter(function (section) { return holds(section.showIf); });
+    shown.forEach(function (section, index) {
+      var head = $('h-' + section.id);
+      if (!head) return;
+      var mark = $('n-' + section.id);
+      if (!mark) { mark = document.createElement('span'); mark.id = 'n-' + section.id; mark.className = 'secn'; head.insertBefore(mark, head.firstChild); }
+      var label = 'Section ' + (index + 1) + ' of ' + shown.length;
+      if (mark.textContent !== label) mark.textContent = label;
+    });
     var choiceIds = visible.filter(function (id) { return items[id].kind !== 'text'; });
     var done = choiceIds.filter(function (id) { return answered[id]; }).length;
     $('count').textContent = done + ' of ' + choiceIds.length + ' picked';
@@ -207,6 +217,42 @@
     try { window.localStorage.setItem('setup-theme', name); } catch (error) { /* ignore */ }
   }
 
+  // ---- the tour: starts only from its button, never by itself ------------------
+  var tourAt = -1;
+  var tourMark = null;
+  function firstItem() { return document.querySelector('#items .sec:not([hidden]) .item:not([hidden])'); }
+  var tourSteps = [
+    { find: firstItem, title: 'One card, one question', text: 'Each card asks one thing, says why, and shows what happens when you pick an answer. Skip any card you are not sure about.' },
+    { find: function () { return $('rec-top'); }, title: 'One button for the rest', text: 'This button takes the recommended answer for every card you left open. Your own picks stay.' },
+    { find: function () { var item = firstItem(); return item ? item.querySelector('[data-note]') : null; }, title: 'Say it in your own words', text: 'Comment opens a small box on a card. Use it when no option fits; the assistant reads it with your answers.' },
+    { find: function () { return $('send'); }, title: 'Copy, then paste in the chat', text: 'Copy answers puts your answers on the clipboard. Paste them in the chat. The assistant shows its plan and waits for your yes.' }
+  ];
+  function tourClear() { if (tourMark) { tourMark.classList.remove('tour-on'); tourMark = null; } }
+  function tourShow(index) {
+    var step = tourSteps[index];
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tourClear();
+    tourAt = index;
+    tourMark = step.find();
+    if (tourMark) { tourMark.classList.add('tour-on'); tourMark.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
+    $('tour-n').textContent = 'Step ' + (index + 1) + ' of ' + tourSteps.length;
+    $('tour-h').textContent = step.title;
+    $('tour-p').textContent = step.text;
+    var card = $('tour');
+    card.hidden = false;
+    card.querySelector('[data-action="tour-back"]').disabled = index === 0;
+    card.querySelector('[data-action="tour-next"]').textContent = index === tourSteps.length - 1 ? 'Done' : 'Next';
+    $('tour-h').focus({ preventScroll: true });
+  }
+  function tourClose() {
+    if (tourAt === -1) return;
+    tourClear();
+    tourAt = -1;
+    $('tour').hidden = true;
+    $('tour-open').focus();
+  }
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && tourAt !== -1) tourClose(); });
+
   // ---- events -------------------------------------------------------------
   document.addEventListener('change', function (event) {
     var name = event.target && event.target.name;
@@ -219,6 +265,10 @@
     if (!target) return;
     var action = target.getAttribute('data-action');
     if (action === 'copy') { copy(); return; }
+    if (action === 'tour') { tourShow(0); return; }
+    if (action === 'tour-back') { if (tourAt > 0) tourShow(tourAt - 1); return; }
+    if (action === 'tour-next') { if (tourAt < tourSteps.length - 1) tourShow(tourAt + 1); else tourClose(); return; }
+    if (action === 'tour-close') { tourClose(); return; }
     if (action === 'rec-rest') {
       var text = recRest();
       $('top-state').textContent = text;
