@@ -1,8 +1,8 @@
 # Skills in Second Brain Starter
 
-This catalog lists the forty-two shared skills that `init` installs into `.claude/skills/` and `.agents/skills/`, plus the six optional skills under `template/optional-skills/`. Back to [README.md](README.md).
+This catalog lists the forty-three shared skills that `init` installs into `.claude/skills/` and `.agents/skills/`, plus the six optional skills under `template/optional-skills/`. Back to [README.md](README.md).
 
-## Shared skills (42 installed by `init`)
+## Shared skills (43 installed by `init`)
 
 | Skill | What it does |
 |---|---|
@@ -47,6 +47,7 @@ This catalog lists the forty-two shared skills that `init` installs into `.claud
 | `second-brain-guide` | Explains what the starter is, how to read the installed version, how to update an older install and how to confirm that a fix landed. It only reads until you approve an update. |
 | `lead-session` | The `/lead-session` command: makes the current session the lead of several worker sessions. It proposes the workers, opens them after your one yes, wakes only on news and updates your list or board from a short digest. It builds on `session-sync`. |
 | `agent-portability` | Checks that Claude Code, Codex, Gemini CLI, Antigravity, Cursor, OpenCode, Hermes Agent and Copilot CLI can each load your skills, commands and rules, and writes the small command files two of them need. The check only reads; the sync shows its plan first, writes only with `--apply`, never overwrites a file it did not write and changes nothing in your home folder. |
+| `website-polish` | Polishes a website's phone layout and motion: vets outside design skills before they run, measures every page before and after with the same scripts, gets a fresh review, and hands the owner a before/after page before anything ships. |
 | `answer-page` | Puts the questions that wait for you on one page: choices with a recommendation, a note box, and what is waiting, sent or done. It is a local page with a Copy answers button, or, after your yes, a published Claude artifact page with a Send button (experimental: not yet confirmed on a live page). With no page, it asks in the chat. A page answer never approves a push, a send or a delete. |
 
 ## Optional skills (6, not installed by `init`)

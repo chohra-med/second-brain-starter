@@ -88,7 +88,7 @@ Every new chat starts blank and guesses what changed. This workspace gives your 
 - **Plain-Markdown memory and manual handover:** one home per record, bounded project context (`second-brain-context`), manual `handover` and `end-session` notes you trigger yourself, and `answer-page` decision boards.
 - **Pre-install safety:** `security-check` audits outside skills, hooks, plugins and MCP configs before install; `skill-sync` checks installed copies and hashes weekly.
 - **Deterministic workspace safety:** plan-digest approval before writing, `verify` to check managed files, `rollback` to undo one receipt, and private files kept out of git.
-- **Forty-two shared skills plus six optional skills:** `init` installs forty-two shared skills as forty-two local skills in `.claude/skills/` and `.agents/skills/`; full catalog in [SKILLS.md](SKILLS.md).
+- **Forty-three shared skills plus six optional skills:** `init` installs forty-three shared skills as forty-three local skills in `.claude/skills/` and `.agents/skills/`; full catalog in [SKILLS.md](SKILLS.md).
 
 **Need deterministic code verification?** For SHA-256 plan locking, a PreToolUse edit guard hook, and fresh post-build tester and verifier gates inside a code repository, use [Spec Harness](https://github.com/chohra-med/spec-harness-oss). `connect` registers your code repositories with this workspace (`--register-only` leaves an existing setup untouched).
 
@@ -104,7 +104,7 @@ Each line states what the other project focuses on and where this starter differ
 | --- | --- | --- |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | Automatic session capture across agents (SQLite/ChromaDB) | Plain Markdown files with zero daemon; you trigger handover yourself |
 | [claudesidian](https://github.com/heyitsnoah/claudesidian) | Obsidian-first PARA starter vault with upgrade wizard | Works without Obsidian; adds plan-digest `init`, `verify`, `rollback` and `security-check` |
-| [coleam00/second-brain-starter](https://github.com/coleam00/second-brain-starter) | Generates a PRD for a proactive assistant (email, calendar, tasks) | Working folder, CLI and 42 skills ready out of the box (no proactive assistant) |
+| [coleam00/second-brain-starter](https://github.com/coleam00/second-brain-starter) | Generates a PRD for a proactive assistant (email, calendar, tasks) | Working folder, CLI and 43 skills ready out of the box (no proactive assistant) |
 | [gbrain](https://github.com/garrytan/gbrain) | Hybrid keyword/vector search, knowledge graph and MCP server | Zero-key, zero-database Markdown with built-in pre-install skill auditing |
 
 ## Need a prepared setup?
