@@ -842,25 +842,25 @@
     {
       "source": "template/shared-skills/security-check/SKILL.md",
       "destination": ".agents/skills/security-check/SKILL.md",
-      "sha256": "c6b515c499968044c2173780d977a5f3fa21944dcd399699d9c99930e48e9622",
+      "sha256": "f1c686b96014a323643ea9da374a76a3cf3350dcdd6a3382be3c730ff830e519",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/security-check/SKILL.md",
       "destination": ".claude/skills/security-check/SKILL.md",
-      "sha256": "c6b515c499968044c2173780d977a5f3fa21944dcd399699d9c99930e48e9622",
+      "sha256": "f1c686b96014a323643ea9da374a76a3cf3350dcdd6a3382be3c730ff830e519",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/security-check/check.mjs",
       "destination": ".agents/skills/security-check/check.mjs",
-      "sha256": "68316bbde663897bf19957ffd16c45e9400c0ada59536ec706c163c67b282d42",
+      "sha256": "396a4ea2c6b1232c17d57362fc42467efa6f75e91aca53013e04415074ec0351",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/security-check/check.mjs",
       "destination": ".claude/skills/security-check/check.mjs",
-      "sha256": "68316bbde663897bf19957ffd16c45e9400c0ada59536ec706c163c67b282d42",
+      "sha256": "396a4ea2c6b1232c17d57362fc42467efa6f75e91aca53013e04415074ec0351",
       "mergeKind": "managed-file"
     },
     {

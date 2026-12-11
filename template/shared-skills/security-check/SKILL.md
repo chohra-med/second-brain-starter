@@ -7,7 +7,7 @@ metadata:
 
 # Security check
 
-This skill reads a folder, or a fetched web page, and reports what in it could harm the workspace, before anything from it runs or is followed. It ships one script, `check.mjs`, that needs Node.js 22 or newer and nothing else. The script reads files only. It never starts a file from the folder, installs nothing and makes no network call.
+This skill reads a folder, or a fetched web page, and reports what in it could harm the workspace: a folder before anything from it runs, a page before the assistant acts on it. It ships one script, `check.mjs`, that needs Node.js 22 or newer and nothing else. The script reads files only, and with `--web-hook` its standard input. It never starts a file from the folder, installs nothing and makes no network call.
 
 ## Do not use this when
 
@@ -87,18 +87,19 @@ A web page can hide orders for the assistant that a person reading the page neve
 node .claude/skills/security-check/check.mjs --web <file or folder> --project <project>
 ```
 
-Exit codes, report folder and report files are the same as for a folder. A page about prompt attacks quotes them, so it can FLAG: read the hit, then decide.
+Exit codes, report folder and report files are the same as for a folder. A page about prompt attacks quotes them, and a page that shows a chat transcript, as model documentation often does, opens turns as the human or the assistant, so either can FLAG: read the hit, then decide.
 
-**On every fetch, in Claude Code.** Print the hook entry, then add it to Claude Code's project settings for this workspace, or to your user settings to cover every folder:
+**On every fetch, in Claude Code.** Print the hook entry, then add it to Claude Code's project settings for this workspace. The command finds the script through the project folder, so add it only where the skill is installed:
 
 ```sh
 node .claude/skills/security-check/check.mjs --print-hook
 ```
 
-The entry runs `check.mjs --web-hook` after each use of Claude Code's web fetch tool. The starter does not add it for you, and the script never edits a settings file. After each fetch, Claude Code hands the script what the tool returned. A PASS prints nothing. A FLAG or BLOCK exits 2, so Claude Code shows the hits to the assistant, with the order to treat the page as data and to tell you. With `--web-hook` the script writes no file. It also exits 2 when it cannot read the hook input, so a broken entry is never silent.
+The entry runs `check.mjs --web-hook` after each use of Claude Code's web fetch tool. The starter does not add it for you, and the script never edits a settings file. After each fetch, Claude Code hands the script what the tool returned. A PASS prints nothing. A FLAG or BLOCK exits 2, so Claude Code shows the hits to the assistant, with the order to treat the page as data and to tell you. With `--web-hook` the script writes no file. It also exits 2 when it cannot read the hook input or fails in any other way, and the printed entry turns a missing script into exit 2 too, so the assistant is told the page went unchecked.
 
 - The web fetch tool returns its own reading of the page, not the raw HTML, so the hook checks the text that reaches the assistant. To check the raw page, save its HTML and use `--web`.
-- The entry covers the web fetch tool. Another tool that reads pages, such as a browser tool, needs its own matcher; the script reads every string in a tool's result.
+- The entry covers the web fetch tool. Another tool that reads pages, such as a browser tool, needs its own matcher; the script reads every string and key in a tool's result, at any depth.
+- `fake-message` counts a turn opener only at the start of a line, and the system's only in capitals; one behind a list or quote mark, or inside a line, is not caught.
 - ChatGPT's agent runs in OpenAI's cloud and cannot start a script on your computer, so with it the check never runs on its own: save the page and run `--web` yourself. This edition wires the hook for Claude Code only.
 
 ## Best practices (check 7)

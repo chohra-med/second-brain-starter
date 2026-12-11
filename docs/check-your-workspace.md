@@ -15,8 +15,8 @@ None of them sends, installs or changes anything for you. You approve each next 
 
 Source: `template/shared-skills/security-check/SKILL.md`.
 
-- **Reads:** "a skill, plugin, MCP server config or hook folder before it is installed or updated", for six risks, plus a separate best-practice verdict for skills. In website mode (`--web`) it reads "the text of a web page an assistant fetched" for hidden orders only. In Claude Code, `--print-hook` prints a hook entry that runs this check after each web fetch; you add it yourself.
-- **Never does:** "The script reads files only. It never starts a file from the folder, installs nothing and makes no network call." It also does not review your own code changes and does not watch a running server.
+- **Reads:** "a skill, plugin, MCP server config or hook folder before it is installed or updated", for six risks, plus a separate best-practice verdict for skills. In website mode (`--web`) it reads "the text of a web page an assistant fetched" for hidden orders only. In Claude Code, `--print-hook` prints a hook entry that runs this check on the text the web fetch tool returns, after each use of that tool; you add it yourself. It does not see what a browser tool, a search or a shell command fetches.
+- **Never does:** "The script reads files only, and with `--web-hook` its standard input. It never starts a file from the folder, installs nothing and makes no network call." It also does not review your own code changes and does not watch a running server.
 - **Start it:** name the folder, then run the line in the table from the workspace root. The `.agents/skills` copy is the same file.
 - **Exit codes:** 0 (PASS), 3 (FLAG), 4 (BLOCK) or 2 (usage or read error). "A BLOCK is final": you may lower a FLAG to PASS only with a one-line reason, never a BLOCK.
 - **Reports:** key values are masked. The report shows the first four characters and the length, never the value.
