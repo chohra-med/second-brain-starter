@@ -74,7 +74,7 @@ Each row is a problem you will meet, what fixes it, and where the fix ships. **S
 | For | One workspace and the repositories you connect to it | Builders who want the prepared layer on top of the same foundation |
 | Licence and price | MIT, free | Paid on Gumroad. Currently a beta build, tested in Codex CLI only |
 | Setup | Guided setup page, `init`, `verify`, `rollback`, `connect` | Prepared setup and ownership diagnostics |
-| Skills | Thirty-two shared skills, listed below | More skills and adapters for Claude, Codex and Hermes |
+| Skills | Thirty-three shared skills, listed below | More skills and adapters for Claude, Codex and Hermes |
 | Learning | The recorded-correction procedure and `harness-session` | Controlled learning ratchet: approved improvements are recorded in the changelog |
 | Practice | Day 1, 7 and 14 plan | Worked sessions and a failure clinic |
 | Updates | Community source updates | Paid product updates and private repository access |
@@ -171,12 +171,12 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `Home.md` | The dashboard. It points to the next useful action. |
 | Numbered folders, `00-Meta` to `05-Daily` | Rules, projects, areas, resources, archives and daily notes. Each record has one home. |
 | [Keeping it clean](template/00-Meta/README.md) | Eight plain rules for where files go, how tasks look and when to review. |
-| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships thirty-two shared skills. The initializer installs them as thirty-two local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). A third optional skill, [`ai-wrapped`](template/optional-skills/ai-wrapped/README.md), turns the logs of your AI coding tools into a year-in-review reel and page. |
+| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships thirty-three shared skills. The initializer installs them as thirty-three local skills in `.claude/skills/` and `.agents/skills/`. Two more, `api-anything` and `watch`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). A third optional skill, [`ai-wrapped`](template/optional-skills/ai-wrapped/README.md), turns the logs of your AI coding tools into a year-in-review reel and page. |
 | Connect | Registers one repository you name with the workspace, one at a time. |
 | Safety | Plan first. Typed approval for a folder that already has files. A new or empty folder takes a plain yes. Rollback for each receipt. Verify for the managed files. Private files ignored by git. |
 
 <details>
-<summary><strong>The thirty-two skills, and the optional ones</strong></summary>
+<summary><strong>The thirty-three skills, and the optional ones</strong></summary>
 
 <br>
 
@@ -203,6 +203,7 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `graphify` | Suggests links in your notes from a graph file. It needs an optional outside tool. |
 | `usage-dashboard` | Prints how much Claude Code was used, from its transcript files on this machine: tokens, an estimated cost at list prices, and skill and command use. It runs only when you run it. |
 | `scroll-story-component` | Adds a scroll-driven video story to a React site: it copies one runtime file into your project, then builds the chapters, reading pauses, phone framing and film encode on it. |
+| `website-polish` | Polishes a website's phone layout and motion: vets outside design skills before they run, measures every page before and after with the same scripts, gets a fresh review, and hands the owner a before/after page before anything ships. |
 | `writing-skills` | Explains how to write your own skill. |
 | `security-check` | Reads a skill, plugin, MCP server config or hook folder before you install it, and reports PASS, FLAG or BLOCK for six risks plus a separate check of skill-writing best practices. It reads files only and runs nothing from the folder. |
 | `skill-sync` | A weekly report on your installed skills: copies compared by hash, your lock file compared, the security check run over every skill, and the newest commit of each outside source you approved. It reports only and changes nothing, and it can print a weekly job for your system that you install yourself. When you ask whether a skill exists for a new need, it searches for candidates after your yes to the query, fetches each one only after a second yes and checks it on its own; it installs nothing. |

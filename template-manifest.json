@@ -1312,6 +1312,18 @@
       "destination": ".claude/skills/answer-page/page.mjs",
       "sha256": "beb3675c72c03cf453209bfb56e9b34194632efba1daadfc58ef679cfc240583",
       "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/website-polish/SKILL.md",
+      "destination": ".agents/skills/website-polish/SKILL.md",
+      "sha256": "da5a2e3f9172c2ee4b66f23f7c8c9b44367d31414f1f410fe976bdfcdd13c6f1",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/website-polish/SKILL.md",
+      "destination": ".claude/skills/website-polish/SKILL.md",
+      "sha256": "da5a2e3f9172c2ee4b66f23f7c8c9b44367d31414f1f410fe976bdfcdd13c6f1",
+      "mergeKind": "managed-file"
     }
   ]
 }
