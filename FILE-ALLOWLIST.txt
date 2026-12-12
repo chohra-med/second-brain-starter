@@ -135,6 +135,7 @@ test/writing-check-skill.test.mjs
 test/skill-lint.test.mjs
 test/agent-portability.test.mjs
 test/agent-portability-skill.test.mjs
+test/website-polish-skill.test.mjs
 test/ai-wrapped-skill.test.mjs
 test/answer-page-skill.test.mjs
 test/setup-page.test.mjs
@@ -281,6 +282,7 @@ template/shared-skills/answer-page/SKILL.md
 template/shared-skills/answer-page/assets/page.css
 template/shared-skills/answer-page/assets/page.js
 template/shared-skills/answer-page/page.mjs
+template/shared-skills/website-polish/SKILL.md
 template/03-Resources/_templates/project/README.md
 template/03-Resources/_templates/project/FACTS.md
 template/03-Resources/_templates/project/roadmap.md
