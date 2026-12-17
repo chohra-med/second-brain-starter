@@ -256,6 +256,7 @@ test('installed Home is a complete operating dashboard with valid contained link
     '01-Projects/Selected-Project/progress.md',
     '02-Areas/Areas.md',
   '03-Resources/Extensions.md',
+    '03-Resources/Learning/ADDED-VALUE.md',
     '03-Resources/PARA-CODE.md',
     '03-Resources/Procedures/first-use.md',
     '03-Resources/Procedures/extend.md',
@@ -525,11 +526,16 @@ const bundledMethodFiles = new Map([
 ]);
 // api-anything is not here: it ships under template/optional-skills/ and is added by hand (test/optional-skill.test.mjs).
 const installedSkills = [
+  'account-switch',
   'agent-portability',
   'answer-page',
+  'astryx-pages',
+  'code-mode',
   'context',
   'context-modes',
   'design-check',
+  'design-from-tokens',
+  'design-inspiration',
   'end-session',
   'factory',
   'graphify',
@@ -540,7 +546,9 @@ const installedSkills = [
   'icm-architect',
   'lead-session',
   'next-session',
+  'optmise-workflow',
   'readme-generator',
+  'reviewer-slides',
   'scroll-story-component',
   'second-brain-capture',
   'second-brain-close',
@@ -550,11 +558,13 @@ const installedSkills = [
   'second-brain-learning',
   'second-brain-review',
   'security-check',
+  'session-control',
   'session-sync',
   'skill-sync',
   'today',
   'usage-dashboard',
   'verify-end-session',
+  'view-usage',
   'writing-check',
   'writing-skills',
 ];
@@ -581,9 +591,9 @@ test('bundled icm-architect installs its LICENSE and SKILL.md unmodified into bo
   const skillNames = [...new Set(manifest.entries.map((entry) => entry.destination.match(/^\.(?:agents|claude)\/skills\/([^/]+)\//)?.[1]).filter(Boolean))].sort();
   assert.deepEqual(skillNames, installedSkills, 'installed skill set must be exact');
   const readme = await readFile(path.join(sourceRoot, 'README.md'), 'utf8');
-  assert.match(readme, /thirty-two local skills/);
-  assert.match(readme, /thirty-two shared skills/);
-  assert.doesNotMatch(readme, /thirty-one (?:local |shared )?skills\b/, 'the old count');
+  assert.match(readme, /forty-one local skills/);
+  assert.match(readme, /forty-one shared skills/);
+  assert.doesNotMatch(readme, /thirty-(?:one|two|three|four|five|six|seven|eight) (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /\bthirty (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /twenty-(?:seven|eight|nine) (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /(?<!-)\bseven (?:local |shared )?skills\b/, 'the old count, not part of twenty-seven');

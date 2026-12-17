@@ -1,0 +1,11 @@
+{"type":"custom-title","sessionId":"a2000000-0000-4000-8000-000000000002","customTitle":"ABC-123 ZZSECRETZZ"}
+{"type":"user","timestamp":"2026-11-26T10:00:00Z","message":{"role":"user","content":"ZZSECRETZZ nightly check"}}
+{"type":"assistant","timestamp":"2026-11-26T10:00:05Z","message":{"id":"n1","model":"claude-sonnet-5-5","role":"assistant","content":[{"type":"text","text":"ZZSECRETZZ"}],"usage":{"input_tokens":3000,"output_tokens":100,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"cache_creation":{"ephemeral_1h_input_tokens":3000}}}}
+{"type":"user","isMeta":true,"timestamp":"2026-11-26T10:00:08Z","message":{"role":"user","content":"ZZSECRETZZ meta"}}
+{"type":"system","subtype":"scheduled_task_fire","timestamp":"2026-11-26T10:00:30Z","taskId":"nightly-report","cron":"0 3 * * *","prompt":"ZZSECRETZZ"}
+{"type":"user","timestamp":"2026-11-26T10:00:31Z","message":{"role":"user","content":"ZZSECRETZZ the fire's own prompt"}}
+{"type":"assistant","timestamp":"2026-11-26T10:00:40Z","message":{"id":"n2","model":"claude-sonnet-5-5","role":"assistant","content":[{"type":"text","text":"ZZSECRETZZ"}],"usage":{"input_tokens":500,"output_tokens":50,"cache_read_input_tokens":6000,"cache_creation_input_tokens":0}}}
+{"type":"assistant","timestamp":"2026-11-26T11:30:00Z","message":{"id":"n3","model":"claude-sonnet-5-5","role":"assistant","content":[{"type":"text","text":"ZZSECRETZZ"}],"usage":{"input_tokens":100,"output_tokens":10,"cache_read_input_tokens":6500,"cache_creation_input_tokens":2000}}}
+{"type":"assistant","timestamp":"2026-11-26T11:30:05Z","message":{"id":"n4","model":"<synthetic>","role":"assistant","content":[{"type":"text","text":"ZZSECRETZZ"}],"usage":{"input_tokens":0,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}}
+{"type":"system","subtype":"turn_duration","timestamp":"2026-11-26T11:31:00Z","durationMs":60000}
+{"type":"assistant","timestamp":"2026-11-26T11:32:00Z","message":{"id":"n5","model":"claude-sonnet-5-5","content":[{"type":"text","text":"ZZSECRETZZ

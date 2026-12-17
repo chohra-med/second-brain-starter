@@ -1,0 +1,155 @@
+/* GENERATED from a Brand.md by brand-to-theme.mjs (astryx-pages-builderos). With the generator: change the
+   Brand.md and run it again. Without it: copy this file, change the slug and the values by hand, and check the contrast yourself.
+   Source Brand.md: sample-Brand.md
+   Theme slug: sample
+   Official Astryx token names used (README of the Astryx core package): --color-background-surface, --color-text-primary,
+   --color-border, --font-family-body, --radius-inner, --radius-element, --radius-container, --spacing-1, --shadow-low,
+   --shadow-med, --shadow-high. Every other token here starts with --page- and is not an Astryx name.
+   Not from the brand (Astryx-like defaults): radius 4, 8 and 12 px; the type sizes and line height (not from the brand); the shadows;
+   the monospace stack; the backdrop.
+   Derived here, pending the brand owner's yes: the dark status pairs; the in-progress, waiting and to-do pairs (the brand has no
+   colours for them: in progress = sage, waiting = strong ink on the quiet fill, to do = secondary ink with a ring icon);
+   ink at 70% as secondary text; the accent tint; the dark ink and focus values follow the brand's dark column; the three
+   chart series colours (accent text shade, second brand colour, ink at 70%).
+   Any value the Brand.md marks "derived" is derived in that file and is also pending.
+   Status meanings: you = needs you, wait = waiting, prog = in progress, todo = to do,
+   done = done, block = a real blocker only.
+   Spacing scale of the brand (CSS px): 4, 8, 16, 24, 32. The base unit is 4 px: use calc(var(--spacing-1) * n).
+   Fonts: the system font. No web font address is written,
+   so a built page makes no request when it opens.
+*/
+:root[data-astryx-theme="sample"] {
+  color-scheme: light dark;
+  /* official Astryx tokens */
+  --color-background-surface: #FFFFFF; /* boxes, sheets, inputs */
+  --color-text-primary: #1B1F24; /* headings, icons, body */
+  --color-border: rgba(0, 0, 0, 0.1); /* hairline, decorative */
+  /* page tokens (not Astryx names) */
+  --page-ground: #F4F5F7; /* page ground */
+  --page-quiet: #E9ECF0; /* quiet fill for a small part */
+  --page-input-focus: #FFFFFF; /* input while typing */
+  --page-text-secondary: #5F6266; /* ink at 70%, flattened */
+  --page-accent-fill: #2F6FDE; /* fill and border only, never text */
+  --page-accent-text: #1F55B5; /* links and accent text */
+  --page-on-accent: #FFFFFF; /* text on the accent fill */
+  --page-accent-soft: #DEE8FA; /* selected tint, ink text on it */
+  --page-sage: #6E7681; /* second brand colour, control borders */
+  --page-sage-text: #4F5762; /* sage as text */
+  --page-control-border: #6E7681; /* inputs, buttons */
+  --page-series-1: #1F55B5; /* chart series 1: the accent text shade */
+  --page-series-2: #6E7681; /* chart series 2: the second brand colour */
+  --page-series-3: #5F6266; /* chart series 3: ink at 70% */
+  --page-focus-ring: #1F55B5; /* keyboard focus */
+  --page-backdrop: rgba(0, 0, 0, 0.45); /* behind a dialog */
+  --page-status-you-text: #7A2E0E; /* needs you */
+  --page-status-you-fill: #FEF0C7;
+  --page-status-wait-text: #1B1F24; /* waiting */
+  --page-status-wait-fill: #E9ECF0;
+  --page-status-prog-text: #4F5762; /* in progress */
+  --page-status-prog-fill: #E2E4E6;
+  --page-status-todo-text: #5F6266; /* to do */
+  --page-status-todo-fill: #FFFFFF;
+  --page-status-done-text: #054F31; /* done */
+  --page-status-done-fill: #D1FADF;
+  --page-status-block-text: #7A271A; /* blocked (a real blocker only) */
+  --page-status-block-fill: #FEE4E2;
+  --page-shadow-rgb: 0, 0, 0;
+  /* type */
+  --font-family-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --page-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --page-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --page-text-xs: 0.75rem;
+  --page-text-s: 0.875rem;
+  --page-text-m: 1rem;
+  --page-text-l: 1.125rem;
+  --page-text-xl: 1.5rem;
+  --page-text-2xl: 1.875rem;
+  --page-line-height: 1.5;
+  /* radius: not from the brand */
+  --radius-inner: 4px;
+  --radius-element: 8px;
+  --radius-container: 12px;
+  --page-radius-pill: 999px;
+  /* spacing and sizes */
+  --spacing-1: 4px;
+  --page-target-min: 44px;
+  --page-measure: 68rem;
+  /* shadow: not from the brand */
+  --shadow-low: 0 1px 2px rgba(var(--page-shadow-rgb), 0.12);
+  --shadow-med: 0 4px 12px rgba(var(--page-shadow-rgb), 0.16);
+  --shadow-high: 0 12px 32px rgba(var(--page-shadow-rgb), 0.24);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-astryx-theme="sample"] {
+    color-scheme: dark;
+    /* official Astryx tokens */
+    --color-background-surface: #1B1F24; /* boxes, sheets, inputs */
+    --color-text-primary: #F2F4F7; /* headings, icons, body */
+    --color-border: rgba(255, 255, 255, 0.1); /* hairline, decorative */
+    /* page tokens (not Astryx names) */
+    --page-ground: #14171C; /* page ground */
+    --page-quiet: #262B33; /* quiet fill for a small part */
+    --page-input-focus: #232831; /* input while typing */
+    --page-text-secondary: #B1B4B8; /* ink at 70%, flattened */
+    --page-accent-fill: #7AA7F5; /* fill and border only, never text */
+    --page-accent-text: #7AA7F5; /* links and accent text */
+    --page-on-accent: #000000; /* text on the accent fill */
+    --page-accent-soft: #2A3545; /* selected tint, ink text on it */
+    --page-sage: #8B949E; /* second brand colour, control borders */
+    --page-sage-text: #8B949E; /* sage as text */
+    --page-control-border: #8B949E; /* inputs, buttons */
+    --page-series-1: #7AA7F5; /* chart series 1: the accent text shade */
+    --page-series-2: #8B949E; /* chart series 2: the second brand colour */
+    --page-series-3: #B1B4B8; /* chart series 3: ink at 70% */
+    --page-focus-ring: #7AA7F5; /* keyboard focus */
+    --page-backdrop: rgba(0, 0, 0, 0.65); /* behind a dialog */
+    --page-status-you-text: #FDB022; /* needs you */
+    --page-status-you-fill: #483C24;
+    --page-status-wait-text: #F2F4F7; /* waiting */
+    --page-status-wait-fill: #262B33;
+    --page-status-prog-text: #979FA8; /* in progress */
+    --page-status-prog-fill: #31363C;
+    --page-status-todo-text: #B1B4B8; /* to do */
+    --page-status-todo-fill: #1B1F24;
+    --page-status-done-text: #47CD89; /* done */
+    --page-status-done-fill: #244238;
+    --page-status-block-text: #F9766C; /* blocked (a real blocker only) */
+    --page-status-block-fill: #472F31;
+  }
+}
+:root[data-theme="dark"][data-astryx-theme="sample"] {
+  color-scheme: dark;
+  /* official Astryx tokens */
+  --color-background-surface: #1B1F24; /* boxes, sheets, inputs */
+  --color-text-primary: #F2F4F7; /* headings, icons, body */
+  --color-border: rgba(255, 255, 255, 0.1); /* hairline, decorative */
+  /* page tokens (not Astryx names) */
+  --page-ground: #14171C; /* page ground */
+  --page-quiet: #262B33; /* quiet fill for a small part */
+  --page-input-focus: #232831; /* input while typing */
+  --page-text-secondary: #B1B4B8; /* ink at 70%, flattened */
+  --page-accent-fill: #7AA7F5; /* fill and border only, never text */
+  --page-accent-text: #7AA7F5; /* links and accent text */
+  --page-on-accent: #000000; /* text on the accent fill */
+  --page-accent-soft: #2A3545; /* selected tint, ink text on it */
+  --page-sage: #8B949E; /* second brand colour, control borders */
+  --page-sage-text: #8B949E; /* sage as text */
+  --page-control-border: #8B949E; /* inputs, buttons */
+  --page-series-1: #7AA7F5; /* chart series 1: the accent text shade */
+  --page-series-2: #8B949E; /* chart series 2: the second brand colour */
+  --page-series-3: #B1B4B8; /* chart series 3: ink at 70% */
+  --page-focus-ring: #7AA7F5; /* keyboard focus */
+  --page-backdrop: rgba(0, 0, 0, 0.65); /* behind a dialog */
+  --page-status-you-text: #FDB022; /* needs you */
+  --page-status-you-fill: #483C24;
+  --page-status-wait-text: #F2F4F7; /* waiting */
+  --page-status-wait-fill: #262B33;
+  --page-status-prog-text: #979FA8; /* in progress */
+  --page-status-prog-fill: #31363C;
+  --page-status-todo-text: #B1B4B8; /* to do */
+  --page-status-todo-fill: #1B1F24;
+  --page-status-done-text: #47CD89; /* done */
+  --page-status-done-fill: #244238;
+  --page-status-block-text: #F9766C; /* blocked (a real blocker only) */
+  --page-status-block-fill: #472F31;
+}

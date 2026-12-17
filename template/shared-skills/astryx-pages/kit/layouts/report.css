@@ -1,0 +1,202 @@
+/* layouts/report.css: the report page (data-asx-layout="report"), on top of review.css. Tokens only, no colour value.
+   A manager reads the top, the decisions and the ranked findings in five minutes. Everything else is closed behind them.
+   Size says what matters: a decision is a card, a finding is a row whose proof is the only raised thing, a detail is a line. */
+
+/* ---------- links to every part at the side ---------- */
+.asx-side { grid-column: 1; grid-row: 1 / span 9; align-self: start; position: sticky; top: calc(var(--asx-u) * 8); max-height: calc(100vh - calc(var(--asx-u) * 12)); overflow-y: auto; font-size: 0.9375rem; }
+.asx-side ul { list-style: none; margin: 0; padding: 0; }
+.asx-side a { display: flex; align-items: center; min-height: 2.25rem; padding: calc(var(--asx-u) * 1) calc(var(--asx-u) * 3); border-radius: var(--radius-element); color: var(--page-text-secondary); text-decoration: none; line-height: 1.3; }
+.asx-side a:hover { background: var(--page-accent-soft); color: var(--color-text-primary); }
+.asx-side a[aria-current="true"] { background: var(--page-accent-soft); color: var(--color-text-primary); font-weight: 650; }
+.asx-side .is-main a { color: var(--color-text-primary); font-weight: 600; }
+.asx-side__sep { padding: calc(var(--asx-u) * 4) calc(var(--asx-u) * 3) calc(var(--asx-u) * 1); font-size: 0.8125rem; color: var(--page-text-secondary); }
+
+/* ---------- top: the answer, then at most two figures that prove it ---------- */
+.is-report .asx-top { padding-bottom: calc(var(--asx-u) * 10); }
+.asx-top__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: calc(var(--asx-u) * 5) calc(var(--asx-u) * 12); align-items: end; }
+.asx-top__row > div { display: grid; gap: calc(var(--asx-u) * 3); }
+.asx-top__do { font-size: var(--asx-t-lead); line-height: 1.45; font-weight: 700; max-width: 60ch; }
+.asx-top__limit { max-width: 84ch; }
+.asx-ratio { margin: 0; display: grid; gap: calc(var(--asx-u) * 4); }
+.asx-ratio figcaption { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-ratio__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--asx-u) * 1) calc(var(--asx-u) * 3); align-items: baseline; }
+.asx-ratio__row > b { font-size: 1.5rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+/* one cell per thing counted: 9 of 14 is nine full cells, so nobody has to read a scale */
+.asx-cells { grid-column: 1 / -1; display: flex; gap: 3px; height: calc(var(--asx-u) * 3); }
+.asx-cells i { flex: 1; border-radius: 2px; background: var(--color-border); }
+.asx-cells i.on { background: var(--page-series-1); }
+
+/* ---------- section heads ---------- */
+.asx-sec { grid-column: 2; min-width: 0; margin-top: calc(var(--asx-u) * 16); }
+.asx-sec:first-of-type { margin-top: 0; }
+.asx-sec__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: calc(var(--asx-u) * 3) calc(var(--asx-u) * 6); margin-bottom: calc(var(--asx-u) * 6); }
+.asx-sec__head h2 { margin: 0; font-size: var(--asx-t-q); font-weight: 720; line-height: 1.2; letter-spacing: -0.014em; }
+.asx-sec__head p { max-width: var(--asx-line); margin-top: calc(var(--asx-u) * 2); color: var(--page-text-secondary); }
+.asx-sec__count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.asx-sec__copy { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--asx-u) * 3); }
+
+/* ---------- decisions: the only cards of the page ---------- */
+.is-report .asx-decs { grid-column: auto; gap: calc(var(--asx-u) * 5); }
+.is-report .asx-dec { padding: clamp(1rem, 2.2vw, 1.75rem); }
+.is-report .asx-dec__q { font-size: 1.375rem; }
+.is-report .asx-dec__body { gap: calc(var(--asx-u) * 5); margin-top: calc(var(--asx-u) * 3); }
+.is-report .asx-dec__limit { grid-column: 1 / -1; max-width: 84ch; }
+.is-report .asx-dock { position: static; box-shadow: none; }
+.is-report .asx-dec__rec::before { content: "We recommend"; }
+
+/* ---------- findings: ranked, the first ones larger ---------- */
+.asx-finds { display: grid; gap: calc(var(--asx-u) * 14); counter-reset: none; }
+.asx-find { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: calc(var(--asx-u) * 4) calc(var(--asx-u) * 12); align-items: start; }
+.asx-find__text { display: grid; gap: calc(var(--asx-u) * 3); min-width: 0; }
+.asx-find__text > p { max-width: var(--asx-line); }
+.asx-find h3 { margin: 0; font-size: 1.5rem; font-weight: 720; line-height: 1.2; letter-spacing: -0.014em; }
+.asx-find h3 > span { color: var(--color-text-primary); font-variant-numeric: tabular-nums; margin-right: 0.35em; }
+.asx-find.is-less h3 { font-size: 1.1875rem; }
+.asx-find.is-less { grid-template-columns: minmax(0, 11fr) minmax(0, 7fr); }
+.asx-finds .is-less + .is-less { margin-top: calc(var(--asx-u) * -4); }
+.asx-find__sure { font-size: var(--asx-t-body); color: var(--page-text-secondary); }
+.asx-find__step { padding: 0; }
+.asx-find__step::before { content: "First step: "; font-weight: 700; }
+.asx-find__more { display: flex; flex-wrap: wrap; gap: calc(var(--asx-u) * 1) calc(var(--asx-u) * 5); }
+.asx-find details { max-width: var(--asx-line); }
+.asx-find details > summary, .asx-find__more a { font-weight: 600; min-height: 1.75rem; display: inline-flex; align-items: center; color: var(--page-accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; list-style: none; }
+.asx-find details > summary::-webkit-details-marker { display: none; }
+.asx-find details > :not(summary) { margin-top: calc(var(--asx-u) * 3); }
+.asx-find.is-less .asx-proof { padding: calc(var(--asx-u) * 4); }
+
+/* the weight: solid = this week, amber = it waits for your yes, outline = plan it, plain = watch it */
+.asx-weight { justify-self: start; display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0 calc(var(--asx-u) * 3); border-radius: var(--page-radius-pill); font-size: var(--asx-t-small); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--page-control-border); }
+.asx-weight.is-now { background: var(--color-text-primary); color: var(--asx-l0); box-shadow: none; }
+.asx-weight.is-you { background: var(--asx-you); color: var(--asx-on-you); box-shadow: inset 0 0 0 1.5px var(--page-status-you-text); }
+.asx-weight.is-watch { box-shadow: none; padding: 0; color: var(--page-text-secondary); }
+
+/* the proof: one picture, one quote or one number, on the raised surface */
+.asx-proof { margin: 0; min-width: 0; padding: calc(var(--asx-u) * 5); border-radius: calc(var(--radius-container) + 4px); background: var(--asx-l1); box-shadow: var(--shadow-low); display: grid; gap: calc(var(--asx-u) * 3); }
+.asx-proof figcaption, .asx-proof__note { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-proof.is-pic { padding: calc(var(--asx-u) * 3); }
+.asx-proof.is-pic figcaption { padding: 0 calc(var(--asx-u) * 2) calc(var(--asx-u) * 1); }
+.asx-proof blockquote { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+.asx-proof blockquote + p { margin-top: calc(var(--asx-u) * -2); font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-proof__label { font-size: var(--asx-t-small); color: var(--page-text-secondary); margin-bottom: calc(var(--asx-u) * -2) !important; }
+.asx-proof__num { font-size: 2.25rem; font-weight: 750; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* the wrong piece of a quote: the colour for a real error, with a line through it, so it does not need the colour */
+.is-report mark { background: var(--page-status-block-fill); color: var(--page-status-block-text); font-weight: 700; padding: 0 0.2em; border-radius: 3px; }
+.is-report mark.is-wrong { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+/* ---------- pictures with marks ---------- */
+.is-report .asx-pic, .is-report .asx-zoom { position: relative; line-height: 0; }
+.is-report .asx-pic img { width: 100%; height: auto; border-radius: var(--radius-element); }
+.asx-pic__mark { position: absolute; border: 3px solid var(--asx-you); border-radius: 4px; box-shadow: 0 0 0 1px var(--color-text-primary); pointer-events: none; }
+.asx-light__pic { position: relative; }
+.asx-shot { margin: calc(var(--asx-u) * 5) 0 0; display: grid; gap: calc(var(--asx-u) * 2); max-width: 46rem; min-width: 0; }
+.asx-shot figcaption { font-size: var(--asx-t-small); color: var(--page-text-secondary); max-width: 72ch; }
+.asx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--asx-u) * 6); align-items: start; }
+
+/* ---------- details by topic, closed; the summary already tells the result ---------- */
+.asx-parts { display: grid; grid-template-columns: minmax(0, 1fr); }
+.asx-part { border-top: 1px solid var(--color-border); }
+.asx-part:last-child { border-bottom: 1px solid var(--color-border); }
+.asx-part > summary { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1.25rem; align-items: baseline; gap: calc(var(--asx-u) * 1) calc(var(--asx-u) * 2); padding: calc(var(--asx-u) * 5) 0; list-style: none; }
+.asx-part > summary::-webkit-details-marker { display: none; }
+.asx-part > summary::after { content: "+"; grid-column: 3; grid-row: 1; justify-self: end; font-size: 1.375rem; line-height: 1; color: var(--page-accent-text); }
+.asx-part[open] > summary::after { content: "\2212"; }
+.asx-part > summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.asx-part > summary h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.asx-part__n { grid-column: 1; grid-row: 1; font-size: 1.1875rem; font-weight: 700; color: var(--page-text-secondary); font-variant-numeric: tabular-nums; }
+.asx-part__sum { grid-column: 2; color: var(--page-text-secondary); max-width: var(--asx-line); }
+.asx-part__in { padding: calc(var(--asx-u) * 1) 0 calc(var(--asx-u) * 12); min-width: 0; }
+.asx-lay .asx-part__in > * + * { margin-top: calc(var(--asx-u) * 4); }
+.asx-part__in > :is(p, ul, ol) { max-width: 72ch; }
+.asx-part__in :is(ul, ol) { padding-left: 1.3em; margin-bottom: 0; }
+.asx-part__in li + li { margin-top: calc(var(--asx-u) * 2); }
+.asx-lay .asx-part__in > h4 { margin: calc(var(--asx-u) * 12) 0 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.asx-lay .asx-part__in > h4 + * { margin-top: calc(var(--asx-u) * 2); }
+.asx-lay .asx-part__in > :is(table, .asx-pair, .asx-shot) + * { margin-top: calc(var(--asx-u) * 7); }
+.asx-lay .asx-part__in > h4:first-child { margin-top: 0; }
+.asx-sub { display: flex; flex-wrap: wrap; gap: calc(var(--asx-u) * 1) calc(var(--asx-u) * 5); }
+.asx-sub a { min-height: 1.75rem; display: inline-flex; align-items: center; }
+
+/* ---------- tables: no frame, the caption above, codes after the text ---------- */
+.asx-rt { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.asx-rt caption { caption-side: top; text-align: left; padding: calc(var(--asx-u) * 3) 0; color: var(--page-text-secondary); max-width: 80ch; }
+.asx-rt caption strong { color: var(--color-text-primary); }
+.asx-rt th { text-align: left; vertical-align: bottom; padding: calc(var(--asx-u) * 2) calc(var(--asx-u) * 5) calc(var(--asx-u) * 2) 0; font-size: var(--asx-t-small); font-weight: 600; color: var(--page-text-secondary); border-bottom: 1px solid var(--page-control-border); }
+.asx-rt td { vertical-align: top; padding: calc(var(--asx-u) * 3) calc(var(--asx-u) * 5) calc(var(--asx-u) * 3) 0; border-bottom: 1px solid var(--color-border); overflow-wrap: break-word; }
+.asx-rt :is(th, td):last-child { padding-right: 0; }
+.asx-rt tr:target > td { background: var(--page-accent-soft); }
+.asx-rt .nb { white-space: nowrap; }
+.asx-url { overflow-wrap: anywhere; }
+
+/* ---------- quiet links: proof codes, words ---------- */
+.asx-code { font-size: var(--asx-t-small); color: var(--page-text-secondary); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; padding: 0.15em 0.1em; }
+.asx-code:hover { color: var(--page-accent-text); text-decoration: underline; }
+.asx-codes { white-space: normal; }
+.asx-word { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.asx-words { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: calc(var(--asx-u) * 3) calc(var(--asx-u) * 6); margin: 0; max-width: 52rem; }
+.asx-words dt { font-weight: 700; }
+.asx-words dd { margin: 0; }
+.asx-codelist { list-style: none; margin: 0; padding: 0 !important; columns: 2; column-gap: calc(var(--asx-u) * 12); max-width: none !important; }
+.asx-codelist li { break-inside: avoid; padding: calc(var(--asx-u) * 1) 0; margin: 0 !important; }
+.asx-codelist a { display: inline-block; padding: 3px 0; }
+.asx-codelist b { display: inline-block; min-width: 3rem; font-variant-numeric: tabular-nums; }
+
+.is-report .asx-notes { grid-column: 2; }
+
+/* ---------- smaller screens ---------- */
+@media screen and (max-width: 68rem) {
+  .asx-find, .asx-find.is-less { grid-template-columns: minmax(0, 1fr); }
+  .asx-proof { max-width: 40rem; }
+  .asx-top__row { grid-template-columns: minmax(0, 1fr) minmax(13rem, 16rem); column-gap: calc(var(--asx-u) * 8); }
+}
+@media screen and (max-width: 56rem) {
+  .asx-sec, .is-report .asx-notes { grid-column: 1; }
+  .is-report .asx-top { grid-row: 2; }
+  /* one line of links at the top edge; the numbered parts are in the page itself */
+  .asx-side { grid-column: 1; grid-row: 1; top: 0; z-index: 4; max-height: none; margin: 0 calc(clamp(1rem, 4vw, 3.5rem) * -1); padding: calc(var(--asx-u) * 2) clamp(1rem, 4vw, 3.5rem); background: var(--asx-l0); box-shadow: 0 1px 0 var(--color-border); overflow-x: auto; }
+  .asx-side ul { display: flex; gap: calc(var(--asx-u) * 1); }
+  .asx-side li:not(.is-main) { display: none; }
+  .asx-side a { white-space: nowrap; min-height: 2.75rem; }
+  .asx-lay [id] { scroll-margin-top: calc(var(--asx-u) * 18); }
+  .asx-top__row { grid-template-columns: minmax(0, 1fr); }
+  .asx-ratio { max-width: 26rem; }
+}
+@media screen and (max-width: 48rem) {
+  /* a table becomes one block per row, each value under its column name */
+  .asx-rt, .asx-rt tbody, .asx-rt tr, .asx-rt td, .asx-rt caption { display: block; width: auto; }
+  .asx-rt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .asx-rt colgroup { display: none; }
+  .asx-rt tr { padding: calc(var(--asx-u) * 3) 0; border-bottom: 1px solid var(--page-control-border); }
+  .asx-rt td { border: 0; padding: calc(var(--asx-u) * 1) 0; }
+  .asx-rt td[data-label]::before { content: attr(data-label) ": "; font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+  .asx-pair { grid-template-columns: minmax(0, 1fr); }
+  .asx-codelist { columns: 1; }
+  .asx-words { grid-template-columns: minmax(0, 1fr); gap: calc(var(--asx-u) * 1); }
+  .asx-words dd { margin-bottom: calc(var(--asx-u) * 3); }
+}
+
+/* ---------- paper: everything open, nothing cut, nothing to press ---------- */
+@media print {
+  .asx-side, .asx-sec__copy, .asx-sub { display: none !important; }
+  .asx-lay { font-size: 10.5pt; }
+  .asx-sec, .asx-top, .is-report .asx-notes { margin-top: 0; padding-bottom: calc(var(--asx-u) * 6); }
+  .asx-sec + .asx-sec { padding-top: calc(var(--asx-u) * 6); }
+  .asx-find, .asx-proof, .asx-shot, .is-report .asx-dec, .asx-words > *, .asx-pair, .asx-ratio { break-inside: avoid; }
+  .asx-find, .asx-find.is-less { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: calc(var(--asx-u) * 6); }
+  /* plain blocks: a browser can cut a grid row in two, a block it keeps whole */
+  .asx-finds, .is-report .asx-decs, .asx-parts { display: block; }
+  .asx-find, .asx-finds .is-less + .is-less { margin: 0 0 calc(var(--asx-u) * 8); }
+  .is-report .asx-dec { margin-bottom: calc(var(--asx-u) * 4); padding: calc(var(--asx-u) * 4); }
+  .is-report .asx-dec__notes { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--asx-u) * 5); }
+  .asx-top__row { grid-template-columns: minmax(0, 1fr) 13rem; column-gap: calc(var(--asx-u) * 6); }
+  .asx-find details > summary { text-decoration: none; color: inherit; }
+  .asx-lay a { color: inherit; text-decoration: none; }
+  .asx-proof { box-shadow: inset 0 0 0 1px var(--color-border); }
+  .asx-part > summary, .asx-rt caption, .asx-rt thead, .asx-part__in h4, .asx-sec__head { break-after: avoid; break-inside: avoid; }
+  .asx-sub + h4 { margin-top: 0 !important; }
+  .asx-part > summary::after { display: none; }
+  .asx-part__in { padding-bottom: calc(var(--asx-u) * 4); }
+  .asx-rt { font-size: 9pt; }
+  .asx-rt thead { display: table-header-group; }
+  .asx-shot { max-width: 100%; }
+  .asx-code { font-size: 8pt; }
+}

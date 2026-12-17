@@ -128,13 +128,14 @@ test('the UI floor names WCAG 2.2: contrast at AA, spacing, and touch-target siz
   assert.equal(read('contrast.mjs').includes('WCAG 2.1'), false, 'contrast.mjs names WCAG 2.2 in its output and comments');
 });
 
-test('the companions table lists Taste, UI UX Pro Max and Impeccable with source, pin, licence and verdict; a BLOCK companion is never invoked', () => {
+test('the companions table lists Taste, UI UX Pro Max, Impeccable and Apple Design with source, pin, licence and verdict; a BLOCK companion is never invoked', () => {
   const block = section(read('SKILL.md'), 'Companions');
   const rows = tableRows(block);
   const expected = [
     ['Taste', 'https://github.com/Leonxlnx/taste-skill', '9b4bf937a1f69348126959c15d2f99a73e65699b', /^MIT/, 'FLAG, 0 BLOCK'],
     ['UI UX Pro Max', 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill', 'b7d5353e0130feb8c5574ef1251f8a1db1873ccb', /^MIT/, 'BLOCK'],
     ['Impeccable', 'https://github.com/pbakaus/impeccable', 'c3bb418ee38ee49a6b999b7752c1368f3123a2bd', /^Apache-2\.0$/, 'BLOCK'],
+    ['Apple Design', 'https://github.com/emilkowalski/skills', 'fba220cc17cf5699e925e6b7eac006c36eed0d00', /^MIT$/, 'FLAG, 0 BLOCK'],
   ];
   assert.equal(rows.length, expected.length);
   const sources = readFileSync(path.join(SKILLS, 'skill-sync', 'SKILL.md'), 'utf8');

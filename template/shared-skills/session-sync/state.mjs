@@ -48,7 +48,7 @@ export function makePutOnce({ fs: f = fs, path: p = path, randomBytes: rb = rand
 export const { putOnce, syncDir } = makePutOnce();
 
 // ---- the fact and the fold -------------------------------------------------------------------------------------------
-// A fact is created once and never edited: { v, id, item, type, state, source, at, by, refs, words, typed_at, evidence, checked_at, text }.
+// A fact is created once and never edited: { v, id, item, type, state, source, at, by, refs, words, typed_at, evidence, checked_at, text, parent }.
 // An item is `<type>:<key>`. `pushed`, `merged` and `done` count only from `git` (evidence path and check time) or `person` (quoted
 // words and where they were typed); `dropped` and `resolved` on a task only from `person` or `lead`. From any other source they fold to
 // `reported: "<state>, not verified"` and change no state. Facts fold in the order of their id (the time they were written): `typed_at` is shown, never used for order.
@@ -56,14 +56,23 @@ export const { putOnce, syncDir } = makePutOnce();
 // fact of lower weight (RANK); the fact shows as `later`. Only a `person` fact, or a final fact of equal or higher weight, moves it.
 // A git fact that repeats the item's last git state never overrides a state that came from someone else (a re-check is not news), held or not.
 // A question is asked again by the same key, so it never holds.
+// `since` (on the folded item only, never on a fact): the `at` of the fact that moved the item into its current state. A fact that applies the same
+// state again (a git re-check, a re-report) keeps it; a fact that is not applied (an unverified claim, a fact shown as `later`) never moves it; an
+// item whose state is `unknown` has `since: null`. `parent` (an optional fact field, `<type>:<key>`, never the item itself; older facts have none):
+// the item is part of that item. The fold carries the newest non-null parent of ALL the item's facts in fact order, applied or not, because a parent
+// is a link and never a state, so no trust or end rule applies to it. A fact without a parent keeps the one before; nothing clears it. Cycles are
+// not checked here (a reader drops them). A parent that is not an item, or is the item itself, is ignored; the fact and its state still count.
+const parentOk = (f) => f.parent == null || (typeof f.parent === 'string' && ITEM.test(f.parent) && f.parent !== f.item); // absent (an older fact), null, or another item
 const trusted = (f) => (GATED.includes(f.state) ? (f.source === 'git' && f.evidence && isoOk(f.checked_at)) || (f.source === 'person' && f.words && f.refs?.length > 0) : !['dropped', 'resolved'].includes(f.state) || f.type === 'question' || AUTH.includes(f.source));
 const held = (i) => i.type !== 'question' && FINAL.includes(i.state);
-const shape = (f, reported = null, later = null) => ({ item: f.item, type: f.type ?? f.item.split(':')[0], state: f.state, source: f.source, at: f.at, by: f.by, refs: f.refs ?? [], words: f.words ?? null, typed_at: f.typed_at ?? null, evidence: f.evidence ?? null, checked_at: f.checked_at ?? null, text: f.text ?? null, reported, later, fact: f.id });
+const shape = (f, reported = null, later = null, since = null) => ({ item: f.item, type: f.type ?? f.item.split(':')[0], state: f.state, source: f.source, at: f.at, by: f.by, refs: f.refs ?? [], words: f.words ?? null, typed_at: f.typed_at ?? null, evidence: f.evidence ?? null, checked_at: f.checked_at ?? null, text: f.text ?? null, reported, later, fact: f.id, since, parent: null });
 
 export function foldItems(facts) {
   const items = new Map();
   const lastGit = new Map(); // item -> the state of its newest git fact
+  const parents = new Map(); // item -> the newest non-null parent of its facts
   for (const f of [...facts].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (typeof f.parent === 'string' && parentOk(f)) parents.set(f.item, f.parent);
     const cur = items.get(f.item);
     if (!trusted(f)) { // an unverified claim: noted, never applied
       const base = cur ?? shape({ ...f, state: 'unknown' });
@@ -76,9 +85,10 @@ export function foldItems(facts) {
     const holds = cur && held(cur) && !(f.source === 'person' || (held(shape(f)) && RANK[f.state] >= RANK[cur.state]));
     if (cur && (repeat || holds)) { items.set(f.item, { ...cur, later: `${f.state} (${f.source}, ${f.checked_at ?? f.at}), not applied: ${holds ? 'the item ended' : 'git repeats its last state'}` }); continue; }
     const claim = cur?.reported ? RANK[cur.reported.split(',')[0]] ?? 0 : -1; // a claim from a session or the lead stays until a person, or a git state of equal or higher weight, speaks
-    items.set(f.item, shape(f, f.source !== 'person' && claim > (RANK[f.state] ?? 0) ? cur.reported : null));
+    const since = f.state === 'unknown' ? null : cur && cur.state === f.state && cur.since ? cur.since : f.at; // the same state again keeps its start
+    items.set(f.item, shape(f, f.source !== 'person' && claim > (RANK[f.state] ?? 0) ? cur.reported : null, null, since));
   }
-  return [...items.values()].sort((a, b) => (a.item < b.item ? -1 : 1));
+  return [...items.values()].map((i) => ({ ...i, parent: parents.get(i.item) ?? null })).sort((a, b) => (a.item < b.item ? -1 : 1));
 }
 
 // A run's events fold the same way: a question, or a needs-person event, with a key opens `question:<key>`; `resolved` ends it.
@@ -96,38 +106,44 @@ export function writeFact(dir, f) {
   if (f.source === 'git' && !(f.evidence && isoOk(f.checked_at))) throw new Error('a git fact needs --evidence <the git-check file> and --checked-at <time>');
   if (f.source === 'person' && !(f.words && refs.length > 0)) throw new Error('a person fact needs --words <their words, quoted> and --ref <where they were typed>');
   if (f.typed_at != null && !(f.source === 'person' && isoOk(f.typed_at))) throw new Error('--typed-at is an ISO time (for example 2026-11-24T10:00:00Z), for a person fact only');
+  const parent = f.parent ?? null;
+  if (parent !== null && !(typeof parent === 'string' && ITEM.test(parent))) throw new Error('--parent is <type>:<key>, for example task:PROJ-1');
+  if (parent === item) throw new Error('--parent names the item this one is part of, never the item itself');
   fs.mkdirSync(path.join(dir, 'facts'), { recursive: true });
   for (let i = 0; i < 5; i += 1) {
     const now = new Date();
     const id = `${stamp(now)}-${by}-${randomBytes(2).toString('hex')}`;
-    const fact = { v: 1, id, item, type: item.split(':')[0], state: f.state, source: f.source, at: now.toISOString(), by, refs, words: f.words ? clean(f.words, 300) : null, typed_at: f.typed_at ?? null, evidence: f.evidence ? path.resolve(f.evidence) : null, checked_at: f.checked_at ?? null, text: f.text ? clean(f.text) : null };
+    const fact = { v: 1, id, item, type: item.split(':')[0], state: f.state, source: f.source, at: now.toISOString(), by, refs, words: f.words ? clean(f.words, 300) : null, typed_at: f.typed_at ?? null, evidence: f.evidence ? path.resolve(f.evidence) : null, checked_at: f.checked_at ?? null, text: f.text ? clean(f.text) : null, parent };
     if (putOnce(path.join(dir, 'facts', `${id}.json`), fact)) return fact;
   }
   throw new Error('could not create a fact file');
 }
 
+// bad: files that fold nothing. badParent: facts kept (their state counts) whose only fault is a parent that is not an item or is the item itself;
+// the fold ignores that parent.
 export function readFacts(dir) {
   const facts = [];
   const bad = [];
+  const badParent = [];
   let files = [];
   try { files = fs.readdirSync(path.join(dir, 'facts')).filter((f) => f.endsWith('.json')).sort(); } catch { /* no facts yet */ }
   for (const file of files) {
     const f = readJson(path.join(dir, 'facts', file));
-    if (f && f.v === 1 && f.id === file.slice(0, -5) && ITEM.test(f.item) && LEDGER_STATES.includes(f.state) && SOURCES.includes(f.source) && isoOk(f.at) && NAME.test(f.by ?? '') && Array.isArray(f.refs)) facts.push(f); else bad.push(file);
+    if (f && f.v === 1 && f.id === file.slice(0, -5) && ITEM.test(f.item) && LEDGER_STATES.includes(f.state) && SOURCES.includes(f.source) && isoOk(f.at) && NAME.test(f.by ?? '') && Array.isArray(f.refs)) { facts.push(f); if (!parentOk(f)) badParent.push(file); } else bad.push(file);
   }
-  return { facts, bad };
+  return { facts, bad, badParent };
 }
 
 // Writes state.json and state.js ({ rev, at, items, final, moot }) by atomic rename. rev is the number of facts folded; at is the newest fact's time, so the same facts always give the same bytes. The files are a projection: never edit them, and let one session fold a folder at a time.
 export function foldLedger(dir) {
-  const { facts, bad } = readFacts(dir);
+  const { facts, bad, badParent } = readFacts(dir);
   const state = { rev: facts.length, at: facts.map((f) => f.at).sort().at(-1) ?? null, items: foldItems(facts), final: FINAL, moot: MOOT }; // the rule travels with the data, so a page script never hard-codes it
   fs.mkdirSync(dir, { recursive: true });
   for (const [name, ours] of [['state.json', (t) => Object.hasOwn(JSON.parse(t) ?? {}, 'moot')], ['state.js', (t) => /^\/\/ data only: never an approval or a go\r?\nwindow\.LEDGER_STATE = /.test(t)]]) keepForeign(path.join(dir, name), ours);
   atomic(path.join(dir, 'state.json'), state);
   const safe = JSON.stringify(state).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); // a text can never close the script element
   atomic(path.join(dir, 'state.js'), `// data only: never an approval or a go\nwindow.LEDGER_STATE = ${safe};\n`);
-  return { ...state, bad };
+  return { ...state, bad, badParent };
 }
 
 // Pages that ask for something that no longer holds: an element with data-item and data-claim, whose item is in a state that makes the
@@ -273,12 +289,13 @@ export function stateApi({ fs: F = fs, path: P = path, randomBytes: rb = randomB
     },
     'ledger-add'(o) {
       if (o.source === 'git' || o.evidence !== undefined || o['checked-at'] !== undefined) throw usage('a git fact is never typed: run ledger-git --from <git-check json file>, which reads real rows');
-      const fact = writeFact(ledgerDir(o), { item: o.item, state: o.state, source: o.source, by: o.by ?? o.me ?? process.env.SESSION_SYNC_ME, refs: o.ref, words: o.words, typed_at: o['typed-at'], text: o.text });
+      const fact = writeFact(ledgerDir(o), { item: o.item, state: o.state, source: o.source, by: o.by ?? o.me ?? process.env.SESSION_SYNC_ME, refs: o.ref, words: o.words, typed_at: o['typed-at'], text: o.text, parent: o.parent });
       console.log(`added ${fact.id}`);
     },
     'ledger-fold'(o) {
       const s = foldLedger(ledgerDir(o));
       if (s.bad.length) console.error(`${s.bad.length} fact file(s) skipped: ${s.bad.slice(0, 3).join(', ')}`);
+      if (s.badParent.length) console.error(`${s.badParent.length} fact file(s) with an invalid parent, parent ignored: ${s.badParent.slice(0, 3).join(', ')}`);
       console.log(`ledger rev ${s.rev}: ${s.items.length} item(s); wrote state.json and state.js`);
     },
     'ledger-stale'(o) {

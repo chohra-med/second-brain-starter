@@ -130,3 +130,29 @@ test('SKILL.md has a Tier B section: no hooks, no Monitor and no session id vari
   assert.match(text, /Claude Code's Monitor; other tools have none/);
   for (const step of text.split('\n').filter((line) => /^\d\. .*`wait`.*as a background command/.test(line))) assert.match(step, /Tier B: in the foreground/, step.slice(0, 40));
 });
+
+// The brief names the workspace rules for a worker whose session starts outside the workspace.
+const briefProblems = (brief) => (/Workspace rules: `<full absolute path of the workspace AGENTS\.md>`\. Read that file first if your session starts outside the workspace folder/.test(brief) ? [] : ['the brief has no Workspace rules line']);
+// "Interrupted work" says what the lead reads first on a take-over, and that merged work opens no session.
+const interruptedProblems = (text) => {
+  const section = text.split('## Interrupted work')[1]?.split('\n## ')[0] ?? '';
+  const problems = [];
+  for (const phrase of ['already merged', 'already waits for the person', 'one at a time', "each branch's state from the repository itself"]) if (!section.includes(phrase)) problems.push(`Interrupted work is missing: ${phrase}`);
+  return problems;
+};
+
+test('the brief carries the Workspace rules line, and a brief without it is rejected', () => {
+  const brief = read('assets/brief.md');
+  assert.deepEqual(briefProblems(brief), []);
+  assert.ok(brief.split('## Your task')[1].split('## Join the run')[0].includes('Workspace rules:'), 'the line is in "Your task"');
+  assert.deepEqual(briefProblems(brief.replace(/Workspace rules: [^\n]*/, '')), ['the brief has no Workspace rules line']);
+  assert.doesNotMatch(brief, /\/Users\/|\/home\//);
+});
+
+test('Interrupted work: the lead reads the real state first and opens no session for merged work, and a section without it is rejected', () => {
+  const text = read('SKILL.md');
+  assert.deepEqual(interruptedProblems(text), []);
+  assert.ok(text.split('\n').length < 90, 'SKILL.md stays under 90 lines');
+  const without = text.replace(/When you take over from another tool[^\n]*/, '');
+  assert.ok(interruptedProblems(without).includes('Interrupted work is missing: already merged'));
+});

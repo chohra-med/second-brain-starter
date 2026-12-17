@@ -1,0 +1,216 @@
+<style data-asx-page>
+.rs-wrap { max-width: 94rem; margin: 0 auto; padding: 0 calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 12); }
+.rs-lead p { margin: 0; }
+.rs-lead > * + * { margin-top: calc(var(--spacing-1) * 2); }
+.rs-bar { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 3); align-items: center; justify-content: space-between; margin-top: calc(var(--spacing-1) * 5); padding-bottom: calc(var(--spacing-1) * 3); border-bottom: 1px solid var(--color-border); }
+.rs-actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); align-items: center; }
+.rs-file { position: relative; }
+.rs-file:focus-within { outline: 2px solid var(--page-focus-ring); outline-offset: 2px; }
+.rs-saved { margin: 0; width: 100%; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.rs-textfold { width: 100%; }
+.rs-pre { margin: 0; max-height: 24rem; overflow: auto; white-space: pre-wrap; font-family: var(--page-font-mono); font-size: var(--page-text-xs); background: var(--page-quiet); border-radius: var(--radius-element); padding: calc(var(--spacing-1) * 3); }
+.rs-layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: calc(var(--spacing-1) * 6); margin-top: calc(var(--spacing-1) * 5); align-items: start; }
+.rs-rail { position: sticky; top: calc(var(--spacing-1) * 4); max-height: calc(100vh - calc(var(--spacing-1) * 8)); overflow: auto; display: flex; flex-direction: column; gap: 2px; padding-right: calc(var(--spacing-1) * 1); }
+.rs-rail__item { flex: none; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 calc(var(--spacing-1) * 2); align-items: center; min-height: calc(var(--spacing-1) * 8); padding: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 2); border-radius: var(--radius-inner); color: var(--color-text-primary); text-decoration: none; font-size: var(--page-text-s); }
+.rs-rail__item:hover { background: var(--page-accent-soft); }
+.rs-rail__item[hidden] { display: none; }
+.rs-rail__n { font-family: var(--page-font-mono); font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+.rs-rail__t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs-rail__item.has-note .rs-rail__t { font-weight: 700; }
+.rs-rail__s { font-size: var(--page-text-xs); font-weight: 700; border-radius: var(--page-radius-pill); padding: 0 calc(var(--spacing-1) * 2); }
+.rs-rail__s:empty { display: none; }
+.rs-rail__end { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+.rs-rail__end[hidden] { display: none; }
+.rs-rail .rs-mark { min-height: 0; padding: 0 calc(var(--spacing-1) * 1.5); }
+.rs-rail__item[data-status="ok"] .rs-rail__s { background: var(--page-status-done-fill); color: var(--page-status-done-text); }
+.rs-rail__item[data-status="change"] .rs-rail__s { background: var(--page-status-you-fill); color: var(--page-status-you-text); }
+.rs-rail__item[data-status="drop"] .rs-rail__s { background: var(--page-status-wait-fill); color: var(--page-status-wait-text); }
+.rs-list > * + * { margin-top: calc(var(--spacing-1) * 6); }
+.rs-slide { scroll-margin-top: calc(var(--spacing-1) * 4); }
+.rs-slide[hidden] { display: none; }
+.rs-slide[data-status="ok"] { box-shadow: none; }
+.rs-head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3); }
+.rs-title { font-size: var(--page-text-l); font-weight: 700; margin: 0; }
+.rs-meta { color: var(--page-text-secondary); font-size: var(--page-text-s); }
+.rs-mark { display: inline-flex; align-items: center; min-height: calc(var(--spacing-1) * 6); padding: 0 calc(var(--spacing-1) * 2); border: 1px solid transparent; border-radius: var(--page-radius-pill); font-size: var(--page-text-xs); font-weight: 700; white-space: nowrap; }
+.rs-mark.is-new { background: var(--page-accent-fill); color: var(--page-on-accent); border-color: var(--page-accent-fill); }
+.rs-mark.is-changed { background: var(--page-sage); color: var(--page-on-accent); border-color: var(--page-sage); }
+.rs-mark.is-answer { background: var(--color-background-surface); color: var(--color-text-primary); border-color: var(--color-text-primary); }
+.rs-mark.is-fixed { background: var(--page-status-done-fill); color: var(--page-status-done-text); border-color: currentColor; }
+.rs-slide.rs-is-new { border-top: calc(var(--spacing-1) * 1) solid var(--page-accent-fill); }
+.rs-slide.rs-is-changed { border-top: calc(var(--spacing-1) * 1) solid var(--page-sage); }
+.rs-slide.rs-is-fixed { border-top: calc(var(--spacing-1) * 1) solid var(--page-status-done-text); }
+.rs-mark[hidden], .rs-msg[hidden], .rs-slide .asx-button[hidden], .rs-talk .asx-button[hidden], .rs-talk .asx-badge[hidden], .rs-talk__empty[hidden] { display: none; }
+.rs-legend { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); align-items: center; font-size: var(--page-text-s); }
+.rs-legend span + span { margin-left: calc(var(--spacing-1) * 1); }
+.rs-talk { padding: calc(var(--spacing-1) * 3); border: 1px solid var(--color-border); border-radius: var(--radius-element); }
+.rs-talk__head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); margin-bottom: calc(var(--spacing-1) * 2); }
+.rs-talk__title { margin: 0; font-size: var(--page-text-s); font-weight: 700; }
+.rs-talk__empty { margin: 0 0 calc(var(--spacing-1) * 2); font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.rs-earlier { margin-bottom: calc(var(--spacing-1) * 2); }
+.rs-earlier > .rs-msgs { margin-top: calc(var(--spacing-1) * 2); }
+.rs-talk.is-closed .rs-earlier, .rs-talk.is-closed .rs-msgs > .rs-msg:not(.is-draft) { display: none; }
+.rs-talk__write { margin-top: calc(var(--spacing-1) * 3); }
+.rs-talk__write > * + * { margin-top: calc(var(--spacing-1) * 2); }
+.rs-msgs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); }
+.rs-msg { max-width: 56rem; padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3); border: 1px solid var(--color-border); border-radius: var(--radius-element); background: var(--page-quiet); }
+.rs-msg.is-ai { margin-left: calc(var(--spacing-1) * 4); background: var(--color-background-surface); border-left: calc(var(--spacing-1) * 1) solid var(--page-text-secondary); }
+.rs-form > * + * { margin-top: calc(var(--spacing-1) * 3); }
+.rs-before { margin-top: calc(var(--spacing-1) * 3); }
+.rs-before img { display: block; width: 100%; height: auto; margin-top: calc(var(--spacing-1) * 2); border-radius: var(--radius-element); border: 1px solid var(--color-border); }
+.rs-msg.is-draft { background: var(--color-background-surface); border: 1px dashed var(--page-control-border); }
+.rs-msg__head { margin: 0 0 calc(var(--spacing-1) * 1); font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+.rs-msg__head b { color: var(--color-text-primary); }
+.rs-msg__p { margin: 0; font-size: var(--page-text-s); overflow-wrap: anywhere; }
+.rs-msg__p + .rs-msg__p { margin-top: calc(var(--spacing-1) * 1); }
+.rs-thread__actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); margin-top: calc(var(--spacing-1) * 2); }
+.rs-deck { margin-top: calc(var(--spacing-1) * 5); }
+.rs-deck .rs-talk { margin-top: calc(var(--spacing-1) * 2); max-width: 60rem; }
+.rs-orphans[hidden] { display: none; }
+.rs-small { min-height: calc(var(--spacing-1) * 8); font-size: var(--page-text-xs); padding: 0 calc(var(--spacing-1) * 3); }
+.rs-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: calc(var(--spacing-1) * 5); align-items: start; margin-top: calc(var(--spacing-1) * 4); }
+.rs-stage { margin: 0; }
+.rs-stage img { display: block; width: 100%; height: auto; border-radius: var(--radius-element); border: 1px solid var(--color-border); }
+.rs-cap { font-size: var(--page-text-xs); color: var(--page-text-secondary); margin-top: calc(var(--spacing-1) * 1); }
+.rs-strip { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); align-items: flex-start; margin-top: calc(var(--spacing-1) * 2); }
+.rs-thumb { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); padding: calc(var(--spacing-1) * 1); font: inherit; font-size: var(--page-text-xs); font-weight: 600; color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--radius-element); cursor: pointer; }
+.rs-thumb img { display: block; width: 7.5rem; height: auto; border-radius: var(--radius-inner); }
+.rs-thumb[aria-pressed="true"] { border-color: var(--page-accent-text); box-shadow: 0 0 0 2px var(--page-accent-fill); }
+.rs-thumb:focus-visible { outline: 2px solid var(--page-focus-ring); outline-offset: 2px; }
+.rs-tools { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); align-self: center; }
+.rs-notes { margin-top: calc(var(--spacing-1) * 3); }
+.rs-notes p { margin: 0 0 calc(var(--spacing-1) * 2); font-size: var(--page-text-s); }
+.rs-form fieldset { border: 0; padding: 0; margin: 0 0 calc(var(--spacing-1) * 3); min-width: 0; }
+.rs-seg { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 1); }
+.rs-opt { position: relative; display: inline-flex; }
+.rs-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rs-opt span { display: inline-flex; align-items: center; gap: calc(var(--spacing-1) * 1); min-height: var(--page-target-min); padding: 0 calc(var(--spacing-1) * 3); font-size: var(--page-text-s); font-weight: 600; background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--radius-element); }
+.rs-opt input:checked + span::before { content: "\2713"; }
+.rs-opt input:checked + span { background: var(--page-accent-soft); border-color: var(--page-accent-text); }
+.rs-opt input[value="todo"]:checked + span { background: var(--page-quiet); color: var(--color-text-primary); border-color: var(--color-border); }
+.rs-opt input[value="ok"]:checked + span { background: var(--page-status-done-fill); color: var(--page-status-done-text); border-color: currentColor; }
+.rs-opt input[value="change"]:checked + span { background: var(--page-status-you-fill); color: var(--page-status-you-text); border-color: currentColor; }
+.rs-opt input[value="drop"]:checked + span { background: var(--page-status-wait-fill); color: var(--page-status-wait-text); border-color: currentColor; }
+.rs-opt input:focus-visible + span { outline: 2px solid var(--page-focus-ring); outline-offset: 2px; }
+.rs-check { display: flex; gap: calc(var(--spacing-1) * 2); align-items: flex-start; padding: calc(var(--spacing-1) * 1) 0; font-size: var(--page-text-s); cursor: pointer; }
+.rs-check input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0.15rem 0 0; accent-color: var(--page-accent-fill); }
+.rs-text { min-height: calc(var(--spacing-1) * 20); }
+.rs-files p { margin: 0 0 calc(var(--spacing-1) * 2); }
+.rs-live { width: min(80rem, calc(100vw - calc(var(--spacing-1) * 8))); padding: calc(var(--spacing-1) * 4); }
+.rs-live__bar { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 3); align-items: center; justify-content: space-between; margin-bottom: calc(var(--spacing-1) * 3); }
+.rs-live__label { margin: 0; font-weight: 700; }
+.rs-live iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--color-border); border-radius: var(--radius-element); background: var(--page-ground); }
+.rs-choices { margin-top: calc(var(--spacing-1) * 5); margin-bottom: calc(var(--spacing-1) * 8); }
+.rs-choices[hidden] { display: none; }
+.rs-choices__lead { margin: 0 0 calc(var(--spacing-1) * 3); }
+.rs-choices__copy { margin-top: calc(var(--spacing-1) * 4); }
+.rs-choice { padding: calc(var(--spacing-1) * 4); border: 2px solid var(--page-accent-text); border-radius: var(--radius-container); background: var(--color-background-surface); }
+.rs-choice + .rs-choice { margin-top: calc(var(--spacing-1) * 4); }
+.rs-choice__head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3); }
+.rs-choice__t { margin: 0; font-size: var(--page-text-l); font-weight: 700; }
+.rs-choice__q { margin: calc(var(--spacing-1) * 2) 0 calc(var(--spacing-1) * 3); }
+.rs-choice__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: calc(var(--spacing-1) * 3); }
+.rs-pick { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); align-items: flex-start; padding: calc(var(--spacing-1) * 2); border: 1px solid var(--page-control-border); border-radius: var(--radius-element); background: var(--color-background-surface); }
+.rs-pick.is-picked { border-color: var(--page-accent-text); box-shadow: 0 0 0 2px var(--page-accent-fill); background: var(--page-accent-soft); }
+.rs-pick:focus-within { outline: 2px solid var(--page-focus-ring); outline-offset: 2px; }
+.rs-pick__main { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); width: 100%; cursor: pointer; }
+.rs-pick__main img { display: block; width: 100%; height: auto; border-radius: var(--radius-inner); border: 1px solid var(--color-border); }
+.rs-pick__row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); min-height: var(--page-target-min); font-weight: 700; }
+/* the kit's radio, drawn from tokens so the ring reads as empty in light and dark, whatever the browser draws */
+.rs-pick__row input { flex: none; appearance: none; -webkit-appearance: none; display: grid; place-content: center; width: calc(var(--spacing-1) * 6); height: calc(var(--spacing-1) * 6); margin: 0; border: 2px solid var(--page-control-border); border-radius: 50%; background: var(--color-background-surface); cursor: pointer; }
+.rs-pick__row input::before { content: ""; width: calc(var(--spacing-1) * 3); height: calc(var(--spacing-1) * 3); border-radius: 50%; background: var(--page-accent-text); transform: scale(0); }
+.rs-pick__row input:checked { border-color: var(--page-accent-text); }
+.rs-pick__row input:checked::before { transform: scale(1); }
+.rs-pick__note { font-size: var(--page-text-s); }
+.rs-pick__meta { font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+.rs-mark.is-rec { background: var(--page-accent-soft); color: var(--page-accent-text); border-color: var(--page-accent-text); }
+.rs-choice__foot { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 3); align-items: flex-end; margin-top: calc(var(--spacing-1) * 3); }
+.rs-choice__foot .asx-field { flex: 1 1 20rem; }
+@media (max-width: 70rem) { .rs-layout { grid-template-columns: minmax(0, 1fr); } .rs-rail { display: none; } }
+@media (max-width: 56rem) { .rs-body { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<a class="asx-skip" href="#rs-list">Skip to the slides</a>
+<div class="rs-wrap">
+<header class="asx-header">
+  <h1>{{TITLE}}</h1>
+  <p class="asx-session">Built <time datetime="{{BUILT_ISO}}">{{BUILT}}</time> · <span id="rs-progress">0 of {{COUNT}} slides reviewed</span></p>
+</header>
+<section class="asx-section rs-choices" id="rs-choices" aria-labelledby="rs-choices-h" hidden>
+  <h2 class="asx-section__title" id="rs-choices-h">Decide first</h2>
+  <p class="rs-choices__lead">Pick one option in each block. Your picks go first in what <b>Copy review for chat</b> sends; the agent saves them, and the block leaves this page on its next build.</p>
+  <div id="rs-choices-list"></div>
+  <button type="button" class="asx-button rs-choices__copy" data-copy="rs-text">Copy review for chat</button>
+</section>
+<section class="asx-lead rs-lead" aria-labelledby="rs-how">
+  <p class="asx-lead__label" id="rs-how">How to review</p>
+  <p class="asx-lead__answer">One card per slide. Look at each click state, pick a status, tick the checks, then write a new comment and what to add.</p>
+  <p>Each slide has its discussion on the right: the latest answer shows, earlier ones fold away. What you write appears there as "not sent yet" until the AI answers. A changed slide shows the new version; the version before is folded under it.</p>
+  <p class="rs-legend"><span class="rs-mark is-new">New slide</span><span>not in the deck you reviewed</span><span class="rs-mark is-changed">Changed</span><span>changed since you last saw it</span><span class="rs-mark is-answer">New answer</span><span>the AI answered</span></p>
+  <p>"I have seen it" clears these marks. A slide you marked "Needs change" goes back to "To review" by itself once the AI has answered it.</p>
+  <p>{{LIVE_NOTE}} Answers save in this browser as you type. When you are done, press <b>Copy review for chat</b> and paste it to the agent, or press <b>Download the review file</b> and tell the agent.</p>
+</section>
+<section class="asx-section rs-deck" aria-labelledby="rs-deck-h">
+  <h2 class="asx-section__title" id="rs-deck-h">The whole talk and this page</h2>
+  <div id="rs-deck-thread"></div>
+  <label class="asx-label" for="rs-overall">New comment about the whole talk or this page: order, timing, what is missing</label>
+  <textarea class="asx-input" id="rs-overall" rows="3"></textarea>
+</section>
+<div class="rs-bar">
+  <div class="asx-counts" role="group" aria-label="Show slides">
+    <button type="button" class="asx-count" data-rs-filter="all" aria-pressed="true">All <span class="asx-count__num">{{COUNT}}</span></button>
+    <button type="button" class="asx-count" data-rs-filter="todo" aria-pressed="false">To review <span class="asx-count__num">{{COUNT}}</span></button>
+    <button type="button" class="asx-count" data-rs-filter="change" aria-pressed="false">Needs change <span class="asx-count__num">0</span></button>
+    <button type="button" class="asx-count" data-rs-filter="ok" aria-pressed="false">OK <span class="asx-count__num">0</span></button>
+    <button type="button" class="asx-count" data-rs-filter="drop" aria-pressed="false">Drop <span class="asx-count__num">0</span></button>
+    <button type="button" class="asx-count" data-rs-filter="new" aria-pressed="false">New slides <span class="asx-count__num">0</span></button>
+    <button type="button" class="asx-count" data-rs-filter="changed" aria-pressed="false">Changed <span class="asx-count__num">0</span></button>
+    <button type="button" class="asx-count" data-rs-filter="answer" aria-pressed="false">New answers <span class="asx-count__num">0</span></button>
+    <button type="button" class="asx-count" data-rs-filter="notes" aria-pressed="false">Not sent yet <span class="asx-count__num">0</span></button>
+  </div>
+  <div class="rs-actions">
+    <button type="button" class="asx-button is-primary" id="rs-copy" data-copy="rs-text">Copy review for chat</button>
+    <button type="button" class="asx-button" id="rs-download">Download the review file</button>
+    <label class="asx-button rs-file">Load a review file<input type="file" id="rs-load" accept="application/json,.json" class="asx-visually-hidden"></label>
+    <button type="button" class="asx-button" id="rs-clear">Clear the review</button>
+  </div>
+  <p class="rs-saved" id="rs-saved" role="status" aria-live="polite"></p>
+  <details class="asx-fold rs-textfold">
+    <summary>See the review as text (what Copy sends)</summary>
+    <pre class="rs-pre" id="rs-text" data-plain></pre>
+  </details>
+</div>
+<div class="rs-layout">
+  <nav class="rs-rail" id="rs-rail" aria-label="Slides"></nav>
+  <main class="rs-list" id="rs-list"></main>
+</div>
+<section class="asx-section rs-orphans" id="rs-orphans" aria-labelledby="rs-orphans-h" hidden>
+  <h2 class="asx-section__title" id="rs-orphans-h">Answers with no slide now</h2>
+  <p>These answers belonged to a slide that is gone or could not be matched. Nothing was thrown away; they are in the copied review too.</p>
+  <ol class="rs-msgs" id="rs-orphans-list"></ol>
+</section>
+<section class="asx-section rs-files" aria-labelledby="rs-files-h">
+  <h2 class="asx-section__title" id="rs-files-h">Files</h2>
+  <p>Deck reviewed:</p>
+  <p class="asx-path">{{DECK_PATH}}</p>
+  <p>This page and its slide images:</p>
+  <p class="asx-path">{{PAGE_PATH}}</p>
+  <p class="asx-path">{{SHOTS_PATH}}</p>
+  <p>The conversations (the AI writes your comments and its answers here, then rebuilds the page):</p>
+  <p class="asx-path">{{TALK_PATH}}</p>
+  <p class="asx-rule">Nothing on this page is sent anywhere. The review stays in this browser until you copy or download it.</p>
+</section>
+</div>
+<dialog class="asx-dialog rs-live" id="rs-live" aria-labelledby="rs-live-label">
+  <div class="rs-live__bar">
+    <p class="rs-live__label" id="rs-live-label">Live deck</p>
+    <div class="rs-actions">
+      <button type="button" class="asx-button" id="rs-live-prev">Previous click</button>
+      <button type="button" class="asx-button is-primary" id="rs-live-next">Next click</button>
+      <button type="button" class="asx-button" id="rs-live-card">Go to this slide's card</button>
+      <button type="button" class="asx-button" id="rs-live-close">Close</button>
+    </div>
+  </div>
+  <iframe id="rs-frame" title="The deck, live"></iframe>
+  <p class="asx-rule">Click inside the slide or use the arrow keys to step through it. The deck file is not changed.</p>
+</dialog>
+<script type="application/json" id="rs-data">{{DATA}}</script>

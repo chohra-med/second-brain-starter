@@ -45,7 +45,7 @@ async function workspaceWithChanges(t, { conflict }) {
   const checkout = path.join(root, 'starter');
   const target = path.join(root, 'target');
   await mkdir(target);
-  await cp(sourceRoot, checkout, { recursive: true, filter: (entry) => !entry.includes(`${path.sep}.git`) && !entry.includes(`${path.sep}vendor${path.sep}`) && !entry.includes(`${path.sep}test${path.sep}`) });
+  await cp(sourceRoot, checkout, { recursive: true, filter: (entry) => !entry.includes(`${path.sep}.git`) && !entry.includes(`${path.sep}vendor${path.sep}`) && !entry.startsWith(path.join(sourceRoot, 'test') + path.sep) });
   const run = async (args) => {
     try {
       return await execFile(process.execPath, [path.join(checkout, 'bin', 'second-brain.mjs'), ...args], { cwd: checkout });
@@ -250,7 +250,7 @@ test('an overlapping edit prints the proposal path and the exact adopt and upgra
   const target = path.join(root, 'target');
   await mkdir(target);
   t.after(() => rm(root, { recursive: true, force: true }));
-  await cp(sourceRoot, checkout, { recursive: true, filter: (entry) => !entry.includes(`${path.sep}.git`) && !entry.includes(`${path.sep}vendor${path.sep}`) && !entry.includes(`${path.sep}test${path.sep}`) });
+  await cp(sourceRoot, checkout, { recursive: true, filter: (entry) => !entry.includes(`${path.sep}.git`) && !entry.includes(`${path.sep}vendor${path.sep}`) && !entry.startsWith(path.join(sourceRoot, 'test') + path.sep) });
   const copyBin = path.join(checkout, 'bin', 'second-brain.mjs');
   const run = async (args) => {
     try {

@@ -35,14 +35,22 @@ Read each one before you add it. They live in your own files, so the starter nev
       - "/path/to/your/workspace/.agents/skills"
   ```
 
-- **Codex.** It lists skills within a budget: 2% of the context window, or 8,000 characters when the window is unknown. The starter's thirty-two skills alone list more than 8,000 characters of names and descriptions, so on Codex add this budget setting in `~/.codex/config.toml` (review it first; the installer writes none of it):
+- **Codex.** It lists skills within a budget: 2% of the context window, or 8,000 characters when the window is unknown. The starter's forty-one skills alone list more than 8,000 characters of names and descriptions, so on Codex add this budget setting in `~/.codex/config.toml` (review it first; the installer writes none of it):
 
   ```toml
   [skills]
   max_context_tokens = 10000
   ```
 
+  So in Codex the starter's skills already go past the default: raise the budget right after install, before you rely on it finding every skill. The `agent-portability` check reports the current total as a P9 REVIEW line; it is gone once the budget is large enough.
+
+  Codex saves an approval as the exact command, so the same kind of command asks again with other arguments. For a routine you approve often, put it behind one small script and approve that script with a rule file in `~/.codex/rules/` that lists its allowed subcommands; keep a `not_match` line for what must still ask. A rule matches every command that starts with the listed words, so list only subcommands that are safe with any arguments. Do this only for helpers whose listed subcommands only read and never change anything outside the machine. `agent-portability` prints one neutral example and writes nothing there: `node .agents/skills/agent-portability/sync.mjs --workspace . --print-user-config codex`.
+
+  A browser connection belongs to one session: a terminal session can lack the connection that the desktop app has, and a browser tool can refuse a file upload. Check the connection from the session that will use it, with a read-only step, before you plan browser work there. When an upload is refused, name the file for the person to attach; do not try another route.
+
 - **OpenCode.** It reads both skill folders, and the `.agents` copy wins by name. To skip the second scan, start it with `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`.
+
+- **Hooks.** A hook you register for one tool (a reminder on each prompt, a block before a push) does not run in another tool. A rule that only a hook enforces is kept in the other tool only if its text is in `AGENTS.md` or in the brief the session gets. When you move work to another tool, check which of your gates are hooks.
 
 ## Where these facts come from
 

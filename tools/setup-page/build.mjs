@@ -11,11 +11,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadForm } from '../../.agents/skills/second-brain-setup-page/setup-lib.mjs';
+import { loadForm, looksLikeSecret, setupSteps } from '../../.agents/skills/second-brain-setup-page/setup-lib.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const template = readFileSync(path.join(here, 'page-template.html'), 'utf8');
-const script = readFileSync(path.join(here, 'page-script.js'), 'utf8');
+const script = [setupSteps, looksLikeSecret].map((helper) => helper.toString()).join('\n') + '\n'
+  + readFileSync(path.join(here, 'page-script.js'), 'utf8');
 
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sha = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
@@ -27,17 +28,17 @@ function recLabels(item) {
   return item.options.find((option) => option.code === item.rec).label;
 }
 
-function renderItem(item, hiddenByItem) {
+function renderItem(item, explicit) {
   const id = item.id;
   const out = [];
-  out.push(`<fieldset class="item" id="item-${id}" data-kind="${item.kind}"${hiddenByItem ? ' hidden' : ''}>`);
-  out.push(`<legend><span class="iid">${id}</span>${esc(item.title)}</legend>`);
+  out.push(`<fieldset class="item" id="item-${id}" data-kind="${item.kind}" hidden>`);
+  out.push(`<legend>${esc(item.title)}</legend>`);
   out.push(`<p class="why">${esc(item.why)}</p>`);
   if (item.kind === 'text') {
     item.fields.forEach((field, index) => {
       const fid = `${id}-t${index + 1}`;
       const control = (field.lines ?? 1) > 1
-        ? `<textarea id="${fid}" rows="${field.lines}" maxlength="${field.max ?? 300}" placeholder="${esc(field.placeholder ?? '')}"></textarea>`
+        ? `<textarea id="${fid}" rows="${field.lines}" maxlength="${field.max ?? 300}" placeholder="${esc(field.placeholder ?? '')}" autocomplete="off"></textarea>`
         : `<input type="text" id="${fid}" maxlength="${field.max ?? 300}" placeholder="${esc(field.placeholder ?? '')}" autocomplete="off">`;
       out.push(`<div class="field"><label for="${fid}">${esc(field.label)}</label>${control}</div>`);
     });
@@ -64,28 +65,33 @@ function renderItem(item, hiddenByItem) {
   out.push(`<p class="does"><b>What happens:</b> ${esc(item.does)}</p>`);
   if (item.example) out.push(`<details class="ex"><summary>Example</summary><p>${esc(item.example)}</p></details>`);
   const buttons = [];
-  if (item.kind !== 'text' && item.rec !== null) buttons.push(`<button type="button" data-rec="${id}">Do what you recommend</button>`);
-  buttons.push(`<button type="button" class="quiet" data-note="${id}" aria-expanded="false" aria-controls="${id}-notewrap" aria-label="Add a comment on ${id}">Comment</button>`);
+  if (!explicit && item.kind !== 'text' && item.rec !== null) buttons.push(`<button type="button" data-rec="${id}">Use recommendation</button>`);
+  const noteLabel = item.followUp ? 'Follow-up' : 'Comment';
+  buttons.push(`<button type="button" class="quiet" data-note="${id}" aria-expanded="${Boolean(item.followUp)}" aria-controls="${id}-notewrap" aria-label="${noteLabel} for ${esc(item.title)}">${noteLabel}</button>`);
   const state = item.kind === 'text' ? 'Optional.' : '';
   out.push(`<div class="row">${buttons.join('')}<span class="state" id="${id}-state" aria-live="polite">${state}</span></div>`);
-  out.push(`<div class="note" id="${id}-notewrap" hidden><label for="${id}-note">Your comment on ${id} (optional)</label><textarea id="${id}-note" rows="2" maxlength="600"></textarea></div>`);
+  const prompt = item.followUp?.question ?? 'Your comment';
+  const example = item.followUp ? ` placeholder="${esc(item.followUp.example)}"` : '';
+  out.push(`<div class="note" id="${id}-notewrap"${item.followUp ? '' : ' hidden'}><label for="${id}-note">${esc(prompt)} (optional)</label><textarea id="${id}-note" rows="2" maxlength="600" autocomplete="off"${example}></textarea></div>`);
   out.push('</fieldset>');
   return out.join('\n');
 }
 
 export function render(choicesFile) {
   const form = loadForm(choicesFile);
-  const sections = form.sections.map((section) => {
-    const body = section.items.map((id) => renderItem(form.byId[id], Boolean(form.byId[id].showIf))).join('\n');
-    return `<section class="sec" id="sec-${section.id}" aria-labelledby="h-${section.id}"${section.showIf ? ' hidden' : ''}>\n<h2 id="h-${section.id}">${esc(section.title)}</h2>\n${body}\n</section>`;
-  }).join('\n');
+  const explicit = form.explicit ?? [];
+  const sections = form.items.map((item) => renderItem(item, explicit.includes(item.id))).join('\n');
   const data = {
     form: form.form,
     version: form.version,
     fingerprint: form.fingerprint,
+    steps: form.steps,
+    explicit,
     sections: form.sections.map((section) => ({ id: section.id, items: section.items, showIf: section.showIf ?? null })),
     items: form.items.map((item) => ({
       id: item.id,
+      title: item.title,
+      followUp: Boolean(item.followUp),
       kind: item.kind,
       rec: item.rec,
       showIf: item.showIf ?? null,
