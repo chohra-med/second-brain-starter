@@ -14,10 +14,10 @@ Two words first:
 
 ## What you do
 
-1. Name one repository and confirm its path when the assistant repeats it.
-2. Read the connect plan and approve that exact plan, or say no.
-3. Read the three drafts the assistant shows. Say yes to save them, or ask for changes.
-4. Name the next repository, up to three in total.
+- Name one repository and confirm its path when the assistant repeats it.
+- Read the connect plan and approve that exact plan, or say no.
+- Read the three drafts the assistant shows. Say yes to save them, or ask for changes.
+- Name the next repository, up to three in total.
 
 ## What the assistant does
 

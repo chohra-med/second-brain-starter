@@ -4,6 +4,8 @@ Plain HTML and CSS with Astryx-style token names and page structure. No React, n
 
 The procedure and the rules are in `../SKILL.md`. What the kit borrows from the Astryx design system is in `NOTICE.md`.
 
+**Contents**: [Files](#files), [Commands](#commands), [Theme and tokens](#theme-and-tokens), [Parts](#parts), [Review page](#review-page), [Report page](#report-page), [Limits](#limits).
+
 ## Files
 
 | File | Purpose |
@@ -13,9 +15,13 @@ The procedure and the rules are in `../SKILL.md`. What the kit borrows from the 
 | `asx-page.js` | One small script: copy buttons, tabs, the native dialog, the notes box, two-way choices with "Copy my decisions", stacked tables, the outline marker. No network. |
 | `theme-sample.css` | The neutral sample theme (greys and one blue), light and dark. Used when the person has no theme of their own. |
 | `sample-Brand.md` | The neutral sample brand file the sample theme was made from. It shows the brand file format. It is not a real brand. |
-| `templates/status-first-page.html` | The default for a page reviewed over several rounds. |
+| `templates/review-page.html` | The default for a page on which the person decides: one card per decision with Approve, Comment and Reject. |
+| `templates/report-page.html` | A long report for a reader with five minutes: the answer, the decisions and the ranked findings first, the rest closed. |
+| `layouts/` | The styles, the script and the checks of these two pages. The builder adds them only to a page with `data-asx-layout="review"` or `"report"`. |
+| `templates/status-first-page.html` | A status page that lives over several rounds. |
 | `templates/archive-page.html` | The history of one status-first page: finished work, newest round first. |
 | `templates/communication-page.html` | A one-time decision and status page. |
+| `test/layouts.test.mjs` | The build checks of the review and report page, and real clicks in headless Chrome. The clicks are opt-in in the same way. |
 | `test/asx-page.test.mjs` | Clicks the page script in headless Chrome. It starts a browser, so it is opt-in: it skips every test unless `ASX_BROWSER_TEST=1` is set and Chrome is found. |
 
 Not in this kit: the theme generator `brand-to-theme.mjs` with its contrast gate, and the dashboard template. They are part of the paid `astryx-pages-builderos` overlay.
@@ -41,6 +47,7 @@ It fails (exit 1) when:
 - the page has more or fewer than one style block;
 - the theme makes the page link a web font;
 - an `asx-bars` row or an `asx-share` part has no text label;
+- a review or report page misses a part it needs (see the two sections below);
 - a status-first page has its parts out of order, a part named otherwise, a part twice, no `needs` or `notes`, a done item under `needs`, or no archive line that names a page.
 
 It warns (exit code unchanged) on a lead over 40 words, a path printed twice in one card, and a decision in the open form.
@@ -83,6 +90,54 @@ To make a theme by hand, copy `theme-sample.css`, change the slug in the three s
 | `asx-radiolist` with `asx-radio`, `asx-records` > `asx-record`, `asx-dot`, `asx-codeblock`, `asx-shot` | Parts of the documentation frame: a choice group, plain rows, a status dot, a code block, a picture with a caption. |
 
 The templates show each part with invented data. Copy the markup from them.
+
+## Review page
+
+You write the question, the pictures, why, what happens after a yes, a limit and the recommendation. `layouts/decide.js` adds the rest:
+
+| The reader gets | From |
+|---|---|
+| Approve, Comment (opens a text field), Reject (saved at once, then an optional reason) | `article.asx-dec` with `data-asx-id` |
+| A list at the side with the state of each decision, "Next open decision" and the progress; on a phone a bar at the top | the same articles, short names from `data-asx-short` |
+| Before and after side by side; a click makes them large, the arrow keys change sides | `asx-compare` > `asx-compare__set` > `figure.is-before` and `figure.is-after`; a second set (`data-asx-set="Phone"`) adds a switch |
+| Answered decisions folded to one line, with "Open again" | |
+| Small choices already made, with "Approve all" | `section.asx-small` |
+| One more switch per answer | `data-asx-extra` on `main` or on one article |
+| Filters (all, open, answered) | more than ten decisions, or `data-asx-filters` |
+| One button that copies all answers and notes as text | `data-asx-send-to` names where they go |
+
+How the states look:
+
+| State | Number in the circle | Words | Button |
+|---|---|---|---|
+| Open | amber with a dark edge; a small choice has a plain ring | Needs your answer | Approve in the accent colour, Comment and Reject white with a dark edge |
+| Approved | dark green | ✓ Approved, green and bold | dark green with ✓ |
+| Rejected | black | ✕ Rejected, black and bold | black with ✕, never a tick |
+| Commented | tinted with a black ring | Commented | tinted with a black edge while the text field is open |
+
+The number never disappears. All three buttons have one size, so nothing moves when one is pressed. `test/layouts.test.mjs` checks this, and that a circle stands out from its ground by at least 3:1.
+
+Answers stay in the browser under the page name and version (`data-asx-page`, `data-asx-version`). A new version starts empty, so give every new version of a page a new `data-asx-version`. When the browser blocks storage, the page works and says that it keeps nothing. The page sends nothing and starts nothing.
+
+The accent colour is only for what can be pressed, the strong amber only for an open decision, green only for approved or done. Rejected is black and commented is tinted, each with its word, because red means a real error.
+
+The build fails without a page name and version, one `h1`, the answer, what to check first with the minutes, and per decision an id, a question, a recommendation and what happens after a yes. It also fails when a comparison has only one side or a picture has no size or text. It warns about an answer over 40 words, a path inside a decision, and a decision with no pictures unless it says `data-asx-visual="none"`.
+
+For two brands on one page, with a switch, add `--second-theme <theme file>` and `--labels "<First>,<Second>"` to the build command.
+
+## Report page
+
+The first screens alone tell the story: the answer, the decisions, the ranked findings. Everything else is closed behind one line that already tells its result. The template explains each part in its first comment.
+
+| Part | Markup |
+|---|---|
+| Top | `header.asx-top`: what it is, `h1`, the answer (40 words), what to do, what to read first with the minutes, a limit; at most two figures |
+| Finding | `article.asx-find`: its weight, what you saw, one proof (a picture, a quote or a number), how sure you are, and the first step |
+| Weight | `is-now` fix soon, `is-you` needs the reader's yes, no extra class plan, `is-watch` watch |
+| Details | `details.asx-part`, closed, with the result in its title line |
+| Words and codes | `a.asx-word` and `a.asx-code` open the closed lists at the end |
+
+On paper every closed part is open and no button shows. The build fails without a ranked finding, with a finding that has no weight or no first step, with findings after the details, and with a link that has no target.
 
 ## Limits
 

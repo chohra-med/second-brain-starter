@@ -74,7 +74,7 @@
     {
       "source": "template/Home.md",
       "destination": "Home.md",
-      "sha256": "0d89c5351faeb96d16856f310ddd9076d2cd12e91d31a4467b2b7c4de7712eed",
+      "sha256": "8cd4b736ed7bdd43d47ed51597d26b8756d8a7565f01aa55093a683072aec0f3",
       "mergeKind": "seed-file"
     },
     {
@@ -326,7 +326,7 @@
     {
       "source": "template/03-Resources/Procedures/quick-start.md",
       "destination": "03-Resources/Procedures/quick-start.md",
-      "sha256": "d755cd2e660e057b04de47e49e718d27386602e462a54d9266e24f9476b13bca",
+      "sha256": "a2c07434f83f894d12e42ef85d61e3832547ad9113e4d972f3abecf7975fe45b",
       "mergeKind": "managed-file"
     },
     {
@@ -854,25 +854,25 @@
     {
       "source": "template/shared-skills/security-check/SKILL.md",
       "destination": ".agents/skills/security-check/SKILL.md",
-      "sha256": "81369adbc05a64d901822c9928afffa17d570359856da1df609a774ac7c9ee59",
+      "sha256": "f1c686b96014a323643ea9da374a76a3cf3350dcdd6a3382be3c730ff830e519",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/security-check/SKILL.md",
       "destination": ".claude/skills/security-check/SKILL.md",
-      "sha256": "81369adbc05a64d901822c9928afffa17d570359856da1df609a774ac7c9ee59",
+      "sha256": "f1c686b96014a323643ea9da374a76a3cf3350dcdd6a3382be3c730ff830e519",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/security-check/check.mjs",
       "destination": ".agents/skills/security-check/check.mjs",
-      "sha256": "bb85c708b5c2d06c89f86b69bb37d84fa920803d5f961cbf982f658b18deb831",
+      "sha256": "396a4ea2c6b1232c17d57362fc42467efa6f75e91aca53013e04415074ec0351",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/security-check/check.mjs",
       "destination": ".claude/skills/security-check/check.mjs",
-      "sha256": "bb85c708b5c2d06c89f86b69bb37d84fa920803d5f961cbf982f658b18deb831",
+      "sha256": "396a4ea2c6b1232c17d57362fc42467efa6f75e91aca53013e04415074ec0351",
       "mergeKind": "managed-file"
     },
     {
@@ -1664,13 +1664,13 @@
     {
       "source": "template/shared-skills/astryx-pages/SKILL.md",
       "destination": ".agents/skills/astryx-pages/SKILL.md",
-      "sha256": "010321344a34f233737bcb6e425945d0aa413a3e8b225c9fef1973476ba913c3",
+      "sha256": "624487a19a81d0cac618d7dac31d93b0cbe912b01ba286d7cae34c093e2e2706",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/SKILL.md",
       "destination": ".claude/skills/astryx-pages/SKILL.md",
-      "sha256": "010321344a34f233737bcb6e425945d0aa413a3e8b225c9fef1973476ba913c3",
+      "sha256": "624487a19a81d0cac618d7dac31d93b0cbe912b01ba286d7cae34c093e2e2706",
       "mergeKind": "managed-file"
     },
     {
@@ -1688,13 +1688,13 @@
     {
       "source": "template/shared-skills/astryx-pages/kit/README.md",
       "destination": ".agents/skills/astryx-pages/kit/README.md",
-      "sha256": "ab50a8460703aa897a93fb316d31e50ccbff9396145bd290e322d9988850c507",
+      "sha256": "07b74c547c6328e6161a37ed3a2f83a43da8af35c8f6b9762ff35e673b63f436",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/README.md",
       "destination": ".claude/skills/astryx-pages/kit/README.md",
-      "sha256": "ab50a8460703aa897a93fb316d31e50ccbff9396145bd290e322d9988850c507",
+      "sha256": "07b74c547c6328e6161a37ed3a2f83a43da8af35c8f6b9762ff35e673b63f436",
       "mergeKind": "managed-file"
     },
     {
@@ -1724,13 +1724,13 @@
     {
       "source": "template/shared-skills/astryx-pages/kit/build-page.mjs",
       "destination": ".agents/skills/astryx-pages/kit/build-page.mjs",
-      "sha256": "20983f4880134c03a7bb7493300d324f0ee594c82b8fe5742eea55bbd7964c99",
+      "sha256": "c04df6ad862784ff3ca355c05ed08be077a76704c9eff01146a2d53099518967",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/build-page.mjs",
       "destination": ".claude/skills/astryx-pages/kit/build-page.mjs",
-      "sha256": "20983f4880134c03a7bb7493300d324f0ee594c82b8fe5742eea55bbd7964c99",
+      "sha256": "c04df6ad862784ff3ca355c05ed08be077a76704c9eff01146a2d53099518967",
       "mergeKind": "managed-file"
     },
     {
@@ -1959,6 +1959,102 @@
       "source": "template/shared-skills/design-from-tokens/scripts/theme-tokens.mjs",
       "destination": ".claude/skills/design-from-tokens/scripts/theme-tokens.mjs",
       "sha256": "2ec3fd55cf64fdd651b65b856ed1668b467a2cedbb07705b369151769e4a76b8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/decide.js",
+      "destination": ".agents/skills/astryx-pages/kit/layouts/decide.js",
+      "sha256": "524b9c7ed65a904935a232dcd137d1a52c2a647059eea47c752883b500f363c3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/decide.js",
+      "destination": ".claude/skills/astryx-pages/kit/layouts/decide.js",
+      "sha256": "524b9c7ed65a904935a232dcd137d1a52c2a647059eea47c752883b500f363c3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/layout-checks.mjs",
+      "destination": ".agents/skills/astryx-pages/kit/layouts/layout-checks.mjs",
+      "sha256": "9b9479f58b5ebc6598221805c2f1c0f40d46cc3aff9e7f07747dee261317e26f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/layout-checks.mjs",
+      "destination": ".claude/skills/astryx-pages/kit/layouts/layout-checks.mjs",
+      "sha256": "9b9479f58b5ebc6598221805c2f1c0f40d46cc3aff9e7f07747dee261317e26f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/layout-tokens.mjs",
+      "destination": ".agents/skills/astryx-pages/kit/layouts/layout-tokens.mjs",
+      "sha256": "b94f6e94a472ab0d32e51d1776dcc3299a9271876929333ebaadec0ad8f8e77b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/layout-tokens.mjs",
+      "destination": ".claude/skills/astryx-pages/kit/layouts/layout-tokens.mjs",
+      "sha256": "b94f6e94a472ab0d32e51d1776dcc3299a9271876929333ebaadec0ad8f8e77b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/report.css",
+      "destination": ".agents/skills/astryx-pages/kit/layouts/report.css",
+      "sha256": "73f464ab7bac37f8be8cf17cd38b91fa1f52d16c4769967928b4502c79fb5815",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/report.css",
+      "destination": ".claude/skills/astryx-pages/kit/layouts/report.css",
+      "sha256": "73f464ab7bac37f8be8cf17cd38b91fa1f52d16c4769967928b4502c79fb5815",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/review.css",
+      "destination": ".agents/skills/astryx-pages/kit/layouts/review.css",
+      "sha256": "1b9d4223d2365635704b589a0026acd8988f215b1d2f686cfae3d525135db255",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/review.css",
+      "destination": ".claude/skills/astryx-pages/kit/layouts/review.css",
+      "sha256": "1b9d4223d2365635704b589a0026acd8988f215b1d2f686cfae3d525135db255",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/report-page.html",
+      "destination": ".agents/skills/astryx-pages/kit/templates/report-page.html",
+      "sha256": "e4eb9660a3a45b9fa57dc1eb8ec3f8256587c5a909718f58b38830459c31e2ca",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/report-page.html",
+      "destination": ".claude/skills/astryx-pages/kit/templates/report-page.html",
+      "sha256": "e4eb9660a3a45b9fa57dc1eb8ec3f8256587c5a909718f58b38830459c31e2ca",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/review-page.html",
+      "destination": ".agents/skills/astryx-pages/kit/templates/review-page.html",
+      "sha256": "cb30ed5a7bc9c49acb5d78a11558fa677098b5bfece069d92049ac3f0e86fff1",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/review-page.html",
+      "destination": ".claude/skills/astryx-pages/kit/templates/review-page.html",
+      "sha256": "cb30ed5a7bc9c49acb5d78a11558fa677098b5bfece069d92049ac3f0e86fff1",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/test/layouts.test.mjs",
+      "destination": ".agents/skills/astryx-pages/kit/test/layouts.test.mjs",
+      "sha256": "32d151d76d42265b8150ddb309ddfd6f526f60f1a43e99ee16d0183f3b0b7c38",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/test/layouts.test.mjs",
+      "destination": ".claude/skills/astryx-pages/kit/test/layouts.test.mjs",
+      "sha256": "32d151d76d42265b8150ddb309ddfd6f526f60f1a43e99ee16d0183f3b0b7c38",
       "mergeKind": "managed-file"
     }
   ]

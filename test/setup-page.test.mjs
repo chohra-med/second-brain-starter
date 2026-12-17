@@ -113,13 +113,14 @@ test('every item, option and recommendation in choices.json is on the page', () 
   for (const item of form.items) {
     assert.ok(html.includes(`id="item-${item.id}"`), `${item.id} is rendered`);
     for (const option of item.options ?? []) assert.ok(html.includes(`id="${item.id}-o-${option.code}"`), `${item.id} option ${option.code} is rendered`);
-    if (item.kind !== 'text' && item.rec !== null) assert.ok(html.includes(`data-rec="${item.id}"`), `${item.id} has its Do what you recommend button`);
+    const recommends = item.kind !== 'text' && item.rec !== null && !form.explicit.includes(item.id);
+    assert.equal(html.includes(`data-rec="${item.id}"`), recommends, `${item.id} recommendation action`);
     assert.ok(html.includes(`data-note="${item.id}"`), `${item.id} has its comment button`);
   }
   const badges = (html.match(/class="badge">Recommended</g) ?? []).length;
   const recommended = form.items.reduce((sum, item) => sum + (item.rec === null ? 0 : Array.isArray(item.rec) ? item.rec.length : 1), 0);
   assert.equal(badges, recommended, 'one Recommended badge per recommended option');
-  for (const phrase of ['Do what you recommend for everything I have not picked', 'Copy answers', 'See exactly what is copied', 'This page sends nothing']) assert.ok(html.includes(phrase), phrase);
+  for (const phrase of ['Fill safe recommendations', 'Copy answers', 'See exactly what is copied', 'This page sends nothing']) assert.ok(html.includes(phrase), phrase);
 });
 
 test('the fingerprint follows what an answer means, not the wording, and "none" cannot be an option code', (t) => {
@@ -209,7 +210,7 @@ test('answers.mjs chat prints every item with its options and the recommendation
   assert.equal(chat.code, 0);
   for (const item of form.items) assert.ok(chat.out.includes(`${item.id}. ${item.title}`), item.id);
   assert.match(chat.out, /\(recommended\)/);
-  assert.match(chat.out, /all recommended/);
+  assert.match(chat.out, /fill safe recommendations/);
 });
 
 test('ONBOARDING, init, first-use and the README point to the page route and keep the approval rules', () => {
@@ -237,11 +238,11 @@ test('the openOS security check gives the skill folder PASS, with best practices
   assert.equal(report.bestPractices.verdict, 'PASS');
 });
 
-test('the page shows the path, numbers its sections, and its tour starts only from its button with targets that exist', () => {
+test('the page exposes steps and its tour starts only from its button with targets that exist', () => {
   const html = read(PAGE);
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-  assert.match(html, /<nav class="path" aria-label="Where you are in the setup">/);
-  assert.equal((html.match(/aria-current="step"/g) ?? []).length, 1, 'one stop is marked as the current one');
+  assert.match(html, /<nav class="path" aria-label="Setup steps"><ol id="step-path">/);
+  assert.match(script, /if \(step\.id === stepId\) li\.setAttribute\('aria-current', 'step'\)/);
   assert.match(html, /<button type="button" class="quiet" id="tour-open" data-action="tour">/);
   assert.match(html, /<div class="tour" id="tour" role="dialog" aria-labelledby="tour-h" aria-describedby="tour-p" hidden>/, 'the tour card is hidden until asked for');
   for (const id of ['rec-top', 'send', 'tour-open', 'tour-h', 'tour-p', 'tour-n']) assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) ?? []).length, 1, `one element with id ${id}`);
@@ -249,6 +250,6 @@ test('the page shows the path, numbers its sections, and its tour starts only fr
   assert.match(script, /if \(action === 'tour'\) \{ tourShow\(0\); return; \}/, 'and that place is the click on its button');
   assert.match(script, /event\.key === 'Escape' && tourAt !== -1/, 'Escape closes the tour');
   assert.match(script, /\$\('tour-open'\)\.focus\(\)/, 'closing returns focus to the button');
-  assert.match(script, /'Section ' \+ \(index \+ 1\) \+ ' of ' \+ shown\.length/);
+  assert.match(script, /'Step ' \+ \(index \+ 1\) \+ ' of ' \+ steps\.length/);
   assert.match(html, /class="quiet" data-note="/, 'the comment button the tour points at is on the page');
 });

@@ -100,6 +100,14 @@ a{color:var(--accent)}
 .opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .state{font-size:.9rem;color:var(--muted)}
 .send{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:12px}
+.send[hidden],button[hidden]{display:none}
+.review-groups{display:grid;gap:12px}
+.review-group{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.review-group dl{display:grid;gap:3px;margin:0}
+.review-group dt{font-weight:600}
+.review-group dd{margin:0 0 6px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.step-title{font-size:clamp(1.3rem,4vw,1.7rem);text-transform:none;color:var(--ink);letter-spacing:normal}
+button:disabled{opacity:.55;cursor:default}
 .send ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .status{font-weight:600}
 .status.ok{color:var(--rec)} .status.bad{color:var(--warn)}
@@ -107,6 +115,9 @@ a{color:var(--accent)}
 details.preview summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:36px;display:flex;align-items:center}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:10}
 .sticky .in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.secret-warning{flex-basis:100%;font-size:.875rem;font-weight:650;color:var(--warn)}
+.secret-warning:empty{display:none}
+[aria-invalid="true"]{border:2px solid var(--warn)}
 .count{font-weight:650}
 .noscript{background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn);border-radius:10px;padding:12px 14px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
@@ -114,39 +125,38 @@ details.preview summary{cursor:pointer;font-weight:600;color:var(--accent);min-h
 </style>
 </head>
 <body>
-<a class="skip" href="#send">Skip to Copy answers</a>
+<a class="skip" href="#step-title">Skip to questions</a>
 <div class="wrap">
   <header class="top">
     <div class="bar"><span class="tag">{{TOOL}} setup · stays on your computer</span><button type="button" class="quiet" id="theme" aria-label="Colour theme: automatic. Change theme">Theme: auto</button></div>
     <h1>{{TITLE}}</h1>
-    <nav class="path" aria-label="Where you are in the setup"><ol><li>Package given</li><li aria-current="step">Setup questions <small>you are here</small></li><li>The plan and your yes</li><li>Your first task</li></ol></nav>
     <p class="lede">{{LEDE}}</p>
-    <ol class="steps">
-      <li><b>Step 1</b>Answer what you want. Skip the rest.</li>
-      <li><b>Step 2</b>Press <strong>Copy answers</strong> at the bottom.</li>
-      <li><b>Step 3</b>Paste in the chat and send. The assistant shows its plan and waits for your yes.</li>
-    </ol>
+    <p class="opt-note">Use general descriptions. Leave out passwords, API keys, access tokens and other secrets.</p>
     <noscript><p class="noscript">This page needs JavaScript to copy your answers. Tell the assistant in the chat: "ask me the setup questions here instead".</p></noscript>
-    <div class="row"><button type="button" class="primary" id="rec-top" data-action="rec-rest">Do what you recommend for everything I have not picked</button><button type="button" class="quiet" id="tour-open" data-action="tour">Show me around (4 short steps)</button><span class="state" id="top-state" aria-live="polite"></span></div>
-    <section class="always" aria-labelledby="always-h">
-      <h2 id="always-h">Always true, whatever you pick</h2>
+    <div class="row"><button type="button" class="quiet" id="rec-top" data-action="rec-rest">Fill safe recommendations</button><button type="button" class="quiet" id="tour-open" data-action="tour">Take a tour</button><button type="button" class="quiet" id="clear-draft" data-action="clear-draft">Clear draft</button><span class="state" id="top-state" aria-live="polite"></span></div>
+    <details class="always">
+      <summary>Privacy and approval</summary>
       <ul>{{ALWAYS}}</ul>
-    </section>
+    </details>
+    <nav class="path" aria-label="Setup steps"><ol id="step-path"></ol></nav>
   </header>
-  <main id="items">
+  <main class="sec" aria-labelledby="step-title">
+    <p class="secn" id="step-count" aria-live="polite"></p>
+    <h2 id="step-title" class="step-title" tabindex="-1"></h2>
+    <div class="sec" id="items">
 {{SECTIONS}}
+    </div>
   </main>
-  <section class="item" id="general">
-    <div class="field"><label for="general-note" class="fl">Anything else the assistant should know? (optional)</label><textarea id="general-note" rows="3" maxlength="800"></textarea></div>
-  </section>
-  <section class="send" id="send" aria-labelledby="send-h">
-    <h2 id="send-h">Send your answers</h2>
+  <section class="send" id="send" aria-labelledby="send-h" hidden>
+    <h2 id="send-h">Review your answers</h2>
+    <div id="review-list" class="review-groups"></div>
+    <div class="field"><label for="general-note" class="fl">Additional note (optional)</label><textarea id="general-note" rows="3" maxlength="800" autocomplete="off"></textarea></div>
     <ol>
       <li>Press <strong>Copy answers</strong>.</li>
       <li>Go back to the chat with your assistant, paste (Cmd+V on a Mac, Ctrl+V on Windows) and send.</li>
       <li>The assistant shows the exact plan. Nothing happens until you reply yes.</li>
     </ol>
-    <div class="row"><button type="button" class="primary" data-action="copy">Copy answers</button><button type="button" data-action="rec-rest">Do what you recommend for the rest</button></div>
+    <div class="row"><button type="button" class="primary" data-action="copy">Copy answers</button></div>
     <p class="status" id="copy-status" role="status" aria-live="polite"></p>
     <details class="preview" id="preview">
       <summary>See exactly what is copied</summary>
@@ -156,7 +166,7 @@ details.preview summary{cursor:pointer;font-weight:600;color:var(--accent);min-h
     <p class="opt-note">Your answers stay in this browser tab until you close it. This page sends nothing and loads nothing from the internet.</p>
   </section>
 </div>
-<div class="sticky" aria-label="Progress"><div class="in"><span class="count" id="count" aria-live="polite"></span><button type="button" class="primary" data-action="copy" data-copy="answers-text">Copy answers</button></div></div>
+<div class="sticky" aria-label="Progress"><div class="in"><p class="secret-warning" id="secret-warning" role="alert"></p><span class="count" id="count" aria-live="polite"></span><div class="row"><button type="button" class="quiet" id="back" data-action="back">Back</button><button type="button" class="primary" id="next" data-action="next">Next</button><button type="button" class="primary" id="copy-final" data-action="copy" data-copy="answers-text" hidden>Copy answers</button></div></div></div>
 <div class="tour" id="tour" role="dialog" aria-labelledby="tour-h" aria-describedby="tour-p" hidden><span class="tn" id="tour-n"></span><h2 id="tour-h" tabindex="-1"></h2><p id="tour-p"></p><div class="row"><button type="button" class="quiet" data-action="tour-back">Back</button><button type="button" class="primary" data-action="tour-next">Next</button><button type="button" class="quiet" data-action="tour-close">Close</button></div></div>
 <script type="application/json" id="setup-data">{{DATA}}</script>
 <script>{{SCRIPT}}</script>

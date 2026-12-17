@@ -31,6 +31,13 @@ For system architecture maintenance, use `second-brain-icm` before changing rule
 
 To start a second project, copy the installed `03-Resources/_templates/project/` folder into `01-Projects/` under the new project's name. Then add its row to `01-Projects/Index.md`: one row per project, with its record map, source location and status. The initializer still seeds one project, `Selected-Project`, and does not rename it. To register a repository you already work in, use `connect` instead. See [connect a repository](connect-a-repository.md).
 
+## See what a session would read, and which skills are optional
+
+Two small tools of the source copy print a list and write nothing. Run them from the starter folder.
+
+- `node tools/context-plan.mjs "/absolute/path/to/workspace" Project` prints the files the [context route](../template/00-Meta/AGENTS.md) names for that project, with their size and a fingerprint, and the lines of its three newest progress entries. Name more than one project when the task needs it. Only a project with a complete row in `01-Projects/Index.md` counts: a half row, a comment or an example inside a code block registers nothing, and the tool says so.
+- `node tools/skill-catalog.mjs` groups the shared skills into core and optional ones. A skill it does not know stays core, so the list never hides one. It is a preview: it changes no installation.
+
 ## Extend the workspace
 
 For a repeated need after setup, follow installed Home, then Your extensions. The [extension guide](../template/03-Resources/Procedures/extend.md) covers user-owned references, methods and optional thin skills.

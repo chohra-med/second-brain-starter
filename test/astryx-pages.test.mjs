@@ -19,7 +19,7 @@ const SKILL_DIR = path.join(sourceRoot, 'template', 'shared-skills', 'astryx-pag
 const KIT = path.join(SKILL_DIR, 'kit');
 const BUILD = path.join(KIT, 'build-page.mjs');
 const THEME = path.join(KIT, 'theme-sample.css');
-const TEMPLATES = ['communication-page', 'status-first-page', 'archive-page'];
+const TEMPLATES = ['communication-page', 'status-first-page', 'archive-page', 'review-page', 'report-page'];
 const text = readFileSync(path.join(SKILL_DIR, 'SKILL.md'), 'utf8');
 const front = text.match(/^---\n([\s\S]*?)\n---/)[1];
 const EM_DASH = String.fromCharCode(0x2014);
@@ -183,7 +183,7 @@ test('the same inputs give the same bytes', () => {
   assert.equal(buildTemplate('status-first-page').page, buildTemplate('status-first-page').page);
 });
 
-test('the three templates build without a failure or a warning, and each shipped template is current', () => {
+test('every template builds without a failure or a warning, and each shipped template is current', () => {
   for (const name of TEMPLATES) {
     const shippedPage = readFileSync(path.join(KIT, 'templates', `${name}.html`), 'utf8');
     const title = shippedPage.match(/<title>([\s\S]*?)<\/title>/)[1];
@@ -347,6 +347,16 @@ test('the kit browser test starts no browser unless it is asked to: every test i
   assert.match(result.stdout, /^# fail 0$/m);
   assert.match(result.stdout, /^# skipped [1-9]\d*$/m);
   assert.match(result.stdout, /opt-in: set ASX_BROWSER_TEST=1 to start a browser/);
+});
+
+test('the review and report layouts pass their build checks, and their click tests stay skipped', () => {
+  const env = { ...process.env };
+  delete env.ASX_BROWSER_TEST;
+  delete env.NODE_TEST_CONTEXT;
+  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', path.join(KIT, 'test', 'layouts.test.mjs')], { encoding: 'utf8', env });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /^# pass 14$/m);
+  assert.match(result.stdout, /^# skipped 5$/m);
 });
 
 test('the kit browser test in headless Chrome', { skip: 'starts a browser: run it by hand with ASX_BROWSER_TEST=1 node --test kit/test/asx-page.test.mjs' }, () => {});

@@ -1,0 +1,1626 @@
+<!doctype html>
+<html data-astryx-theme="sample" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Review</title>
+<!-- ASX:FONTS:BEGIN -->
+<!-- no web font: the brand uses the system font -->
+<!-- ASX:FONTS:END -->
+<style>
+/* ASX:THEME:BEGIN */
+/* GENERATED from a Brand.md by brand-to-theme.mjs (astryx-pages-builderos). With the generator: change the
+   Brand.md and run it again. Without it: copy this file, change the slug and the values by hand, and check the contrast yourself.
+   Source Brand.md: sample-Brand.md
+   Theme slug: sample
+   Official Astryx token names used (README of the Astryx core package): --color-background-surface, --color-text-primary,
+   --color-border, --font-family-body, --radius-inner, --radius-element, --radius-container, --spacing-1, --shadow-low,
+   --shadow-med, --shadow-high. Every other token here starts with --page- and is not an Astryx name.
+   Not from the brand (Astryx-like defaults): radius 4, 8 and 12 px; the type sizes and line height (not from the brand); the shadows;
+   the monospace stack; the backdrop.
+   Derived here, pending the brand owner's yes: the dark status pairs; the in-progress, waiting and to-do pairs (the brand has no
+   colours for them: in progress = sage, waiting = strong ink on the quiet fill, to do = secondary ink with a ring icon);
+   ink at 70% as secondary text; the accent tint; the dark ink and focus values follow the brand's dark column; the three
+   chart series colours (accent text shade, second brand colour, ink at 70%).
+   Any value the Brand.md marks "derived" is derived in that file and is also pending.
+   Status meanings: you = needs you, wait = waiting, prog = in progress, todo = to do,
+   done = done, block = a real blocker only.
+   Spacing scale of the brand (CSS px): 4, 8, 16, 24, 32. The base unit is 4 px: use calc(var(--spacing-1) * n).
+   Fonts: the system font. No web font address is written,
+   so a built page makes no request when it opens.
+*/
+:root[data-astryx-theme="sample"] {
+  color-scheme: light dark;
+  /* official Astryx tokens */
+  --color-background-surface: #FFFFFF; /* boxes, sheets, inputs */
+  --color-text-primary: #1B1F24; /* headings, icons, body */
+  --color-border: rgba(0, 0, 0, 0.1); /* hairline, decorative */
+  /* page tokens (not Astryx names) */
+  --page-ground: #F4F5F7; /* page ground */
+  --page-quiet: #E9ECF0; /* quiet fill for a small part */
+  --page-input-focus: #FFFFFF; /* input while typing */
+  --page-text-secondary: #5F6266; /* ink at 70%, flattened */
+  --page-accent-fill: #2F6FDE; /* fill and border only, never text */
+  --page-accent-text: #1F55B5; /* links and accent text */
+  --page-on-accent: #FFFFFF; /* text on the accent fill */
+  --page-accent-soft: #DEE8FA; /* selected tint, ink text on it */
+  --page-sage: #6E7681; /* second brand colour, control borders */
+  --page-sage-text: #4F5762; /* sage as text */
+  --page-control-border: #6E7681; /* inputs, buttons */
+  --page-series-1: #1F55B5; /* chart series 1: the accent text shade */
+  --page-series-2: #6E7681; /* chart series 2: the second brand colour */
+  --page-series-3: #5F6266; /* chart series 3: ink at 70% */
+  --page-focus-ring: #1F55B5; /* keyboard focus */
+  --page-backdrop: rgba(0, 0, 0, 0.45); /* behind a dialog */
+  --page-status-you-text: #7A2E0E; /* needs you */
+  --page-status-you-fill: #FEF0C7;
+  --page-status-wait-text: #1B1F24; /* waiting */
+  --page-status-wait-fill: #E9ECF0;
+  --page-status-prog-text: #4F5762; /* in progress */
+  --page-status-prog-fill: #E2E4E6;
+  --page-status-todo-text: #5F6266; /* to do */
+  --page-status-todo-fill: #FFFFFF;
+  --page-status-done-text: #054F31; /* done */
+  --page-status-done-fill: #D1FADF;
+  --page-status-block-text: #7A271A; /* blocked (a real blocker only) */
+  --page-status-block-fill: #FEE4E2;
+  --page-shadow-rgb: 0, 0, 0;
+  /* type */
+  --font-family-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --page-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --page-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --page-text-xs: 0.75rem;
+  --page-text-s: 0.875rem;
+  --page-text-m: 1rem;
+  --page-text-l: 1.125rem;
+  --page-text-xl: 1.5rem;
+  --page-text-2xl: 1.875rem;
+  --page-line-height: 1.5;
+  /* radius: not from the brand */
+  --radius-inner: 4px;
+  --radius-element: 8px;
+  --radius-container: 12px;
+  --page-radius-pill: 999px;
+  /* spacing and sizes */
+  --spacing-1: 4px;
+  --page-target-min: 44px;
+  --page-measure: 68rem;
+  /* shadow: not from the brand */
+  --shadow-low: 0 1px 2px rgba(var(--page-shadow-rgb), 0.12);
+  --shadow-med: 0 4px 12px rgba(var(--page-shadow-rgb), 0.16);
+  --shadow-high: 0 12px 32px rgba(var(--page-shadow-rgb), 0.24);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-astryx-theme="sample"] {
+    color-scheme: dark;
+    /* official Astryx tokens */
+    --color-background-surface: #1B1F24; /* boxes, sheets, inputs */
+    --color-text-primary: #F2F4F7; /* headings, icons, body */
+    --color-border: rgba(255, 255, 255, 0.1); /* hairline, decorative */
+    /* page tokens (not Astryx names) */
+    --page-ground: #14171C; /* page ground */
+    --page-quiet: #262B33; /* quiet fill for a small part */
+    --page-input-focus: #232831; /* input while typing */
+    --page-text-secondary: #B1B4B8; /* ink at 70%, flattened */
+    --page-accent-fill: #7AA7F5; /* fill and border only, never text */
+    --page-accent-text: #7AA7F5; /* links and accent text */
+    --page-on-accent: #000000; /* text on the accent fill */
+    --page-accent-soft: #2A3545; /* selected tint, ink text on it */
+    --page-sage: #8B949E; /* second brand colour, control borders */
+    --page-sage-text: #8B949E; /* sage as text */
+    --page-control-border: #8B949E; /* inputs, buttons */
+    --page-series-1: #7AA7F5; /* chart series 1: the accent text shade */
+    --page-series-2: #8B949E; /* chart series 2: the second brand colour */
+    --page-series-3: #B1B4B8; /* chart series 3: ink at 70% */
+    --page-focus-ring: #7AA7F5; /* keyboard focus */
+    --page-backdrop: rgba(0, 0, 0, 0.65); /* behind a dialog */
+    --page-status-you-text: #FDB022; /* needs you */
+    --page-status-you-fill: #483C24;
+    --page-status-wait-text: #F2F4F7; /* waiting */
+    --page-status-wait-fill: #262B33;
+    --page-status-prog-text: #979FA8; /* in progress */
+    --page-status-prog-fill: #31363C;
+    --page-status-todo-text: #B1B4B8; /* to do */
+    --page-status-todo-fill: #1B1F24;
+    --page-status-done-text: #47CD89; /* done */
+    --page-status-done-fill: #244238;
+    --page-status-block-text: #F9766C; /* blocked (a real blocker only) */
+    --page-status-block-fill: #472F31;
+  }
+}
+:root[data-theme="dark"][data-astryx-theme="sample"] {
+  color-scheme: dark;
+  /* official Astryx tokens */
+  --color-background-surface: #1B1F24; /* boxes, sheets, inputs */
+  --color-text-primary: #F2F4F7; /* headings, icons, body */
+  --color-border: rgba(255, 255, 255, 0.1); /* hairline, decorative */
+  /* page tokens (not Astryx names) */
+  --page-ground: #14171C; /* page ground */
+  --page-quiet: #262B33; /* quiet fill for a small part */
+  --page-input-focus: #232831; /* input while typing */
+  --page-text-secondary: #B1B4B8; /* ink at 70%, flattened */
+  --page-accent-fill: #7AA7F5; /* fill and border only, never text */
+  --page-accent-text: #7AA7F5; /* links and accent text */
+  --page-on-accent: #000000; /* text on the accent fill */
+  --page-accent-soft: #2A3545; /* selected tint, ink text on it */
+  --page-sage: #8B949E; /* second brand colour, control borders */
+  --page-sage-text: #8B949E; /* sage as text */
+  --page-control-border: #8B949E; /* inputs, buttons */
+  --page-series-1: #7AA7F5; /* chart series 1: the accent text shade */
+  --page-series-2: #8B949E; /* chart series 2: the second brand colour */
+  --page-series-3: #B1B4B8; /* chart series 3: ink at 70% */
+  --page-focus-ring: #7AA7F5; /* keyboard focus */
+  --page-backdrop: rgba(0, 0, 0, 0.65); /* behind a dialog */
+  --page-status-you-text: #FDB022; /* needs you */
+  --page-status-you-fill: #483C24;
+  --page-status-wait-text: #F2F4F7; /* waiting */
+  --page-status-wait-fill: #262B33;
+  --page-status-prog-text: #979FA8; /* in progress */
+  --page-status-prog-fill: #31363C;
+  --page-status-todo-text: #B1B4B8; /* to do */
+  --page-status-todo-fill: #1B1F24;
+  --page-status-done-text: #47CD89; /* done */
+  --page-status-done-fill: #244238;
+  --page-status-block-text: #F9766C; /* blocked (a real blocker only) */
+  --page-status-block-fill: #472F31;
+}
+/* layout tokens, worked out from the theme "sample" by layouts/layout-tokens.mjs */
+:root[data-astryx-theme="sample"] { --asx-l0: var(--page-ground); --asx-l1: var(--color-background-surface); --asx-l2: var(--page-ground); --asx-you: #FDB022; --asx-on-you: #1B1F24; --asx-btn-radius: var(--radius-element); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-astryx-theme="sample"] { --asx-l0: var(--page-ground); --asx-l1: var(--color-background-surface); --asx-l2: var(--page-quiet); } }
+:root[data-theme="dark"][data-astryx-theme="sample"] { --asx-l0: var(--page-ground); --asx-l1: var(--color-background-surface); --asx-l2: var(--page-quiet); }
+/* ASX:THEME:END */
+/* ASX:COMPONENTS:BEGIN */
+/* asx-components.css: the components of the Astryx page kit.
+   Rule: every colour, size and space comes from a var(--...) token of a theme-<slug>.css file. There is no colour
+   value in this file. A brand swap changes the theme file only.
+   Prefix: asx-.
+   Surfaces: two levels. The page ground, and one surface on it (card, lead box, decision card, table, dialog).
+   Inside a surface only a control (button, input) or the quiet fill (a code line, a tag) may have a fill or border.
+   Statuses: one class each, always with its word: is-you, is-wait, is-prog, is-todo, is-done, is-block.
+   Spacing: calc(var(--spacing-1) * n), where --spacing-1 is 4px. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page-ground);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--page-text-m);
+  line-height: var(--page-line-height);
+}
+h1, h2, h3, h4 { font-family: var(--page-font-heading); line-height: 1.25; margin: 0; }
+p { margin: 0 0 calc(var(--spacing-1) * 2); }
+ul, ol { margin: 0 0 calc(var(--spacing-1) * 2); padding-left: calc(var(--spacing-1) * 5); }
+a { color: var(--page-accent-text); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre, kbd { font-family: var(--page-font-mono); font-size: var(--page-text-s); }
+code { background: var(--page-quiet); border-radius: var(--radius-inner); padding: 0 calc(var(--spacing-1) * 1); }
+time, .asx-mono { font-variant-numeric: tabular-nums; }
+
+/* visible focus on everything that can be used */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--page-focus-ring);
+  outline-offset: 2px;
+}
+.asx-skip { position: absolute; left: -999px; top: 0; }
+.asx-skip:focus { left: calc(var(--spacing-1) * 4); top: calc(var(--spacing-1) * 2); z-index: 10; background: var(--color-background-surface); padding: calc(var(--spacing-1) * 2); }
+
+/* ---------- shell ---------- */
+.asx-wrap { max-width: var(--page-measure); margin: 0 auto; padding: 0 calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 12); }
+.asx-header { padding: calc(var(--spacing-1) * 6) 0 calc(var(--spacing-1) * 4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); }
+.asx-header h1 { font-size: var(--page-text-2xl); font-weight: 700; }
+.asx-session { margin: 0; color: var(--page-text-secondary); font-size: var(--page-text-s); }
+.asx-session time { color: var(--color-text-primary); }
+/* a stack rule written as :not(:first-child) has a higher specificity than the margin:0 of a part */
+.asx-main > :not(:first-child) { margin-top: calc(var(--spacing-1) * 4); }
+.asx-main > .asx-section { margin-top: calc(var(--spacing-1) * 8); }
+
+/* ---------- sections: a hairline, a heading and content on the ground (not a box) ---------- */
+.asx-section { border-top: 1px solid var(--color-border); padding-top: calc(var(--spacing-1) * 4); margin-top: calc(var(--spacing-1) * 8); }
+.asx-section__title { font-size: var(--page-text-xl); font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--spacing-1) * 2); }
+.asx-section__count { font-size: var(--page-text-s); font-weight: 500; color: var(--page-text-secondary); }
+.asx-section__hint { color: var(--page-text-secondary); font-size: var(--page-text-s); margin-bottom: 0; }
+.asx-section > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+.asx-section > .asx-section__hint { margin-top: calc(var(--spacing-1) * 1); }
+.asx-stack > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+/* a list of consecutive path lines in a section reads as a list: a small gap, not a block gap */
+.asx-section > .asx-path + .asx-path { margin-top: calc(var(--spacing-1) * 1); }
+.asx-grid { display: grid; gap: calc(var(--spacing-1) * 4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; }
+
+/* ---------- lead box: the answer in one or two lines ---------- */
+.asx-lead { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 5); box-shadow: var(--shadow-low); }
+.asx-lead__label { margin: 0 0 calc(var(--spacing-1) * 1); font-size: var(--page-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-lead__answer { margin: 0; font-family: var(--page-font-heading); font-size: var(--page-text-l); font-weight: 600; line-height: 1.4; }
+
+/* ---------- counts nav: the counts are the links ---------- */
+.asx-counts { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); }
+.asx-count { display: inline-flex; align-items: center; gap: calc(var(--spacing-1) * 2); min-height: var(--page-target-min); padding: 0 calc(var(--spacing-1) * 3); background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--page-radius-pill); color: var(--color-text-primary); text-decoration: none; font-size: var(--page-text-s); font-weight: 500; }
+.asx-count:hover { background: var(--page-accent-soft); }
+.asx-count[aria-current="true"], .asx-count[aria-pressed="true"] { background: var(--page-accent-soft); border-color: var(--page-accent-text); }
+.asx-count__num { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- card: one surface ---------- */
+.asx-card { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4); box-shadow: var(--shadow-low); }
+.asx-card > :not(:first-child) { margin-top: calc(var(--spacing-1) * 2); }
+.asx-card > :last-child { margin-bottom: 0; }
+.asx-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); }
+.asx-card__title { font-size: var(--page-text-l); font-weight: 600; margin: 0; }
+.asx-card__meta { color: var(--page-text-secondary); font-size: var(--page-text-s); margin: 0; }
+/* a card that needs the person stands out with a rule, not a fill; a done card is quiet */
+.asx-card.is-you { border-left: calc(var(--spacing-1) * 1) solid var(--page-status-you-text); }
+.asx-card.is-block { border-left: calc(var(--spacing-1) * 1) solid var(--page-status-block-text); }
+.asx-card.is-done { box-shadow: none; }
+.asx-card.is-done .asx-card__title { font-weight: 500; color: var(--page-text-secondary); }
+.asx-tag { display: inline-block; background: var(--page-quiet); border-radius: var(--radius-inner); padding: 0 calc(var(--spacing-1) * 2); font-family: var(--page-font-mono); font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+
+/* ---------- status badge: always the word, then colour and icon ---------- */
+.asx-badge { display: inline-flex; align-items: center; gap: calc(var(--spacing-1) * 1); padding: 0 calc(var(--spacing-1) * 2); min-height: calc(var(--spacing-1) * 6); border-radius: var(--page-radius-pill); font-size: var(--page-text-xs); font-weight: 600; white-space: nowrap; background: var(--page-quiet); color: var(--page-text-secondary); }
+.asx-badge::before { content: ""; display: inline-block; width: 1.25em; height: 1.25em; line-height: 1.1em; text-align: center; border: 1.5px solid currentColor; border-radius: var(--page-radius-pill); font-size: 0.85em; font-weight: 700; }
+.asx-badge.is-you { background: var(--page-status-you-fill); color: var(--page-status-you-text); }
+.asx-badge.is-you::before { content: "!"; }
+.asx-badge.is-wait { background: var(--page-status-wait-fill); color: var(--page-status-wait-text); }
+/* waiting is a pause sign, in progress a half-filled ring; both are shapes, so no font can change them */
+.asx-badge.is-wait::before { content: ""; width: 0.6em; height: 0.8em; border: 0; border-left: 0.2em solid currentColor; border-right: 0.2em solid currentColor; border-radius: 0; }
+.asx-badge.is-prog { background: var(--page-status-prog-fill); color: var(--page-status-prog-text); }
+.asx-badge.is-prog::before { content: ""; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.asx-badge.is-todo { background: var(--page-status-todo-fill); color: var(--page-status-todo-text); border: 1px solid var(--page-control-border); }
+.asx-badge.is-todo::before { content: ""; }
+.asx-badge.is-done { background: var(--page-status-done-fill); color: var(--page-status-done-text); }
+.asx-badge.is-done::before { content: "\2713"; }
+.asx-badge.is-block { background: var(--page-status-block-fill); color: var(--page-status-block-text); }
+.asx-badge.is-block::before { content: "\2715"; }
+
+/* ---------- banner: info, warning, negative, positive ---------- */
+.asx-banner { display: flex; gap: calc(var(--spacing-1) * 3); align-items: flex-start; border-radius: var(--radius-element); padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); background: var(--page-quiet); color: var(--color-text-primary); }
+.asx-banner__label { font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; padding-top: 0.2em; }
+.asx-banner__label::before { margin-right: calc(var(--spacing-1) * 1); }
+.asx-banner__body { margin: 0; }
+.asx-banner.is-info .asx-banner__label { color: var(--color-text-primary); }
+.asx-banner.is-info .asx-banner__label::before { content: "i"; font-style: italic; font-weight: 700; }
+.asx-banner.is-warning { background: var(--page-status-you-fill); color: var(--page-status-you-text); }
+.asx-banner.is-warning .asx-banner__label::before { content: "!"; }
+.asx-banner.is-negative { background: var(--page-status-block-fill); color: var(--page-status-block-text); }
+.asx-banner.is-negative .asx-banner__label::before { content: "\2715"; }
+.asx-banner.is-positive { background: var(--page-status-done-fill); color: var(--page-status-done-text); }
+.asx-banner.is-positive .asx-banner__label::before { content: "\2713"; }
+
+/* ---------- table ---------- */
+.asx-table-wrap { overflow-x: auto; background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); }
+.asx-table { width: 100%; border-collapse: collapse; font-size: var(--page-text-s); }
+.asx-table caption { text-align: left; padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4) 0; font-weight: 600; font-size: var(--page-text-m); }
+.asx-table th, .asx-table td { text-align: left; vertical-align: top; padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); border-bottom: 1px solid var(--color-border); }
+.asx-table th { white-space: nowrap; font-size: var(--page-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-table tbody tr:last-child td { border-bottom: 0; }
+/* a table never breaks a word letter by letter; when it does not fit, its wrap scrolls sideways */
+.asx-table th, .asx-table td { overflow-wrap: normal; word-break: normal; }
+.asx-table td { min-width: 6rem; }
+.asx-table td.asx-num { min-width: 0; white-space: nowrap; }
+/* above the phone breakpoint a path in a table may wrap (hyphens and, when a part is longer than the column, anywhere); at phone width it stays on one line and the table scrolls */
+.asx-table .asx-path { white-space: normal; word-break: normal; overflow-wrap: anywhere; hyphens: none; min-width: 12rem; }
+.asx-table td.asx-num, .asx-table th.asx-num { text-align: right; font-variant-numeric: tabular-nums; }
+/* key column: a short id such as Q1, D2 or a ticket key, as narrow as its text, left-aligned, on one line */
+.asx-table th.asx-id, .asx-table td.asx-id { width: 1%; min-width: 0; white-space: nowrap; padding-right: calc(var(--spacing-1) * 2); }
+.asx-table td.asx-id { font-weight: 600; font-variant-numeric: tabular-nums; }
+.asx-swatch { display: inline-block; width: calc(var(--spacing-1) * 4); height: calc(var(--spacing-1) * 4); border-radius: var(--radius-inner); border: 1px solid var(--page-control-border); vertical-align: -0.2em; margin-right: calc(var(--spacing-1) * 2); }
+
+/* ---------- buttons and form controls ---------- */
+.asx-button { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--spacing-1) * 2); min-height: var(--page-target-min); padding: 0 calc(var(--spacing-1) * 4); font: inherit; font-size: var(--page-text-s); font-weight: 600; color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--radius-element); cursor: pointer; text-decoration: none; }
+.asx-button:hover { background: var(--page-accent-soft); }
+.asx-button.is-primary { background: var(--page-accent-fill); color: var(--page-on-accent); border-color: var(--page-accent-fill); }
+.asx-button.is-primary:hover { background: var(--page-accent-fill); box-shadow: var(--shadow-med); }
+.asx-button[aria-pressed="true"], .asx-button[aria-expanded="true"] { background: var(--page-accent-soft); border-color: var(--page-accent-text); }
+.asx-field { display: block; margin-bottom: calc(var(--spacing-1) * 3); }
+.asx-label { display: block; font-size: var(--page-text-s); font-weight: 600; margin-bottom: calc(var(--spacing-1) * 1); }
+.asx-input { width: 100%; min-height: var(--page-target-min); padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3); font: inherit; font-size: var(--page-text-m); color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--page-control-border); border-radius: var(--radius-element); }
+.asx-input:focus { background: var(--page-input-focus); }
+textarea.asx-input { min-height: calc(var(--spacing-1) * 24); resize: vertical; }
+
+/* ---------- tabs: buttons with aria-selected, panels shown by a small script ---------- */
+.asx-tabs__list { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 1); border-bottom: 1px solid var(--color-border); }
+.asx-tab { min-height: var(--page-target-min); padding: 0 calc(var(--spacing-1) * 4); font: inherit; font-size: var(--page-text-s); font-weight: 600; color: var(--page-text-secondary); background: none; border: 0; border-bottom: calc(var(--spacing-1) * 1) solid var(--page-ground); cursor: pointer; }
+.asx-tab[aria-selected="true"] { color: var(--color-text-primary); border-bottom-color: var(--page-accent-text); }
+.asx-tab:hover { color: var(--color-text-primary); }
+.asx-tabs__panel { padding-top: calc(var(--spacing-1) * 4); }
+.asx-tabs__panel[hidden] { display: none; }
+/* the first section of a panel has no rule of its own, the tab list already draws one */
+.asx-tabs__panel > .asx-section:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+
+/* ---------- folds: details for detail on request ---------- */
+.asx-fold { border-top: 1px solid var(--color-border); padding: calc(var(--spacing-1) * 2) 0; }
+.asx-fold > summary { cursor: pointer; font-weight: 600; font-size: var(--page-text-s); min-height: calc(var(--spacing-1) * 6); display: list-item; }
+.asx-fold[open] > summary { margin-bottom: calc(var(--spacing-1) * 2); }
+
+/* ---------- dialog (native) ---------- */
+.asx-dialog { width: min(36rem, calc(100vw - calc(var(--spacing-1) * 8))); max-height: calc(100vh - calc(var(--spacing-1) * 8)); overflow: auto; background: var(--color-background-surface); color: var(--color-text-primary); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 5); box-shadow: var(--shadow-high); }
+.asx-dialog::backdrop { background: var(--page-backdrop); }
+.asx-dialog__title { font-size: var(--page-text-xl); font-weight: 700; margin-bottom: calc(var(--spacing-1) * 3); }
+.asx-dialog__actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); justify-content: flex-end; margin-top: calc(var(--spacing-1) * 4); }
+
+/* ---------- empty state ---------- */
+.asx-empty { text-align: center; padding: calc(var(--spacing-1) * 8) calc(var(--spacing-1) * 4); border: 1px dashed var(--page-control-border); border-radius: var(--radius-container); color: var(--page-text-secondary); }
+.asx-empty__title { font-family: var(--page-font-heading); font-weight: 600; font-size: var(--page-text-l); color: var(--color-text-primary); margin: 0 0 calc(var(--spacing-1) * 1); }
+.asx-empty__body { margin: 0; }
+
+/* ---------- decision card: one question, the recommendation, alternatives, what happens after ---------- */
+.asx-decision { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 5); box-shadow: var(--shadow-low); }
+.asx-decision.is-you { border-left: calc(var(--spacing-1) * 1) solid var(--page-status-you-text); }
+.asx-decision > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+.asx-decision > .asx-decision__why { margin-top: calc(var(--spacing-1) * 1); }
+.asx-decision__head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); }
+.asx-decision__question { font-size: var(--page-text-l); font-weight: 700; margin: 0; }
+.asx-decision__why { margin: 0; color: var(--page-text-secondary); font-size: var(--page-text-s); }
+/* a recommendation is a neutral small-caps label, normal ink, one neutral rule at its left; never green, never a filled box */
+.asx-decision__rec { margin: 0; padding-left: calc(var(--spacing-1) * 3); border-left: 2px solid var(--page-control-border); }
+.asx-decision__label { display: block; margin-bottom: calc(var(--spacing-1) * 1); font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-decision__alt, .asx-decision__after { margin: 0; font-size: var(--page-text-s); }
+.asx-decision__alt ul { margin: calc(var(--spacing-1) * 1) 0 0; }
+/* compact decision, the kit default: the question, the recommendation, then one fold
+   (summary "Why, other options, what happens after") that holds __why, __alt and __after. About half the height of the open form. */
+.asx-decision > .asx-fold { border-top: 0; padding: 0; }
+.asx-decision > .asx-fold > summary { color: var(--page-text-secondary); }
+.asx-decision > .asx-fold > summary:hover { color: var(--color-text-primary); }
+.asx-decision > .asx-fold > :not(summary) + :not(summary) { margin-top: calc(var(--spacing-1) * 3); }
+
+/* ---------- changed list: a sign and a label ---------- */
+.asx-changed { list-style: none; margin: 0; padding: 0; }
+.asx-changed li { display: grid; grid-template-columns: calc(var(--spacing-1) * 5) 5.5em minmax(0, 1fr); gap: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 1) 0; border-bottom: 1px solid var(--color-border); font-size: var(--page-text-s); }
+.asx-changed li:last-child { border-bottom: 0; }
+.asx-sign { flex: none; width: calc(var(--spacing-1) * 5); text-align: center; font-family: var(--page-font-mono); font-weight: 700; }
+.asx-changed__word { flex: none; width: 5.5em; font-weight: 600; color: var(--page-text-secondary); }
+
+/* ---------- source and time line ---------- */
+.asx-source { margin: 0; font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+.asx-source time { color: var(--color-text-primary); }
+
+/* ---------- copy row: the text, then the button ---------- */
+.asx-copyrow { display: flex; flex-wrap: wrap; align-items: stretch; gap: calc(var(--spacing-1) * 2); }
+.asx-copyrow pre { flex: 1 1 16rem; margin: 0; padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3); background: var(--page-quiet); border-radius: var(--radius-element); white-space: pre-wrap; overflow-wrap: anywhere; }
+.asx-copyrow .asx-button { align-self: flex-start; }
+.asx-copytext { background: var(--page-quiet); border-radius: var(--radius-element); padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+/* a path is 14 px, the floor the decks use. A file card shows its path once,
+   in its copy row: a title, one meta line and the copy row. build-page.mjs warns when a card prints a path twice. */
+.asx-path { display: block; font-family: var(--page-font-mono); font-size: var(--page-text-s); overflow-wrap: anywhere; color: var(--page-text-secondary); }
+/* the archive line: the last line of a status-first page; finished work lives on the archive page it names */
+.asx-archive { margin: calc(var(--spacing-1) * 8) 0 0; padding-top: calc(var(--spacing-1) * 3); border-top: 1px solid var(--color-border); font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-archive .asx-path { margin-top: calc(var(--spacing-1) * 1); }
+
+/* ---------- notes box ---------- */
+.asx-notes { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 4); }
+/* a label that follows a field gets air above it */
+.asx-notes .asx-input + .asx-label { margin-top: calc(var(--spacing-1) * 3); }
+.asx-notes .asx-input + .asx-notes__actions { margin-top: calc(var(--spacing-1) * 3); }
+.asx-notes__actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); }
+.asx-notes__msg { min-height: 1.5em; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+
+/* ================= FIGURES AND CHOICES ================= */
+
+/* ---------- stat tiles: a label, one number that never wraps, a short note ---------- */
+.asx-stats { display: grid; gap: calc(var(--spacing-1) * 3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.asx-stat { background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+.asx-stat__label { margin: 0; font-size: var(--page-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); }
+.asx-stat__value { margin: 0; font-family: var(--page-font-heading); font-size: var(--page-text-xl); font-weight: 700; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.asx-stat__note { margin: 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+
+/* ---------- figure: the finding as its title, then rows or one share bar. It sits on the ground or in a card; it is not a box. ---------- */
+.asx-figures { display: grid; gap: calc(var(--spacing-1) * 8) calc(var(--spacing-1) * 10); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
+.asx-figure { margin: 0; min-width: 0; }
+.asx-figure > :not(:first-child) { margin-top: calc(var(--spacing-1) * 3); }
+.asx-figure__title { font-family: var(--page-font-heading); font-size: var(--page-text-m); font-weight: 700; line-height: 1.35; margin: 0; }
+.asx-figure > .asx-figure__sub { margin: calc(var(--spacing-1) * 1) 0 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-figure__note { margin-bottom: 0; font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+
+/* bar rows: label, bar, value on one line; the value is text, so no separate text version is needed */
+.asx-bars { --asx-bars-label: 9.5rem; --asx-bars-value: 5.5rem; list-style: none; margin: 0; padding: 0; font-size: var(--page-text-s); }
+.asx-bars li { display: grid; grid-template-columns: var(--asx-bars-label) minmax(2rem, 1fr) var(--asx-bars-value); align-items: center; column-gap: calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 1) 0; }
+.asx-bars__label { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.asx-bars__label small { display: block; font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+.asx-bars__track { height: calc(var(--spacing-1) * 3); background: var(--color-border); border-radius: var(--page-radius-pill); overflow: hidden; }
+.asx-bars__fill { --asx-v: 0%; display: block; height: 100%; width: var(--asx-v); min-width: 2px; background: var(--page-series-1); border-radius: var(--page-radius-pill); }
+.asx-bars__value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.asx-bars li.asx-bars__mark { display: block; margin: calc(var(--spacing-1) * 1) 0; padding: calc(var(--spacing-1) * 1) 0 0; border-top: 2px dashed var(--page-control-border); font-size: var(--page-text-xs); color: var(--page-text-secondary); }
+
+/* share bar: at most three series and "other"; segments are split by a gap and named in the key below */
+.asx-share { display: flex; gap: 2px; height: calc(var(--spacing-1) * 5); border-radius: var(--radius-inner); overflow: hidden; }
+.asx-share__seg { --asx-n: 1; flex: var(--asx-n) 1 0; min-width: 3px; }
+.asx-share__name { margin: 0; font-size: var(--page-text-s); font-weight: 600; }
+.asx-figure > .asx-share__name + .asx-share { margin-top: calc(var(--spacing-1) * 1); }
+.is-s1 { background: var(--page-series-1); }
+.is-s2 { background: var(--page-series-2); }
+.is-s3 { background: var(--page-series-3); }
+.is-other { background: var(--page-quiet); box-shadow: inset 0 0 0 1px var(--page-control-border); }
+.asx-key { list-style: none; margin: 0; padding: 0; font-size: var(--page-text-s); }
+.asx-key li { display: grid; grid-template-columns: calc(var(--spacing-1) * 3) minmax(0, 1fr) auto; align-items: baseline; column-gap: calc(var(--spacing-1) * 2); padding: calc(var(--spacing-1) * 1) 0; border-bottom: 1px solid var(--color-border); }
+.asx-key li:last-child { border-bottom: 0; }
+.asx-key__dot { width: calc(var(--spacing-1) * 3); height: calc(var(--spacing-1) * 3); border-radius: var(--radius-inner); align-self: center; }
+.asx-key__value { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.asx-key__value small { font-weight: 400; color: var(--page-text-secondary); font-size: inherit; }
+
+/* ---------- key and value list: plain-word labels at the left, values at the right ---------- */
+.asx-kv { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 4); margin: 0; font-size: var(--page-text-s); }
+.asx-kv dt { color: var(--page-text-secondary); }
+.asx-kv dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* ---------- two-way choice: Validate is the main button; the chosen button keeps a tick and a strong border ---------- */
+.asx-choice { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing-1) * 2); }
+.asx-choice__state { margin: 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-choice .asx-button[aria-pressed="true"] { background: var(--page-accent-soft); color: var(--color-text-primary); border-color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-text-primary); }
+.asx-choice .asx-button[aria-pressed="true"]::before { content: "\2713"; font-weight: 700; }
+.asx-choice[data-asx-chosen] .asx-button.is-primary[aria-pressed="false"] { background: var(--color-background-surface); color: var(--color-text-primary); border-color: var(--page-control-border); }
+/* the bar that counts the choices and copies them; it stays in view while the cards scroll */
+.asx-choicebar { position: sticky; top: calc(var(--spacing-1) * 2); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); background: var(--color-background-surface); border: 1px solid var(--color-border); border-radius: var(--radius-container); padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); box-shadow: var(--shadow-med); }
+.asx-choicebar__count { margin: 0; font-size: var(--page-text-s); }
+.asx-choicebar__count strong { font-variant-numeric: tabular-nums; }
+
+/* ---------- flow: the overview diagram of a status-first page ----------
+   Steps in order, left to right; two steps per row on a phone. Each step: a number, a short name, one note line.
+   The step that waits for the person is li.is-you and carries the "Needs you" badge, so colour is never the only cue.
+   A page that needs a drawing the steps cannot show keeps its own SVG in the page block, tokens only. */
+.asx-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--spacing-1) * 2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.asx-flow > li { position: relative; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); background: var(--color-background-surface); border: 1px solid var(--color-border); border-top: calc(var(--spacing-1) * 1) solid var(--page-control-border); border-radius: var(--radius-element); padding: calc(var(--spacing-1) * 3); }
+.asx-flow > li.is-you { border-top-color: var(--page-status-you-text); }
+.asx-flow__n { font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-text-secondary); font-variant-numeric: tabular-nums; }
+.asx-flow__step { margin: 0; font-family: var(--page-font-heading); font-size: var(--page-text-m); font-weight: 700; line-height: 1.3; }
+.asx-flow__note { margin: 0; font-size: var(--page-text-s); color: var(--page-text-secondary); }
+.asx-flow > li > .asx-badge { align-self: flex-start; }
+
+/* ---------- small helpers ---------- */
+.asx-rule { color: var(--page-text-secondary); font-size: var(--page-text-s); }
+.asx-pending { display: inline-block; font-size: var(--page-text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--page-status-you-text); background: var(--page-status-you-fill); border-radius: var(--page-radius-pill); padding: 0 calc(var(--spacing-1) * 2); }
+.asx-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 40rem) {
+  .asx-table .asx-path { overflow-wrap: normal; white-space: nowrap; min-width: 0; }
+  .asx-header h1 { font-size: var(--page-text-xl); }
+  .asx-lead { padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+  .asx-decision { padding: calc(var(--spacing-1) * 4); }
+  .asx-changed li { grid-template-columns: calc(var(--spacing-1) * 5) minmax(0, 1fr); }
+  .asx-changed li > :nth-child(3) { grid-column: 2; }
+  .asx-stat__value { font-size: var(--page-text-l); }
+  .asx-bars { --asx-bars-label: 7.5rem; --asx-bars-value: 4.5rem; }
+  .asx-kv { grid-template-columns: minmax(0, 1fr); }
+  .asx-kv dd { margin-bottom: calc(var(--spacing-1) * 1); }
+  .asx-choicebar { position: static; }
+}
+/* table rows as cards on a phone: opt in with .asx-table.is-stack. Below 30rem (480 px) each row
+   is a card; asx-page.js writes each cell's column name into data-asx-label and keeps the table roles for screen readers.
+   The id cell (td.asx-id) and the cell after it form the card's first line, without labels. A table of numbers stays
+   a table (no is-stack) and scrolls sideways in its frame. */
+@media (max-width: 30rem) {
+  .asx-table.is-stack, .asx-table.is-stack tbody, .asx-table.is-stack tr, .asx-table.is-stack td, .asx-table.is-stack tbody th { display: block; width: auto; }
+  .asx-table.is-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .asx-table.is-stack tr { padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); border-bottom: 1px solid var(--color-border); }
+  .asx-table.is-stack tbody tr:last-child { border-bottom: 0; }
+  .asx-table.is-stack td, .asx-table.is-stack tbody th { min-width: 0; padding: 0; border-bottom: 0; }
+  .asx-table.is-stack tbody th { white-space: normal; font-size: var(--page-text-s); letter-spacing: 0; text-transform: none; color: var(--color-text-primary); }
+  .asx-table.is-stack td + td, .asx-table.is-stack th + td { margin-top: calc(var(--spacing-1) * 2); }
+  .asx-table.is-stack td[data-asx-label]::before { content: attr(data-asx-label) ": "; font-weight: 600; color: var(--page-text-secondary); }
+  .asx-table.is-stack td.asx-id { display: inline; padding-right: calc(var(--spacing-1) * 2); }
+  .asx-table.is-stack td.asx-id + td { display: inline; margin-top: 0; font-weight: 600; }
+  .asx-table.is-stack td.asx-id::before, .asx-table.is-stack td.asx-id + td::before { content: none; }
+  .asx-table.is-stack .asx-path { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .asx-button, .asx-count, .asx-tab { transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease; }
+}
+@media print {
+  .asx-button, .asx-counts, .asx-notes, .asx-choicebar { display: none; }
+}
+
+/* ================= ASTRYX DOCUMENTATION FRAME (asx-doc) =================
+   Follows the official `documentation-technical` template: content column 960 px,
+   page padding 32 px, section gap 32 px, inner gap 16 px, a sticky "On this page" rail at the end (desktop only),
+   the rail moves inline under the title at 768 px or below. The frame and layout rules are scoped under .asx-doc; the new parts with their own class names (asx-radiolist,
+   asx-radio, asx-form, asx-banner, asx-outline and the like) are not, and no older page uses those names, so pages built with
+   the older classes keep their look. No colour value here: every colour is a var(--...) of the theme file.
+   The values below are the Astryx numbers (type, radius, sizes, focus); the names start with
+   --asx- because they are the kit's own names, not Astryx token names. Spacing uses calc(var(--spacing-1) * n) only,
+   n in 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10 (the 4 px scale). */
+.asx-doc {
+  --asx-content-width: 960px;          /* Astryx: Layout contentWidth 960 */
+  --asx-text-width: 640px;             /* Astryx: text and form pages are 640 wide */
+  --asx-rail-width: 240px;             /* own choice: Astryx gives no rail width for this template */
+  --asx-radius-element: 12px;          /* Astryx: element radius */
+  --asx-radius-container: 16px;        /* Astryx: container radius */
+  --asx-radius-full: 9999px;           /* Astryx: pills, badges */
+  --asx-size-sm: 28px; --asx-size-md: 32px; --asx-size-lg: 36px;   /* Astryx: control heights */
+  --asx-text-supporting: 0.75rem;      /* Astryx: Supporting */
+  --asx-text-base: 0.875rem;           /* Astryx: Body, Label */
+  --asx-text-large: 1.0625rem;         /* Astryx: Large, H3 */
+  --asx-text-h2: 1.25rem;              /* Astryx: H2 */
+  --asx-text-display: 2.625rem;        /* Astryx: Display 1 */
+  display: grid;
+  grid-template-columns: minmax(0, var(--asx-content-width)) var(--asx-rail-width);
+  justify-content: center;
+  align-items: start;
+  column-gap: calc(var(--spacing-1) * 8);
+  row-gap: calc(var(--spacing-1) * 8);
+  padding: calc(var(--spacing-1) * 8);
+  font-size: var(--asx-text-base);
+  line-height: 1.4286;
+  transition: none;
+}
+.asx-doc *, .asx-doc *::before, .asx-doc *::after { transition: none; animation: none; }
+.asx-doc p { margin: 0; }
+.asx-doc :is(p, li, dd) { overflow-wrap: anywhere; }
+.asx-doc h1, .asx-doc h2, .asx-doc h3, .asx-doc h4 { margin: 0; font-weight: 600; }
+.asx-doc h1 { font-size: var(--asx-text-display); line-height: 3.25rem; }
+.asx-doc h2 { font-size: var(--asx-text-h2); line-height: 1.4; }
+.asx-doc h3 { font-size: var(--asx-text-large); line-height: 1.4118; }
+.asx-doc h4 { font-size: var(--asx-text-base); line-height: 1.4286; }
+.asx-doc a { color: var(--page-accent-text); }
+.asx-doc :focus-visible { outline: 2px solid var(--page-focus-ring); outline-offset: 3px; }
+.asx-doc [id] { scroll-margin-top: calc(var(--spacing-1) * 6); }
+.asx-doc__title { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); }
+.asx-doc__body { grid-column: 1; grid-row: 2; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 8); }
+.asx-supporting { font-size: var(--asx-text-supporting); line-height: 1.6667; color: var(--page-text-secondary); }
+.asx-supporting time { color: var(--color-text-primary); }
+.asx-hint { color: var(--page-text-secondary); }   /* body text ranks by the secondary colour, not by a smaller size (Astryx guidance) */
+.asx-doc__section > h3 { margin-top: calc(var(--spacing-1) * 4); }
+.asx-doc__summary { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 4); }
+.asx-doc__lead { max-width: var(--asx-text-width); font-size: var(--asx-text-large); font-weight: 600; line-height: 1.4118; }
+
+/* "On this page" rail: end slot, sticky, top 24 px, a divider at its start; the current section is marked by asx-page.js */
+.asx-outline { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: calc(var(--spacing-1) * 6); border-inline-start: 1px solid var(--color-border); padding-inline-start: calc(var(--spacing-1) * 4); display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); }
+.asx-outline__title { font-weight: 500; color: var(--page-text-secondary); }
+.asx-doc .asx-outline ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 0.5); }
+.asx-doc .asx-outline a { display: block; min-height: var(--asx-size-sm); padding: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 2); border-radius: var(--asx-radius-element); color: var(--page-text-secondary); text-decoration: none; }
+.asx-doc .asx-outline a:hover { color: var(--color-text-primary); background: var(--page-quiet); }
+.asx-doc .asx-outline a[aria-current="true"] { color: var(--color-text-primary); font-weight: 600; background: var(--page-quiet); }
+
+/* section: Divider, h2, content; inner gap 16 */
+.asx-doc__section { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 4); min-width: 0; }
+.asx-divider { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--color-border); }
+.asx-doc__section > .asx-group + .asx-group, .asx-doc__section > .asx-records + .asx-group, .asx-doc__section > .asx-group + .asx-records { margin-top: calc(var(--spacing-1) * 4); }
+.asx-doc__head { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-doc__head h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--spacing-1) * 2); }
+.asx-doc__count { font-size: var(--asx-text-base); font-weight: 500; color: var(--page-text-secondary); }
+.asx-group { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 3); min-width: 0; }
+.asx-doc .asx-group > :is(p, ul, ol) { max-width: var(--asx-text-width); }
+.asx-doc .asx-doc__section > :is(p, ul, ol), .asx-doc__head p { max-width: var(--asx-text-width); }
+.asx-doc ul, .asx-doc ol { margin: 0; padding-left: calc(var(--spacing-1) * 5); }
+.asx-doc li + li { margin-top: calc(var(--spacing-1) * 1); }
+
+/* records as rows separated by dividers (List pattern), never one card each */
+.asx-records { display: flex; flex-direction: column; min-width: 0; }
+.asx-record { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 4) 0; border-top: 1px solid var(--color-border); min-width: 0; }
+.asx-record:first-child { border-top: 0; padding-top: 0; }
+.asx-record:last-child { padding-bottom: 0; }
+.asx-record__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--spacing-1) * 2); }
+.asx-record > :is(p, ul, ol) { max-width: var(--asx-text-width); }
+.asx-doc .asx-tag { border-radius: var(--asx-radius-full); font-size: var(--asx-text-supporting); padding: 0 calc(var(--spacing-1) * 2); }
+
+/* status as a dot plus its word (StatusDot + Text), never colour alone */
+.asx-dot { display: inline-flex; align-items: center; gap: calc(var(--spacing-1) * 1.5); font-size: var(--asx-text-supporting); font-weight: 500; color: var(--page-text-secondary); white-space: nowrap; }
+.asx-dot::before { content: ""; width: calc(var(--spacing-1) * 2); height: calc(var(--spacing-1) * 2); border-radius: var(--asx-radius-full); background: var(--page-text-secondary); flex: none; }
+.asx-dot.is-done::before { background: var(--page-status-done-text); }
+.asx-dot.is-wait::before { background: transparent; box-shadow: inset 0 0 0 2px var(--page-text-secondary); }
+
+/* Banner: status, a short title that names the status, at most one sentence */
+.asx-doc .asx-banner { display: flex; align-items: flex-start; gap: calc(var(--spacing-1) * 3); padding: calc(var(--spacing-1) * 4); border-radius: var(--asx-radius-container); }
+.asx-banner__icon { flex: none; display: grid; place-items: center; width: calc(var(--spacing-1) * 5); height: calc(var(--spacing-1) * 5); border: 1.5px solid currentColor; border-radius: var(--asx-radius-full); font-size: var(--asx-text-supporting); font-weight: 700; line-height: 1; }
+.asx-banner__icon::before { content: "i"; font-style: italic; }
+.asx-banner.is-warning .asx-banner__icon::before { content: "!"; font-style: normal; }
+.asx-banner.is-negative .asx-banner__icon::before { content: "\2715"; font-style: normal; }
+.asx-banner.is-positive .asx-banner__icon::before { content: "\2713"; font-style: normal; }
+.asx-banner__text { min-width: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-banner__title { font-weight: 600; }
+
+/* KPI grid: min width 240, at most 4 columns, gap 12, reflows (never a fixed column count) */
+.asx-doc .asx-stats { display: grid; gap: calc(var(--spacing-1) * 3); grid-template-columns: repeat(auto-fit, minmax(min(100%, max(240px, calc((100% - calc(var(--spacing-1) * 9)) / 4))), 1fr)); }
+.asx-doc .asx-stat { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); padding: calc(var(--spacing-1) * 4); border-radius: var(--asx-radius-container); }
+.asx-doc .asx-stat__label { font-size: var(--asx-text-base); font-weight: 500; letter-spacing: normal; text-transform: none; }
+.asx-doc .asx-stat__value { font-size: var(--asx-text-h2); font-weight: 600; line-height: 1.4; }
+.asx-doc .asx-stat__note { font-size: var(--asx-text-supporting); line-height: 1.6667; }
+
+/* RadioList: a fieldset with a legend, real radio inputs, one choice, nothing pre-selected */
+.asx-radiolist { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-radiolist__legend { padding: 0; margin-bottom: calc(var(--spacing-1) * 2); font-weight: 500; color: var(--page-text-secondary); }
+.asx-radio { display: flex; align-items: flex-start; gap: calc(var(--spacing-1) * 3); min-height: var(--asx-size-md); padding: calc(var(--spacing-1) * 1) 0; cursor: pointer; max-width: var(--asx-text-width); }
+/* a real radio input, drawn from tokens (appearance: none) so the ring keeps 3:1 against the ground in light and dark, whatever the browser draws */
+.asx-radio input { flex: none; appearance: none; -webkit-appearance: none; display: grid; place-content: center; width: calc(var(--spacing-1) * 6); height: calc(var(--spacing-1) * 6); margin: calc(var(--spacing-1) * -0.5) 0 0; border: 2px solid var(--page-control-border); border-radius: var(--asx-radius-full); background: var(--color-background-surface); }
+.asx-radio input::before { content: ""; width: calc(var(--spacing-1) * 3); height: calc(var(--spacing-1) * 3); border-radius: var(--asx-radius-full); background: var(--page-accent-text); transform: scale(0); }
+.asx-radio input:checked { border-color: var(--page-accent-text); }
+.asx-radio input:checked::before { transform: scale(1); }
+.asx-radio__text { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 0.5); min-width: 0; }
+.asx-radio__hint { font-size: var(--asx-text-supporting); line-height: 1.6667; color: var(--page-text-secondary); }
+
+/* Decisions bar: the count at the start, the one primary action at the end (Toolbar rule) */
+.asx-doc .asx-choicebar { position: static; border-radius: var(--asx-radius-container); box-shadow: none; padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); }
+
+/* Buttons, inputs: control heights 28/32/36, element radius, no glow */
+.asx-doc .asx-button { min-height: var(--asx-size-md); padding: 0 calc(var(--spacing-1) * 4); border-radius: var(--asx-radius-element); font-size: var(--asx-text-base); }
+.asx-doc .asx-button.is-primary:hover { box-shadow: none; }
+.asx-doc .asx-input { min-height: var(--asx-size-md); padding: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 3); border-radius: var(--asx-radius-element); font-size: var(--asx-text-base); }
+.asx-doc textarea.asx-input { min-height: calc(var(--spacing-1) * 24); }
+.asx-form { display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 4); max-width: var(--asx-text-width); }
+.asx-form .asx-field { margin: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 1); }
+.asx-doc .asx-label { margin: 0; font-size: var(--asx-text-base); font-weight: 500; }
+.asx-form__actions { display: flex; flex-wrap: wrap; gap: calc(var(--spacing-1) * 2); }
+
+/* CodeBlock: a title, a copy button, wrapped lines */
+.asx-codeblock { border: 1px solid var(--color-border); border-radius: var(--asx-radius-container); background: var(--color-background-surface); overflow: hidden; min-width: 0; }
+.asx-codeblock__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--spacing-1) * 2); padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4); border-bottom: 1px solid var(--color-border); }
+.asx-codeblock__title { font-weight: 600; }
+.asx-doc .asx-codeblock .asx-button { min-height: var(--asx-size-sm); padding: 0 calc(var(--spacing-1) * 3); }
+.asx-codeblock pre { margin: 0; padding: calc(var(--spacing-1) * 3) calc(var(--spacing-1) * 4); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--asx-text-base); }
+
+/* Table: rows divided, balanced density; below 768 px it becomes a list of rows (Astryx responsive guidance) */
+.asx-doc .asx-table-wrap { border: 0; border-radius: 0; background: none; overflow-x: visible; }
+.asx-doc .asx-table { font-size: var(--asx-text-base); }
+.asx-doc .asx-table th, .asx-doc .asx-table td { padding: calc(var(--spacing-1) * 2) calc(var(--spacing-1) * 4) calc(var(--spacing-1) * 2) 0; border-bottom: 1px solid var(--color-border); }
+.asx-doc .asx-table th { font-size: var(--asx-text-supporting); letter-spacing: normal; text-transform: none; font-weight: 600; }
+.asx-doc .asx-table tbody tr:last-child td { border-bottom: 0; }
+.asx-doc .asx-table .asx-path { min-width: 0; }
+
+/* Pictures: scale to the column width, real width and height attributes, a caption, a link to the full size */
+.asx-shot { margin: 0; display: flex; flex-direction: column; gap: calc(var(--spacing-1) * 2); min-width: 0; }
+.asx-shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--asx-radius-element); background: var(--color-background-surface); }
+.asx-shot figcaption { font-size: var(--asx-text-supporting); line-height: 1.6667; color: var(--page-text-secondary); }
+.asx-shot figcaption a { margin-left: calc(var(--spacing-1) * 1); }
+
+/* Tablet and phone: 768 px or below. The rail moves inline under the title, one column, page padding 16 px. */
+@media (max-width: 768px) {
+  .asx-doc { grid-template-columns: minmax(0, 1fr); padding: calc(var(--spacing-1) * 4); row-gap: calc(var(--spacing-1) * 6); }
+  .asx-doc__body { grid-row: 3; }
+  .asx-outline { grid-column: 1; grid-row: 2; position: static; border-inline-start: 0; padding-inline-start: 0; }
+  .asx-doc .asx-outline ul { flex-direction: row; flex-wrap: wrap; gap: calc(var(--spacing-1) * 1) calc(var(--spacing-1) * 3); }
+  .asx-doc h1 { font-size: 1.8125rem; line-height: 2.25rem; }
+  .asx-doc .asx-table thead { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .asx-doc .asx-table, .asx-doc .asx-table tbody, .asx-doc .asx-table tr, .asx-doc .asx-table td { display: block; width: 100%; }
+  .asx-doc .asx-table tr { padding: calc(var(--spacing-1) * 3) 0; border-bottom: 1px solid var(--color-border); }
+  .asx-doc .asx-table tbody tr:last-child { border-bottom: 0; }
+  .asx-doc .asx-table td, .asx-doc .asx-table td.asx-num { border: 0; padding: calc(var(--spacing-1) * 0.5) 0; min-width: 0; text-align: left; white-space: normal; }
+  .asx-doc .asx-table td::before { content: attr(data-label); display: block; font-size: var(--asx-text-supporting); color: var(--page-text-secondary); }
+  .asx-doc .asx-table .asx-path { white-space: normal; overflow-wrap: anywhere; }
+  .asx-doc .asx-choicebar { flex-direction: column; align-items: stretch; }
+}
+@media print { .asx-outline { display: none; } }
+/* layouts/review.css: the review page (data-asx-layout="review") and the parts it shares with the report page.
+   build-page.mjs adds this file only to a page with one of these two layouts, so every other page builds as before.
+   Three levels, worked out per theme by layout-tokens.mjs: --asx-l0 the page, --asx-l1 a card, --asx-l2 the answer bar.
+   Colour meanings: accent = you can press it; --asx-you = it needs you; green = done; red = a real error, nothing else.
+   Order comes from size and space. No side stripes, no frames inside a card. Tokens only, no colour value. */
+
+body { background: var(--asx-l0); }
+.asx-lay {
+  --asx-u: var(--spacing-1);
+  --asx-t-small: 0.875rem; --asx-t-body: 1rem; --asx-t-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+  --asx-t-q: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); --asx-t-h1: clamp(1.875rem, 1.35rem + 1.9vw, 2.625rem);
+  --asx-line: 66ch;
+  display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: calc(var(--asx-u) * 12);
+  max-width: 88rem; margin: 0 auto; padding: calc(var(--asx-u) * 8) clamp(1rem, 4vw, 3.5rem) calc(var(--asx-u) * 24);
+  font-size: var(--asx-t-body); line-height: 1.55;
+}
+.asx-lay p { margin: 0; text-wrap: pretty; }
+.asx-lay h1, .asx-lay h2, .asx-lay h3 { text-wrap: balance; }
+.asx-lay [id] { scroll-margin-top: calc(var(--asx-u) * 6); }
+.asx-lay :focus-visible { outline: 3px solid var(--page-focus-ring); outline-offset: 3px; }
+.asx-lay [tabindex="-1"]:focus { outline: none; }
+.asx-lay [hidden] { display: none !important; }
+.asx-lay .asx-button { min-height: 2.75rem; border-radius: var(--asx-btn-radius); font-size: var(--asx-t-body); background: transparent; }
+.asx-lay .asx-button:hover { background: var(--page-accent-soft); }
+.asx-lay .asx-button.is-primary { border-color: var(--page-accent-text); }
+.asx-lay .asx-button.is-primary { background: var(--page-accent-fill); color: var(--page-on-accent); }
+.asx-lay .asx-button:active { transform: scale(0.98); }
+
+/* ---------- top: what this is, the answer, what to check first ---------- */
+.asx-top { grid-column: 2; display: grid; gap: calc(var(--asx-u) * 3); padding-bottom: calc(var(--asx-u) * 8); }
+.asx-top__what { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-top h1 { font-size: var(--asx-t-h1); font-weight: 750; line-height: 1.1; letter-spacing: -0.022em; }
+.asx-top__answer { font-size: var(--asx-t-lead); line-height: 1.45; max-width: 60ch; }
+.asx-top__first { max-width: 84ch; color: var(--page-text-secondary); }
+.asx-top__first strong { color: var(--color-text-primary); }
+.asx-look .asx-top__what { flex: 1 1 18rem; }
+.asx-look { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--asx-u) * 2) calc(var(--asx-u) * 4); font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--asx-btn-radius); background: var(--asx-l2); box-shadow: inset 0 0 0 1px var(--color-border); }
+.asx-seg button { min-height: 2rem; padding: 0 calc(var(--asx-u) * 3); border: 0; border-radius: calc(var(--asx-btn-radius) - 2px); background: transparent; color: var(--page-text-secondary); font: inherit; font-size: var(--asx-t-small); font-weight: 600; cursor: pointer; }
+.asx-seg button:hover { color: var(--color-text-primary); }
+.asx-seg button[aria-pressed="true"] { background: var(--color-text-primary); color: var(--asx-l1); }
+/* the look switches are tools, not answers: they stay quiet */
+.asx-look .asx-seg { background: transparent; box-shadow: none; padding: 0; }
+.asx-look .asx-seg button { font-weight: 500; }
+.asx-look .asx-seg button[aria-pressed="true"] { background: transparent; color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--page-control-border); }
+
+/* ---------- list at the side: progress, every decision with its state, next open, copy ---------- */
+.asx-rail { grid-column: 1; grid-row: 1 / span 9; align-self: start; position: sticky; top: calc(var(--asx-u) * 8); max-height: calc(100vh - calc(var(--asx-u) * 12)); display: flex; flex-direction: column; gap: calc(var(--asx-u) * 4); }
+.asx-rail__count { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.asx-rail__track { height: 6px; margin-top: calc(var(--asx-u) * 2); border-radius: var(--page-radius-pill); background: var(--color-border); overflow: hidden; }
+.asx-rail__fill { display: block; height: 100%; width: var(--asx-v, 0%); border-radius: inherit; background: var(--page-status-done-text); }
+.asx-rail__list { list-style: none; margin: 0 calc(var(--asx-u) * -2); padding: 0; overflow-y: auto; min-height: 0; }
+.asx-rail__list a { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: calc(var(--asx-u) * 2.5); min-height: 2.75rem; padding: calc(var(--asx-u) * 1) calc(var(--asx-u) * 2); border-radius: var(--radius-element); color: var(--color-text-primary); text-decoration: none; font-size: 0.9375rem; line-height: 1.3; }
+.asx-rail__list a:hover { background: var(--page-accent-soft); }
+.asx-rail__list a[aria-current="true"] { background: var(--page-accent-soft); font-weight: 650; }
+.asx-rail__state { display: block; font-size: var(--asx-t-small); font-weight: 400; color: var(--page-text-secondary); }
+.asx-rail__sep { padding: calc(var(--asx-u) * 3) calc(var(--asx-u) * 2) calc(var(--asx-u) * 1); font-size: 0.8125rem; color: var(--page-text-secondary); }
+.asx-lay .asx-rail__next { gap: 0; }
+.asx-rail__actions { display: grid; gap: calc(var(--asx-u) * 2); }
+.asx-rail__toggle { display: none !important; }
+.asx-rail__msg:empty { display: none; }
+.asx-rail__msg { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+
+/* the round mark: its number always stays. Open: the "needs you" colour. Answered: a strong fill per answer, and the word with a sign stands beside it */
+.asx-mark { display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none; border-radius: var(--page-radius-pill); background: var(--asx-you); color: var(--asx-on-you); box-shadow: inset 0 0 0 1.5px var(--page-status-you-text); font-size: 1rem; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; }
+/* a small decision already has a safe answer, so it does not take the strong colour */
+.asx-mark.is-quiet { background: transparent; color: var(--color-text-primary); box-shadow: inset 0 0 0 1.5px var(--page-text-secondary); }
+.asx-mark[data-v="comment"] { background: var(--page-accent-soft); color: var(--color-text-primary); box-shadow: inset 0 0 0 2px var(--color-text-primary); }
+.asx-mark[data-v="approve"] { background: var(--page-status-done-text); color: var(--asx-l0); box-shadow: none; }
+.asx-mark[data-v="reject"] { background: var(--color-text-primary); color: var(--asx-l0); box-shadow: none; }
+/* the answer in words, wherever it stands: at the side, over the question, in the folded row */
+.asx-state[data-v] { font-weight: 650; color: var(--color-text-primary); }
+.asx-state[data-v="approve"] { color: var(--page-status-done-text); }
+.asx-state[data-v="approve"]::before { content: "\2713\00a0" / ""; }
+.asx-state[data-v="reject"]::before { content: "\2715\00a0" / ""; }
+
+/* ---------- decisions ---------- */
+.asx-decs { grid-column: 2; display: grid; gap: calc(var(--asx-u) * 8); min-width: 0; }
+.asx-dec { min-width: 0; padding: clamp(1rem, 2.6vw, 2rem); border-radius: calc(var(--radius-container) + 4px); background: var(--asx-l1); box-shadow: var(--shadow-low); }
+.asx-dec__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--asx-u) * 3); }
+.asx-dec__label { grid-column: 1 / -1; display: flex; align-items: center; gap: calc(var(--asx-u) * 2); font-size: var(--asx-t-body); font-weight: 600; }
+.asx-dec__q { grid-column: 1 / -1; margin: 0; font-size: var(--asx-t-q); font-weight: 720; line-height: 1.2; letter-spacing: -0.014em; }
+.asx-dec__body { display: grid; gap: calc(var(--asx-u) * 6); margin-top: calc(var(--asx-u) * 5); }
+.asx-dec__body > * { min-width: 0; }
+.asx-dec__text { max-width: var(--asx-line); }
+.asx-dec__text ul { margin: 0; }
+
+/* why, what happens after a yes, what to keep in mind: plain columns, no boxes */
+.asx-dec__notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: calc(var(--asx-u) * 5) calc(var(--asx-u) * 8); margin: 0; }
+.asx-dec__notes > div { max-width: 46ch; }
+.asx-dec__notes dt { font-weight: 700; }
+.asx-dec__notes dd { margin: calc(var(--asx-u) * 1) 0 0; }
+.asx-dec__limit dt { color: var(--page-status-you-text); }
+.asx-dec__more summary { cursor: pointer; font-weight: 600; padding: calc(var(--asx-u) * 1) 0; }
+.asx-dec__more > :not(summary) { max-width: var(--asx-line); margin-top: calc(var(--asx-u) * 2); }
+
+/* a few numbers in one line of text, old value then new value */
+.asx-facts { display: flex; flex-wrap: wrap; gap: calc(var(--asx-u) * 4) calc(var(--asx-u) * 12); margin: 0; }
+.asx-facts dt { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-facts dd { margin: 0; font-size: 1.375rem; font-weight: 720; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.asx-facts del { text-decoration: none; font-weight: 450; color: var(--page-text-secondary); }
+
+/* before and after, side by side; a click makes it large */
+.asx-compare { display: grid; gap: calc(var(--asx-u) * 3); }
+.asx-compare__set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--asx-u) * 3) clamp(0.75rem, 2vw, 1.5rem); align-items: start; }
+.asx-compare figure, .asx-pic { margin: 0; min-width: 0; }
+/* name, sentence, picture: three shared rows, so both pictures start on one line and the bar never covers the sentence */
+.asx-compare figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: calc(var(--asx-u) * 1); align-items: start; }
+.asx-compare figure > .asx-zoom, .asx-compare figure > video { margin-top: calc(var(--asx-u) * 1); }
+.asx-compare__name { font-weight: 700; }
+.asx-compare figcaption, .asx-piccap { font-size: var(--asx-t-small); color: var(--page-text-secondary); max-width: 52ch; }
+.asx-compare video { width: 100%; border-radius: var(--radius-element); }
+.asx-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-element); background: none; cursor: zoom-in; line-height: 0; overflow: hidden; box-shadow: 0 0 0 1px var(--color-border); font: inherit; }
+.asx-zoom img { display: block; width: 100%; height: auto; }
+.asx-zoom.is-tall { max-height: 25rem; width: auto; max-width: 15rem; }
+.asx-zoom__hint { position: absolute; right: calc(var(--asx-u) * 2); bottom: calc(var(--asx-u) * 2); padding: calc(var(--asx-u) * 1) calc(var(--asx-u) * 2.5); border-radius: var(--page-radius-pill); background: var(--color-text-primary); color: var(--asx-l1); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; opacity: 0; }
+.asx-zoom:hover .asx-zoom__hint, .asx-zoom:focus-visible .asx-zoom__hint { opacity: 1; }
+
+/* the answer bar: the recommendation and the three answers. It stays in view while its decision is on the screen */
+/* the last shadow is the card colour: it covers the strip under the bar, so no half line of text shows there */
+.asx-dock { position: sticky; bottom: calc(var(--asx-u) * 3); z-index: 2; display: grid; gap: calc(var(--asx-u) * 4); padding: calc(var(--asx-u) * 4) calc(var(--asx-u) * 5); border-radius: var(--radius-container); background: var(--asx-l2); box-shadow: 0 0 0 1px var(--color-border), var(--shadow-med), 0 calc(var(--asx-u) * 3.5) 0 0 var(--asx-l1); }
+.asx-dock:has(.asx-say:not([hidden])) .asx-answers .asx-button.is-primary[aria-pressed="false"] { background: var(--asx-l1) !important; color: var(--color-text-primary) !important; border-color: var(--page-text-secondary) !important; }
+.asx-dock__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--asx-u) * 3) calc(var(--asx-u) * 6); }
+.asx-dec__rec { flex: 1 1 13rem; min-width: 0; }
+.asx-dec__rec::before { content: "I recommend"; display: block; font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-dec__rec strong { font-size: 1.125rem; font-weight: 720; line-height: 1.35; }
+.asx-answers { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--asx-u) * 2); }
+/* one size for all three, wide enough for the sign of a chosen answer, so nothing jumps */
+.asx-lay .asx-answers .asx-button { min-width: 7.5rem; min-height: 2.75rem; font-size: var(--asx-t-body); border: 1.5px solid var(--page-text-secondary); background: var(--asx-l1); }
+.asx-lay .asx-answers .asx-button.is-primary { background: var(--page-accent-fill); color: var(--page-on-accent); border-color: var(--page-accent-text); }
+.asx-lay .asx-answers[data-v] .asx-button.is-primary { background: var(--asx-l1); color: var(--color-text-primary); border-color: var(--page-text-secondary); }
+.asx-lay .asx-answers .asx-button:hover { border-color: var(--color-text-primary); box-shadow: inset 0 0 0 1.5px var(--color-text-primary); }
+.asx-lay .asx-answers .asx-button[aria-expanded="true"] { background: var(--page-accent-soft); border-color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-text-primary); }
+.asx-lay .asx-answers[data-v] .asx-button[aria-pressed="true"] { background: var(--color-text-primary); color: var(--asx-l0); border-color: var(--color-text-primary); }
+.asx-lay .asx-answers[data-v="approve"] .asx-button[aria-pressed="true"] { background: var(--page-status-done-text); border-color: var(--page-status-done-text); }
+.asx-lay .asx-answers .asx-button[aria-pressed="true"]::before { content: "\2713" / ""; }
+.asx-lay .asx-answers[data-v="reject"] .asx-button[aria-pressed="true"]::before { content: "\2715" / ""; }
+.asx-extra { display: inline-flex; align-items: center; gap: calc(var(--asx-u) * 2); min-height: 2.75rem; font-weight: 600; cursor: pointer; }
+.asx-extra input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--page-accent-text); }
+.asx-say { display: grid; gap: calc(var(--asx-u) * 3); max-width: 46rem; }
+.asx-say label { font-weight: 650; }
+.asx-lay .asx-say textarea { min-height: 5.5rem; background: var(--asx-l1); font-size: var(--asx-t-body); }
+.asx-say__row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--asx-u) * 2) calc(var(--asx-u) * 3); }
+.asx-say__msg { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+
+/* answered: one line, can be opened again */
+.asx-dec.is-folded { padding: calc(var(--asx-u) * 3) clamp(1rem, 2.6vw, 2rem); background: transparent; box-shadow: inset 0 0 0 1px var(--color-border); }
+.asx-dec.is-folded .asx-dec__head { grid-template-columns: auto minmax(0, 1fr) auto; }
+.asx-dec.is-folded .asx-dec__label { grid-column: 1; }
+.asx-dec.is-folded .asx-dec__label > :not(.asx-mark) { display: none; }
+.asx-dec.is-folded .asx-dec__q { grid-column: 2; font-size: var(--asx-t-body); font-weight: 600; line-height: 1.35; letter-spacing: 0; }
+.asx-dec__said { display: block; font-size: var(--asx-t-body); overflow-wrap: anywhere; }
+.asx-decs:has(> .is-folded + .is-folded) { row-gap: calc(var(--asx-u) * 6); }
+
+/* small decisions: already done with a safe answer, one surface with rows, no pictures */
+.asx-small { min-width: 0; padding: clamp(1rem, 2.6vw, 2rem); border-radius: calc(var(--radius-container) + 4px); background: var(--asx-l1); box-shadow: var(--shadow-low); }
+.asx-small__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: calc(var(--asx-u) * 4); padding-bottom: calc(var(--asx-u) * 2); }
+.asx-small__head h2 { margin: 0; font-size: 1.375rem; font-weight: 720; line-height: 1.25; letter-spacing: -0.01em; }
+.asx-small__head p { margin-top: calc(var(--asx-u) * 1); color: var(--page-text-secondary); }
+.asx-small .asx-dec { padding: calc(var(--asx-u) * 5) 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--color-border); }
+.asx-small .asx-dec.is-folded { padding: calc(var(--asx-u) * 2) 0; box-shadow: none; }
+.asx-small .asx-dec:last-child { padding-bottom: 0; }
+.asx-small .asx-dec__head { grid-template-columns: auto minmax(0, 1fr) auto; }
+.asx-small .asx-dec__label { grid-column: 1; }
+.asx-small .asx-dec__label > :not(.asx-mark) { display: none; }
+.asx-small .asx-dec__q { grid-column: 2; font-size: 1.125rem; font-weight: 680; letter-spacing: 0; }
+.asx-small .asx-dec__body { grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--asx-u) * 1.5) calc(var(--asx-u) * 8); margin: calc(var(--asx-u) * 1) 0 0; padding-left: calc(2rem + calc(var(--asx-u) * 3)); }
+.asx-small .asx-dec__body > * { grid-column: 1; max-width: var(--asx-line); }
+.asx-small .asx-dec__text { color: var(--page-text-secondary); }
+.asx-small .asx-dock { display: contents; }
+.asx-small .asx-dock__row { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin-top: calc(var(--asx-u) * -7); }
+.asx-small .asx-say { grid-column: 1 / -1; max-width: 46rem; padding-top: calc(var(--asx-u) * 2); }
+.asx-small .asx-dec__rec::before { content: "What I did: "; display: inline; font-size: inherit; }
+.asx-small .asx-dec__rec strong { font-size: inherit; font-weight: 600; }
+
+/* filters, shown when a page has more than ten decisions */
+.asx-filters { font-size: var(--asx-t-small); }
+
+/* the end of the decisions: one button copies all */
+.asx-finish { display: grid; gap: calc(var(--asx-u) * 3); justify-items: start; padding: calc(var(--asx-u) * 2) 0 0; }
+.asx-finish h2 { margin: 0; font-size: 1.375rem; font-weight: 720; }
+.asx-finish p { max-width: var(--asx-line); }
+.asx-finish details { width: 100%; }
+.asx-finish pre { margin: calc(var(--asx-u) * 2) 0 0; padding: calc(var(--asx-u) * 4); border-radius: var(--radius-element); background: var(--asx-l1); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--asx-t-small); }
+.asx-lay summary { cursor: pointer; }
+
+/* ---------- behind the review: files, checks, numbers; closed ---------- */
+.asx-behind { grid-column: 2; min-width: 0; margin-top: calc(var(--asx-u) * 16); }
+.asx-behind > h2 { margin: 0 0 calc(var(--asx-u) * 3); font-size: 1.375rem; font-weight: 720; }
+.asx-behind > details { border-top: 1px solid var(--color-border); }
+.asx-behind > details > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--asx-u) * 1) calc(var(--asx-u) * 3); padding: calc(var(--asx-u) * 3.5) 0; list-style: none; font-weight: 650; }
+.asx-behind > details > summary::-webkit-details-marker { display: none; }
+.asx-behind > details > summary::before { content: "+"; width: 1ch; font-weight: 500; color: var(--page-text-secondary); }
+.asx-behind > details[open] > summary::before { content: "\2212"; }
+.asx-behind > details > summary small { font-size: var(--asx-t-small); font-weight: 400; color: var(--page-text-secondary); }
+.asx-behind > details > :not(summary) { margin-left: calc(1ch + calc(var(--asx-u) * 3)); margin-bottom: calc(var(--asx-u) * 5); }
+.asx-behind :is(p, ul, ol) { max-width: var(--asx-line); }
+.asx-behind li + li { margin-top: calc(var(--asx-u) * 2); }
+.asx-lay .asx-table-wrap { border: 0; border-radius: 0; background: none; }
+.asx-lay .asx-table { font-size: var(--asx-t-body); }
+.asx-lay .asx-table th { font-size: var(--asx-t-small); letter-spacing: 0; text-transform: none; white-space: normal; vertical-align: bottom; }
+.asx-lay .asx-table :is(th, td) { padding: calc(var(--asx-u) * 2.5) calc(var(--asx-u) * 5) calc(var(--asx-u) * 2.5) 0; }
+.asx-file { display: grid; gap: calc(var(--asx-u) * 2); }
+.asx-file + .asx-file { margin-top: calc(var(--asx-u) * 5); }
+.asx-file p:first-child { font-weight: 650; }
+.asx-lay .asx-copyrow pre { background: var(--asx-l1); }
+.asx-lay .asx-notes { margin-top: calc(var(--asx-u) * 14); padding: 0; border: 0; background: none; max-width: 46rem; grid-column: 2; }
+.asx-lay .asx-notes h2 { margin: 0 0 calc(var(--asx-u) * 3); font-size: 1.375rem; font-weight: 720; }
+.asx-lay .asx-input { background: var(--asx-l1); min-height: 2.75rem; }
+
+/* ---------- large picture ---------- */
+.asx-light { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: calc(var(--spacing-1) * 4); border: 0; background: var(--asx-l0); color: var(--color-text-primary); }
+.asx-light[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: calc(var(--spacing-1) * 3); }
+.asx-light::backdrop { background: var(--page-backdrop); }
+.asx-light__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--spacing-1) * 3); }
+.asx-light__bar .asx-seg button { min-height: 2.75rem; padding: 0 calc(var(--spacing-1) * 5); font-size: 1rem; }
+.asx-light__stage { display: grid; place-items: center; min-height: 0; overflow: auto; }
+.asx-light__pic { position: relative; line-height: 0; }
+.asx-light__pic img { display: block; max-width: calc(100vw - calc(var(--spacing-1) * 8)); max-height: calc(100vh - 11rem); width: auto; height: auto; border-radius: var(--radius-element); }
+.asx-light__cap { margin: 0; text-align: center; color: var(--page-text-secondary); }
+
+/* ---------- middle and small screens: the list becomes a bar at the top ---------- */
+@media (max-width: 68rem) {
+  .asx-lay { grid-template-columns: 13rem minmax(0, 1fr); column-gap: calc(var(--asx-u) * 8); }
+}
+@media (max-width: 56rem) {
+  .asx-lay { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .asx-top, .asx-decs, .asx-behind, .asx-lay .asx-notes { grid-column: 1; }
+  .asx-top { grid-row: 2; padding-top: calc(var(--asx-u) * 6); }
+  .asx-lay [id] { scroll-margin-top: calc(var(--asx-u) * 20); }
+  .asx-rail { grid-row: 1; top: 0; z-index: 4; max-height: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: calc(var(--asx-u) * 2); margin: 0 calc(clamp(1rem, 4vw, 3.5rem) * -1); padding: calc(var(--asx-u) * 2) clamp(1rem, 4vw, 3.5rem); background: var(--asx-l0); box-shadow: 0 1px 0 var(--color-border); }
+  .asx-rail__count { font-size: var(--asx-t-body); }
+  .asx-rail__track { margin-top: calc(var(--asx-u) * 1); }
+  .asx-rail__toggle { display: inline-flex !important; }
+  .asx-rail__list, .asx-rail .asx-filters, .asx-rail__msg { grid-column: 1 / -1; }
+  .asx-rail:not(.is-open) :is(.asx-rail__list, .asx-filters, .asx-rail__copy, .asx-rail__msg) { display: none !important; }
+  .asx-rail.is-open .asx-rail__list { max-height: 60vh; }
+  .asx-rail__actions { display: contents; }
+  .asx-rail__next { grid-row: 1; grid-column: 3; }
+  .asx-rail__word { display: none; }
+  .asx-rail__toggle { grid-row: 1; grid-column: 2; }
+  .asx-rail__copy { grid-column: 1 / -1; }
+  .asx-lay .asx-rail .asx-button { padding: 0 calc(var(--asx-u) * 3); font-size: 0.9375rem; }
+}
+@media (max-width: 40rem) {
+  .asx-dock { padding: calc(var(--asx-u) * 3) calc(var(--asx-u) * 3.5); gap: calc(var(--asx-u) * 3); bottom: calc(var(--asx-u) * 2); }
+  .asx-answers { width: 100%; }
+  .asx-lay .asx-answers .asx-button { flex: 1 1 0; min-width: 0; padding: 0 calc(var(--asx-u) * 2); }
+  .asx-extra { flex-basis: 100%; }
+  .asx-zoom__hint { display: none; }
+  .asx-facts { gap: calc(var(--asx-u) * 3) calc(var(--asx-u) * 8); }
+  .asx-small .asx-dec__body { padding-left: 0; grid-template-columns: minmax(0, 1fr); }
+  .asx-small .asx-dock__row { grid-column: 1; grid-row: auto; justify-self: stretch; margin-top: calc(var(--asx-u) * 2); }
+  .asx-dec.is-folded .asx-dec__head .asx-button { padding: 0 calc(var(--asx-u) * 3); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .asx-lay .asx-button { transition: background-color 120ms ease, transform 100ms ease-out; }
+  .asx-zoom__hint { transition: opacity 140ms ease; }
+  .asx-rail__fill { transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .asx-light[open] { animation: asx-light-in 160ms ease-out; }
+  @keyframes asx-light-in { from { opacity: 0; } }
+}
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: none !important; }
+  .asx-lay { display: block; max-width: none; padding: 0; }
+  .asx-rail, .asx-look .asx-seg, .asx-compare > .asx-seg, .asx-answers, .asx-say, .asx-finish, .asx-zoom__hint, .asx-notes, .asx-skip, .asx-light, .asx-dec__again, .asx-small__head .asx-button, .asx-copyrow .asx-button { display: none !important; }
+  .asx-top { padding-top: 0; margin-bottom: calc(var(--asx-u) * 6); }
+  .asx-dock { position: static; box-shadow: none; }
+  /* a tall decision may run over two sheets; its pictures, notes and recommendation stay whole */
+  .asx-dec { break-inside: auto; box-decoration-break: clone; -webkit-box-decoration-break: clone; box-shadow: inset 0 0 0 1px var(--color-border); margin-bottom: calc(var(--asx-u) * 6); }
+  .asx-small .asx-dec, .asx-compare__set, .asx-dec__notes > div, .asx-facts, .asx-dock, .asx-file, .asx-lay tr, .asx-lay li { break-inside: avoid; }
+  .asx-lay :is(h1, h2, h3, summary, dt), .asx-small__head { break-after: avoid; }
+  .asx-small .asx-dec { box-shadow: none; margin-bottom: 0; }
+  .asx-compare__set[data-asx-set]::before { content: attr(data-asx-set); grid-column: 1 / -1; font-weight: 700; color: var(--page-text-secondary); }
+  .asx-zoom.is-tall { max-width: 11rem; }
+}
+/* ASX:COMPONENTS:END */
+/* ASX:PAGE:BEGIN */
+
+/* ASX:PAGE:END */
+</style>
+</head>
+<body>
+<!--
+TEMPLATE: review page (data-asx-layout="review"). All data below is invented and neutral.
+The default for every page on which the owner must decide. status-first-page.html stays for a page that only reports a status over several rounds.
+
+How to use
+  1. Copy this file to your page's folder and replace the example content. Keep the order.
+  2. Set data-asx-page (a short name that stays the same) and data-asx-version (a new value for every new version of the page:
+     the saved answers belong to one version). data-asx-send-to says where the copied answers go.
+  3. node build-page.mjs --theme theme-sample.css --body <your copy> - -title "<Two to four words>" - -out <page.html>
+     (write the two dashes of title and out together). Your own brand: your theme file instead of the sample.
+     Two brands with a switch on the page: add second-theme and labels, see the README.
+
+What you write, and what the page adds
+  You write the question, the two pictures, why, what happens after a yes, a limit and your recommendation.
+  The script adds Approve, Comment and Reject, the list at the side with the state of each decision, "Next open", the progress,
+  the large picture view and the one button that copies all answers as text. The page sends nothing and starts nothing.
+
+Rules
+  - Top: what this is (asx-top__what), a short h1, the answer in 40 words or fewer, and what to check first with the minutes.
+  - One article.asx-dec per decision, the most important first. Everything needed to judge it stands inside it.
+  - Something looks different: before and after side by side (asx-compare). Nothing looks different: data-asx-visual="none".
+  - A limit that could change the answer stands inside the decision (asx-dec__limit), with the limit as its heading.
+  - Choices you already made with a safe answer go into section.asx-small, as short rows.
+  - data-asx-extra="Make a reel" on main (or on one article) adds one more switch to each answer. Leave it out when not needed.
+  - Files, commands, checks and "not checked" go to section.asx-behind, closed.
+  - Answered and worked in? Take the decision out of the next version and add it to the archive page.
+  - More than ten decisions: filters (all, open, answered) appear on their own.
+-->
+<a class="asx-skip" href="#q1">Skip to the first decision</a>
+<main id="main" class="asx-lay" data-asx-layout="review" data-asx-page="sample-review" data-asx-version="2026-01-16-1410" data-asx-send-to="the sample tab" data-asx-extra="Make a reel">
+  <header class="asx-top">
+    <div class="asx-look"><p class="asx-top__what">Sample review &middot; <time datetime="2026-01-16T14:10">16 Jan 2026, 14:10</time></p></div>
+    <h1>The sample list is shorter</h1>
+    <p class="asx-top__answer">The new screen is ready for your look. It shows 3 rows, it had 6.</p>
+    <p class="asx-top__first"><strong>Check first:</strong> decision 1, the sample screen. About 3 minutes for all 4; the last 2 are small and already done.</p>
+  </header>
+
+  <div class="asx-decs">
+    <article class="asx-dec" id="q1" data-asx-id="Q1" data-asx-short="The sample screen">
+      <h2 class="asx-dec__q">Is this the sample screen you want?</h2>
+      <div class="asx-compare">
+        <div class="asx-compare__set" data-asx-set="Desktop">
+          <figure class="is-before"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22960%22%20height%3D%22600%22%20viewBox%3D%220%200%20960%20600%22%3E%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23f4f6f8%22/%3E%3Crect%20width%3D%22960%22%20height%3D%2272%22%20fill%3D%22%231f2933%22/%3E%3Ctext%20x%3D%2240%22%20y%3D%2246%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3EOld%20sample%20screen%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%22122%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22%231f2933%22%3ESample%20list%3C/text%3E%3Crect%20x%3D%2240%22%20y%3D%22150%22%20width%3D%22860%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22212%22%20width%3D%22620%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22274%22%20width%3D%22740%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22336%22%20width%3D%22500%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22398%22%20width%3D%22680%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22460%22%20width%3D%22560%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3C/svg%3E" width="960" height="600" alt="Before: a sample list with six grey rows"><figcaption>Six rows with the same weight.</figcaption></figure>
+          <figure class="is-after"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22960%22%20height%3D%22600%22%20viewBox%3D%220%200%20960%20600%22%3E%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23f4f6f8%22/%3E%3Crect%20width%3D%22960%22%20height%3D%2272%22%20fill%3D%22%231f2933%22/%3E%3Ctext%20x%3D%2240%22%20y%3D%2246%22%20font-family%3D%22Arial%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3ENew%20sample%20screen%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%22122%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22%231f2933%22%3ESample%20list%3C/text%3E%3Crect%20x%3D%2240%22%20y%3D%22150%22%20width%3D%22860%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%233b6ea5%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22212%22%20width%3D%22620%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22274%22%20width%3D%22740%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%23d5dbe1%22/%3E%3C/svg%3E" width="960" height="600" alt="After: a sample list with three rows, the first one blue"><figcaption>Three rows. The first one stands out.</figcaption></figure>
+        </div>
+        <!-- a second set, for example data-asx-set="Phone", adds a switch above the pictures -->
+      </div>
+      <dl class="asx-facts">
+        <div><dt>Rows on the screen</dt><dd><del>6</del> &rarr; 3</dd></div>
+        <div><dt>Clicks to the first row</dt><dd><del>2</del> &rarr; 1</dd></div>
+      </dl>
+      <dl class="asx-dec__notes">
+        <div><dt>Why</dt><dd>One row is the next step. The other rows are still there, one click away.</dd></div>
+        <div class="asx-dec__after"><dt>After a yes</dt><dd>I use the same list on the two other sample screens.</dd></div>
+        <div class="asx-dec__limit"><dt>Not seen on a real phone</dt><dd>The phone look comes from a small window on this computer.</dd></div>
+      </dl>
+      <p class="asx-dec__rec"><strong>Yes, keep the short list.</strong></p>
+    </article>
+
+    <article class="asx-dec" id="q2" data-asx-id="Q2" data-asx-short="The release day" data-asx-visual="none">
+      <h2 class="asx-dec__q">Release the sample on 20 January?</h2>
+      <dl class="asx-dec__notes">
+        <div><dt>Why</dt><dd>Every check passed and the change is small.</dd></div>
+        <div class="asx-dec__after"><dt>After a yes</dt><dd>I prepare the release notes. You still say go for the release itself.</dd></div>
+      </dl>
+      <p class="asx-dec__text">Another way: wait one week for the second sample fix.</p>
+      <p class="asx-dec__rec"><strong>Yes, on 20 January.</strong></p>
+    </article>
+
+    <section class="asx-small" aria-labelledby="h-small" data-asx-short="Small, already done">
+      <div class="asx-small__head"><div><h2 id="h-small">Two small choices, already done</h2><p>Each one can be undone.</p></div></div>
+      <article class="asx-dec" id="d1" data-asx-id="D1" data-asx-short="Sort order">
+        <h3 class="asx-dec__q">Sort order?</h3>
+        <p class="asx-dec__rec"><strong>Newest first.</strong></p>
+        <p class="asx-dec__text">Most sample readers open the newest row.</p>
+      </article>
+      <article class="asx-dec" id="d2" data-asx-id="D2" data-asx-short="Sample dates">
+        <h3 class="asx-dec__q">Short or long dates?</h3>
+        <p class="asx-dec__rec"><strong>Short: "16 Jan".</strong></p>
+        <p class="asx-dec__text">The long form broke into two lines on a phone.</p>
+      </article>
+    </section>
+  </div>
+
+  <section class="asx-behind" aria-labelledby="h-behind">
+    <h2 id="h-behind">Behind this review</h2>
+    <details><summary>Not checked <small>1 point</small></summary><ul><li><strong>A real phone.</strong> Only a small window was used.</li></ul></details>
+    <details><summary>Checks that passed <small>2 points</small></summary><ul><li>Sample tests: 12 of 12.</li><li>No sample page is wider than the screen.</li></ul></details>
+    <details><summary>Files <small>1 file and the archive</small></summary><div>
+      <div class="asx-file"><p>The sample screen.</p><div class="asx-copyrow"><pre data-plain id="c-file">open "/full/path/to/sample-screen.html"</pre><button class="asx-button" type="button" data-copy="c-file">Copy</button></div></div>
+      <div class="asx-file"><p>Answered questions and finished work of earlier rounds.</p><div class="asx-copyrow"><pre data-plain id="c-arch">open "/full/path/to/sample-archive.html"</pre><button class="asx-button" type="button" data-copy="c-arch">Copy</button></div></div>
+    </div></details>
+  </section>
+
+  <section class="asx-notes" aria-labelledby="h-notes">
+    <h2 id="h-notes">Your notes</h2>
+    <label class="asx-label" for="asx-n-about">About</label>
+    <select class="asx-input" id="asx-n-about"><option>Whole page</option><option>The sample screen</option><option>The release day</option><option>Small choices</option></select>
+    <label class="asx-label" for="asx-n-text">What is unclear, or where do you want more detail?</label>
+    <textarea class="asx-input" id="asx-n-text" rows="4"></textarea>
+    <div class="asx-notes__actions"><button class="asx-button" type="button" id="asx-n-save">Save note</button><button class="asx-button" type="button" id="asx-n-copy">Copy notes only</button></div>
+    <p class="asx-notes__msg" id="asx-n-msg" role="status"></p>
+    <ul id="asx-n-list"></ul>
+  </section>
+</main>
+<!-- ASX:SCRIPT:BEGIN -->
+<script>
+/* asx-page.js: the small shared script of the Astryx page kit. No network, no library.
+   build-page.mjs inlines it between the ASX:SCRIPT markers.
+   - Copy buttons: <button data-copy="id"> copies the element with that id. Text for a ticket or a message is real HTML
+     (written as text/html and text/plain through ClipboardItem). An element marked data-plain (a terminal command or
+     an answers line) is copied as plain text, with a <pre> as its HTML form.
+   - Tabs: [data-asx-tabs] holds buttons with role="tab" and aria-controls, and the panels they name.
+   - Dialogs: [data-asx-open="id"] opens a native <dialog>; [data-asx-close] closes the one around it.
+   - Notes box: saved in this browser only; "Copy notes for chat" is how they reach the agent.
+   - Choices: [data-asx-choice] boxes with two buttons, a counter and "Copy my decisions".
+   - Stacked tables: table.asx-table.is-stack gets column labels on its cells and explicit table roles. */
+(function () {
+  function say(btn, msg) {
+    var o = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', o);
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = o; }, 1600);
+  }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function copyRich(html, text, btn, src) {
+    function done(ok) { say(btn, ok ? 'Copied' : 'Press Cmd+C'); }
+    function fallback() {
+      var ok = false, ta;
+      try {
+        ta = document.createElement('textarea');
+        ta.value = text; ta.className = 'asx-visually-hidden';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (ok) { done(true); return; }
+      try {
+        var r = document.createRange(); r.selectNodeContents(src);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch (e2) { /* nothing to select */ }
+      say(btn, 'Selected: press Cmd+C');
+    }
+    try {
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]).then(function () { done(true); }, fallback);
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+  document.querySelectorAll('button[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      if (!el) { say(b, 'Nothing to copy'); return; }
+      var text = el.innerText || el.textContent || '';
+      var html = el.hasAttribute('data-plain') ? '<pre>' + esc(text) + '</pre>' : el.innerHTML;
+      copyRich(html, text.trim(), b, el);
+    });
+  });
+
+  document.querySelectorAll('[data-asx-tabs]').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    function select(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.setAttribute('tabindex', on ? '0' : '-1');
+        var p = document.getElementById(x.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (n === null) return;
+        e.preventDefault(); select(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    if (tabs.length) select(tabs.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0] || tabs[0], false);
+  });
+
+  document.querySelectorAll('[data-asx-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('data-asx-open'));
+      if (!d) return;
+      if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    });
+  });
+  document.querySelectorAll('[data-asx-close]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = b.closest('dialog');
+      if (!d) return;
+      if (typeof d.close === 'function') d.close(); else d.removeAttribute('open');
+    });
+  });
+
+  var save = document.getElementById('asx-n-save');
+  if (save) {
+    var KEY = 'asx-notes:' + document.title;
+    var list = document.getElementById('asx-n-list'), msg = document.getElementById('asx-n-msg');
+    var load = function () { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+    var store = function (a) { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch (e) { return false; } };
+    var render = function () {
+      list.innerHTML = '';
+      load().forEach(function (n) { var li = document.createElement('li'); li.textContent = '[' + n.about + '] ' + n.text + ' (' + n.at + ')'; list.appendChild(li); });
+    };
+    save.addEventListener('click', function () {
+      var t = document.getElementById('asx-n-text').value.trim();
+      if (!t) { msg.textContent = 'Write a note first.'; return; }
+      var a = load(); a.push({ about: document.getElementById('asx-n-about').value, text: t, at: new Date().toLocaleString() });
+      msg.textContent = store(a) ? 'Note saved in this browser. Use "Copy notes for chat" to send them.' : 'This browser blocks storage: copy the note into the chat instead.';
+      document.getElementById('asx-n-text').value = ''; render();
+    });
+    document.getElementById('asx-n-copy').addEventListener('click', function (e) {
+      var lines = load().map(function (n) { return '- [' + n.about + '] ' + n.text; }).join('\n');
+      var text = 'Notes on the page "' + document.title + '":\n' + (lines || '- (no notes)');
+      copyRich('<pre>' + esc(text) + '</pre>', text, e.currentTarget, list);
+    });
+    render();
+  }
+
+  /* Two-way choices. Markup:
+       <div class="asx-choice" data-asx-choice="A1" data-asx-title="Spacing inside cards">
+         <button class="asx-button is-primary" type="button" data-asx-pick="Validate" aria-pressed="false">Validate</button>
+         <button class="asx-button" type="button" data-asx-pick="Not now" aria-pressed="false">Not now</button>
+         <p class="asx-choice__state" role="status"></p>
+       </div>
+     A second click on the chosen button clears it. Choices are kept in this browser only (when storage is allowed);
+     [data-asx-choice-count] shows "n of m chosen"; a button with data-asx-copy-choices copies one plain line per
+     choice: id | title | choice. Nothing is sent anywhere: the copied text is how a choice reaches the agent.
+     A RadioList works the same way: <fieldset data-asx-choice="Q1" data-asx-title="..."> holding <input type="radio" name="..."
+     data-asx-pick="the option text">. Nothing is pre-selected; the checked radio is the choice. */
+  var choiceBoxes = Array.prototype.slice.call(document.querySelectorAll('[data-asx-choice]'));
+  if (choiceBoxes.length) {
+    var CKEY = 'asx-choices:' + document.title;
+    var chosen = {};
+    try { chosen = JSON.parse(localStorage.getItem(CKEY) || '{}') || {}; } catch (e) { chosen = {}; }
+    var keep = function () { try { localStorage.setItem(CKEY, JSON.stringify(chosen)); return true; } catch (e) { return false; } };
+    var paint = function () {
+      var n = 0;
+      choiceBoxes.forEach(function (box) {
+        var id = box.getAttribute('data-asx-choice'), pick = chosen[id] || '';
+        if (pick) { n++; box.setAttribute('data-asx-chosen', pick); } else { box.removeAttribute('data-asx-chosen'); }
+        box.querySelectorAll('[data-asx-pick]').forEach(function (b) {
+          if (b.type === 'radio') b.checked = b.getAttribute('data-asx-pick') === pick;
+          else b.setAttribute('aria-pressed', String(b.getAttribute('data-asx-pick') === pick));
+        });
+        var st = box.querySelector('.asx-choice__state');
+        if (st) st.textContent = pick ? 'Your choice: ' + pick : 'No choice yet';
+      });
+      document.querySelectorAll('[data-asx-choice-count]').forEach(function (el) {
+        el.textContent = n + ' of ' + choiceBoxes.length + ' chosen';
+      });
+    };
+    choiceBoxes.forEach(function (box) {
+      var id = box.getAttribute('data-asx-choice');
+      box.querySelectorAll('[data-asx-pick]').forEach(function (b) {
+        if (b.type === 'radio') { /* RadioList: a fieldset of real radio inputs; the choice is the one checked */
+          b.addEventListener('change', function () { if (b.checked) { chosen[id] = b.getAttribute('data-asx-pick'); keep(); paint(); } });
+          return;
+        }
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-asx-pick');
+          if (chosen[id] === v) delete chosen[id]; else chosen[id] = v;
+          keep(); paint();
+        });
+      });
+    });
+    document.querySelectorAll('[data-asx-copy-choices]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var head = b.getAttribute('data-asx-copy-choices') || ('Decisions on the page "' + document.title + '"');
+        var lines = choiceBoxes.map(function (box) {
+          var id = box.getAttribute('data-asx-choice');
+          return '- ' + id + ' | ' + (box.getAttribute('data-asx-title') || '') + ' | ' + (chosen[id] || 'No choice yet');
+        });
+        var text = head + ':\n' + lines.join('\n');
+        copyRich('<pre>' + esc(text) + '</pre>', text, b, choiceBoxes[0]);
+      });
+    });
+    paint();
+  }
+
+  /* Table rows as cards on a phone. A table with class "asx-table is-stack" becomes one
+     card per row below 480 px (the CSS does that). Here each cell gets its column name in data-asx-label, unless the
+     page wrote one, and the table gets explicit table roles, because display:block drops them in some browsers. */
+  Array.prototype.forEach.call(document.querySelectorAll('table.asx-table.is-stack'), function (t) {
+    var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return (th.textContent || '').trim(); });
+    t.setAttribute('role', 'table');
+    Array.prototype.forEach.call(t.querySelectorAll('thead, tbody'), function (g) { g.setAttribute('role', 'rowgroup'); });
+    Array.prototype.forEach.call(t.querySelectorAll('tr'), function (tr) {
+      tr.setAttribute('role', 'row');
+      var col = 0;
+      Array.prototype.forEach.call(tr.children, function (c) {
+        if (c.tagName === 'TH') {
+          c.setAttribute('role', c.parentNode.parentNode.tagName === 'THEAD' ? 'columnheader' : 'rowheader');
+        } else {
+          c.setAttribute('role', 'cell');
+          if (!c.hasAttribute('data-asx-label') && heads[col]) c.setAttribute('data-asx-label', heads[col]);
+        }
+        col += c.colSpan || 1;
+      });
+    });
+  });
+
+  /* "On this page" outline (documentation frame): the link of the section being read gets aria-current="true".
+     Plain scroll handler, no library; without it the links still work. */
+  var outline = document.querySelector('[data-asx-outline]');
+  if (outline) {
+    var olinks = Array.prototype.slice.call(outline.querySelectorAll('a[href^="#"]'));
+    var otargets = olinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var oqueued = false;
+    var omark = function () {
+      oqueued = false;
+      var cur = -1;
+      otargets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= 96) cur = i; });
+      olinks.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    var oqueue = function () { if (!oqueued) { oqueued = true; (window.requestAnimationFrame || setTimeout)(omark); } };
+    window.addEventListener('scroll', oqueue, { passive: true });
+    window.addEventListener('resize', oqueue);
+    omark();
+  }
+})();
+/* layouts/decide.js: the working part of the review and report layouts. No network, no library.
+   The author writes only the question, the pictures, the reasons and the recommendation. This script adds Approve, Comment
+   and Reject to every .asx-dec, the list at the side, the large picture view and the one button that copies all answers.
+   Answers stay in this browser, under a key that holds the page name and its version. Nothing is sent, nothing is started. */
+(function () {
+  var main = document.querySelector('main[data-asx-layout="review"], main[data-asx-layout="report"]');
+  if (!main) return;
+  var root = document.documentElement;
+  var isReview = main.getAttribute('data-asx-layout') === 'review';
+  var KEY = 'asx-answers:' + main.getAttribute('data-asx-page') + ':' + main.getAttribute('data-asx-version');
+  var sendTo = main.getAttribute('data-asx-send-to') || 'the chat';
+  var WORD = { approve: 'Approved', comment: 'Commented', reject: 'Rejected' };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function button(text, cls) { var b = el('button', 'asx-button' + (cls ? ' ' + cls : ''), text); b.type = 'button'; return b; }
+  function calm() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  /* ---------- look: theme and light or dark ---------- */
+  var LOOK = 'asx-look', look = {};
+  try { look = JSON.parse(localStorage.getItem(LOOK) || '{}') || {}; } catch (e) { look = {}; }
+  function setLook() {
+    if (look.theme && (root.getAttribute('data-asx-themes') || '').indexOf(look.theme + ':') >= 0) root.setAttribute('data-astryx-theme', look.theme);
+    if (look.mode) root.setAttribute('data-theme', look.mode); else root.removeAttribute('data-theme');
+    try { localStorage.setItem(LOOK, JSON.stringify(look)); } catch (e) { /* works without storage */ }
+  }
+  function segment(label, options, current, pick) {
+    var g = el('div', 'asx-seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label);
+    options.forEach(function (o) {
+      var b = el('button', '', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(o[0] === current));
+      b.addEventListener('click', function () { each(g.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); pick(o[0]); });
+      g.appendChild(b);
+    });
+    return g;
+  }
+  setLook();
+  var lookBox = main.querySelector('.asx-look');
+  if (lookBox) {
+    var themes = (root.getAttribute('data-asx-themes') || '').split(',').filter(Boolean).map(function (t) { return t.split(':'); });
+    if (themes.length > 1) lookBox.appendChild(segment('Brand', themes, root.getAttribute('data-astryx-theme'), function (v) { look.theme = v; setLook(); }));
+    lookBox.appendChild(segment('Light or dark', [['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], look.mode || '', function (v) { look.mode = v; setLook(); }));
+  }
+
+  /* ---------- answers ---------- */
+  var answers = {}, kept = true;
+  try { answers = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { kept = false; }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(answers)); kept = true; } catch (e) { kept = false; } }
+  var decs = Array.prototype.slice.call(main.querySelectorAll('.asx-dec')).map(function (box, i) {
+    return { box: box, n: i + 1, id: box.getAttribute('data-asx-id') || String(i + 1), q: box.querySelector('.asx-dec__q'),
+      short: box.getAttribute('data-asx-short'), small: !!box.closest('.asx-small'), extra: box.getAttribute('data-asx-extra') || main.getAttribute('data-asx-extra') };
+  });
+  decs.forEach(function (d) { d.title = d.q.textContent.trim(); var r = d.box.querySelector('.asx-dec__rec strong'); d.rec = r ? r.textContent.trim() : ''; });
+  var live = el('p', 'asx-visually-hidden'); live.setAttribute('role', 'status'); main.appendChild(live);
+  var lockUntil = 0; /* after a fold the next decision slides under the pointer: a double click must not answer it */
+  var get = function (d) { return answers[d.id] || {}; };
+  var isOpen = function (d) { return !get(d).v; };
+  var count = function () { return decs.filter(function (d) { return !isOpen(d); }).length; };
+
+  decs.forEach(function (d) {
+    var box = d.box;
+    if (!box.id) box.id = 'decision-' + d.n;
+    d.q.setAttribute('tabindex', '-1');
+    var head = el('div', 'asx-dec__head'), label = el('div', 'asx-dec__label'), body = el('div', 'asx-dec__body');
+    d.mark = el('span', 'asx-mark' + (d.small ? ' is-quiet' : ''), d.n); d.mark.setAttribute('aria-hidden', 'true');
+    d.state = el('span', 'asx-state', '');
+    label.append(d.mark, d.state);
+    d.again = button('Open again', 'asx-dec__again'); d.again.hidden = true;
+    d.again.setAttribute('aria-label', 'Open again: ' + d.title);
+    d.said = el('span', 'asx-dec__said asx-state'); d.said.hidden = true;
+    while (box.firstChild) { var c = box.firstChild; if (c === d.q) box.removeChild(c); else body.appendChild(c); }
+    head.append(label, d.q, d.again);
+    d.q.appendChild(d.said);
+    box.append(head, body);
+    d.body = body;
+
+    var dock = el('div', 'asx-dock'), row = el('div', 'asx-dock__row'), acts = el('div', 'asx-answers');
+    acts.setAttribute('role', 'group'); acts.setAttribute('aria-label', 'Your answer: ' + d.title);
+    var rec = body.querySelector('.asx-dec__rec'); if (rec && !d.small) row.appendChild(rec);
+    d.b = { approve: button('Approve', d.small ? '' : 'is-primary'), comment: button('Comment'), reject: button('Reject') };
+    acts.append(d.b.approve, d.b.comment, d.b.reject);
+    d.acts = acts;
+    if (d.extra) {
+      var lab = el('label', 'asx-extra'); d.x = el('input'); d.x.type = 'checkbox'; lab.append(d.x, document.createTextNode(d.extra));
+      d.x.checked = !!get(d).extra;
+      d.x.addEventListener('change', function () { var a = get(d); a.extra = d.x.checked; answers[d.id] = a; keep(); paint(); });
+      acts.appendChild(lab);
+    }
+    row.appendChild(acts); dock.appendChild(row);
+
+    var say = el('div', 'asx-say'); say.hidden = true; say.id = box.id + '-say';
+    var sl = el('label', '', 'Your comment'); d.t = el('textarea', 'asx-input'); d.t.id = box.id + '-text'; sl.htmlFor = d.t.id; d.t.value = get(d).text || '';
+    var sr = el('div', 'asx-say__row'), save = button('Save comment', 'is-primary'), close = button('Close'), sm = el('span', 'asx-say__msg'); sm.setAttribute('role', 'status');
+    sr.append(save, close, sm); say.append(sl, d.t, sr); dock.appendChild(say);
+    body.appendChild(dock);
+    d.b.comment.setAttribute('aria-expanded', 'false'); d.b.comment.setAttribute('aria-controls', say.id);
+    d.sayFor = null;
+
+    function openSay(kind) {
+      d.sayFor = kind; say.hidden = false; sm.textContent = '';
+      sl.textContent = kind === 'reject' ? 'What should be different? (you can leave this empty)' : 'Your comment';
+      save.textContent = kind === 'reject' ? 'Done' : 'Save comment'; close.hidden = kind === 'reject';
+      d.b.comment.setAttribute('aria-expanded', String(kind === 'comment'));
+      d.t.focus({ preventScroll: true });
+      say.scrollIntoView({ block: 'nearest' });
+    }
+    function closeSay() { say.hidden = true; d.sayFor = null; d.b.comment.setAttribute('aria-expanded', 'false'); }
+    d.closeSay = closeSay;
+    d.t.addEventListener('input', function () { var a = get(d); a.text = d.t.value; answers[d.id] = a; sm.textContent = ''; keep(); paintCopy(); });
+    d.b.approve.addEventListener('click', function () { if (Date.now() < lockUntil) return; if (get(d).v === 'approve') take(d); else answer(d, 'approve'); });
+    d.b.comment.addEventListener('click', function () { if (Date.now() < lockUntil) return; if (d.sayFor === 'comment') closeSay(); else openSay('comment'); });
+    d.b.reject.addEventListener('click', function () {
+      if (Date.now() < lockUntil) return;
+      if (get(d).v === 'reject') { take(d); closeSay(); return; }
+      set(d, 'reject'); d.sayFor = 'reject'; lockUntil = Date.now() + 450; paint(); openSay('reject'); live.textContent = 'Rejected and saved. You can say what should be different.';
+    });
+    save.addEventListener('click', function () {
+      if (d.sayFor === 'comment' && !d.t.value.trim()) { sm.textContent = 'Write a comment first, or press Approve or Reject.'; d.t.focus(); return; }
+      answer(d, d.sayFor);
+    });
+    close.addEventListener('click', function () { closeSay(); d.b.comment.focus(); });
+    d.again.addEventListener('click', function () { d.opened = true; paint(); d.q.focus({ preventScroll: true }); });
+  });
+
+  function set(d, v) { var a = get(d); a.v = v; a.text = d.t.value.trim(); a.at = new Date().toISOString(); answers[d.id] = a; keep(); }
+  function take(d) { var a = get(d); delete a.v; answers[d.id] = a; keep(); d.opened = false; paint(); live.textContent = 'Answer taken back.'; }
+  function answer(d, v) {
+    set(d, v); d.opened = false; d.closeSay(); lockUntil = Date.now() + 450; paint();
+    var next = nextOpen(d);
+    live.textContent = WORD[v] + '. ' + count() + ' of ' + decs.length + ' answered.' + (next ? ' Next: ' + next.title : ' All answered. Copy your answers.');
+    if (d.box.getBoundingClientRect().top < 0) d.box.scrollIntoView({ block: 'start' });
+    if (next) next.q.focus({ preventScroll: true }); else if (finishTitle) finishTitle.focus({ preventScroll: true });
+  }
+  function nextOpen(from) {
+    var i = from ? decs.indexOf(from) : -1;
+    return decs.slice(i + 1).concat(decs.slice(0, i + 1)).filter(isOpen)[0] || null;
+  }
+  function go(d) { d.box.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); d.q.focus({ preventScroll: true }); }
+
+  /* one press for the small ones that are still open */
+  each(main.querySelectorAll('.asx-small'), function (g) {
+    var mine = decs.filter(function (d) { return g.contains(d.box); });
+    var b = button(''); g.querySelector('.asx-small__head').appendChild(b);
+    b.addEventListener('click', function () {
+      if (Date.now() < lockUntil) return;
+      mine.filter(isOpen).forEach(function (d) { set(d, 'approve'); d.opened = false; d.closeSay(); });
+      lockUntil = Date.now() + 450; paint(); live.textContent = count() + ' of ' + decs.length + ' answered.';
+    });
+    g.asxPaint = function () { var n = mine.filter(isOpen).length; b.hidden = n < 2; b.textContent = n === mine.length ? 'Approve all ' + n : 'Approve the other ' + n; };
+  });
+
+  /* ---------- list at the side (review page) ---------- */
+  var rail = null, slotCount = null, items = [], countEl, fill, filter = 'all', filterBox = null, finishTitle = null, copyButtons = [], preview = null, msgs = [];
+  function copyButton() {
+    var b = button('Copy answers', 'asx-rail__copy');
+    b.addEventListener('click', function () { copyText(text(), b); });
+    copyButtons.push(b); return b;
+  }
+  if (isReview && decs.length) {
+    rail = el('nav', 'asx-rail'); rail.setAttribute('aria-label', 'Decisions');
+    var top = el('div'); countEl = el('p', 'asx-rail__count'); var track = el('div', 'asx-rail__track'); fill = el('span', 'asx-rail__fill'); track.appendChild(fill); top.append(countEl, track);
+    var ol = el('ol', 'asx-rail__list'); ol.id = 'asx-rail-list';
+    var smallSeen = false;
+    decs.forEach(function (d) {
+      if (d.small && !smallSeen) { smallSeen = true; var s = el('li', 'asx-rail__sep', d.box.closest('.asx-small').getAttribute('data-asx-short') || 'Small ones'); ol.appendChild(s); }
+      var li = el('li'), a = el('a'); a.href = '#' + d.box.id;
+      var m = el('span', 'asx-mark' + (d.small ? ' is-quiet' : ''), d.n), t = el('span', '', d.short || d.title), st = el('span', 'asx-rail__state asx-state'); m.setAttribute('aria-hidden', 'true');
+      t.appendChild(st); a.append(m, t); li.appendChild(a); ol.appendChild(li);
+      a.addEventListener('click', function (e) { e.preventDefault(); rail.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); if (filter !== 'all') setFilter('all'); go(d); });
+      items.push({ d: d, li: li, a: a, m: m, st: st });
+    });
+    var acts = el('div', 'asx-rail__actions'), next = button('Next open', 'asx-rail__next'); next.appendChild(el('span', 'asx-rail__word', '\u00a0decision'));
+    next.addEventListener('click', function () { var d = nextOpen(current()); rail.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); if (filter === 'answered') setFilter('all'); if (d) go(d); else finishTitle.scrollIntoView({ block: 'center' }); });
+    var toggle = button('List', 'asx-rail__toggle'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', ol.id);
+    toggle.addEventListener('click', function () { var on = rail.classList.toggle('is-open'); toggle.setAttribute('aria-expanded', String(on)); });
+    acts.append(next, copyButton());
+    var rm = el('p', 'asx-rail__msg'); msgs.push(rm);
+    rail.append(top);
+    if (decs.length > 10 || main.hasAttribute('data-asx-filters')) {
+      filterBox = el('div', 'asx-filters'); rail.appendChild(filterBox);
+    }
+    rail.append(toggle, ol, acts, rm);
+    main.insertBefore(rail, main.firstChild);
+
+    var fin = el('section', 'asx-finish'); finishTitle = el('h2', '', ''); finishTitle.tabIndex = -1; finishTitle.id = 'asx-finish';
+    var how = el('p', '', 'Copy your answers and paste them into ' + sendTo + '. This page sends nothing and starts nothing.');
+    var det = el('details'), sum = el('summary', '', 'See the text first'); preview = el('pre'); det.append(sum, preview);
+    var fb = copyButton(); fin.append(finishTitle, how, fb, det); main.querySelector('.asx-decs').appendChild(fin);
+  } else if (decs.length) {
+    var slot = main.querySelector('[data-asx-copy-slot]');
+    if (slot) { slotCount = el('p', 'asx-sec__count'); slot.append(slotCount, copyButton()); var sp = el('p', 'asx-rail__msg'); slot.appendChild(sp); msgs.push(sp); }
+  }
+  function setFilter(v) { filter = v; paint(); }
+  function current() {
+    var cur = null; decs.forEach(function (d) { if (!d.box.hidden && d.box.getBoundingClientRect().top <= window.innerHeight * 0.4) cur = d; });
+    return cur;
+  }
+
+  /* ---------- paint ---------- */
+  function paint() {
+    var n = count();
+    decs.forEach(function (d) {
+      var a = get(d), folded = !!a.v && !d.opened && d.sayFor !== 'reject';
+      d.box.classList.toggle('is-folded', folded); d.body.hidden = folded; d.again.hidden = !folded;
+      if (a.v) d.mark.setAttribute('data-v', a.v); else d.mark.removeAttribute('data-v');
+      [d.state, d.said].forEach(function (x) { if (a.v) x.setAttribute('data-v', a.v); else x.removeAttribute('data-v'); });
+      d.state.textContent = a.v ? WORD[a.v] : 'Needs your answer';
+      d.said.hidden = !folded; d.said.textContent = folded ? WORD[a.v] + (a.text ? ': ' + a.text : '') + (a.extra ? ' \u00B7 ' + d.extra : '') : '';
+      if (a.v) d.acts.setAttribute('data-v', a.v); else d.acts.removeAttribute('data-v');
+      d.b.approve.setAttribute('aria-pressed', String(a.v === 'approve')); d.b.reject.setAttribute('aria-pressed', String(a.v === 'reject'));
+      d.b.comment.classList.toggle('has-text', !!a.text);
+      if (a.v === 'comment') d.b.comment.setAttribute('aria-pressed', 'true'); else d.b.comment.removeAttribute('aria-pressed');
+      d.box.hidden = isReview && (filter === 'open' ? !!a.v && !d.opened : filter === 'answered' ? !a.v : false);
+    });
+    items.forEach(function (it) {
+      var v = get(it.d).v;
+      if (v) it.m.setAttribute('data-v', v); else it.m.removeAttribute('data-v');
+      if (v) it.st.setAttribute('data-v', v); else it.st.removeAttribute('data-v'); it.st.textContent = v ? WORD[v] : 'Open'; it.st.classList.toggle('asx-visually-hidden', !v); it.li.hidden = it.d.box.hidden;
+    });
+    each(main.querySelectorAll('.asx-small'), function (g) { g.asxPaint(); g.hidden = filter !== 'all' && !g.querySelector('.asx-dec:not([hidden])'); });
+    if (rail) {
+      countEl.textContent = n + ' of ' + decs.length + ' answered'; fill.style.setProperty('--asx-v', (100 * n / decs.length) + '%');
+      rail.querySelector('.asx-rail__next').hidden = n === decs.length;
+      finishTitle.textContent = n === decs.length ? 'All answered' : n ? n + ' of ' + decs.length + ' answered' : 'When you are done';
+      if (filterBox) {
+        var was = filterBox.contains(document.activeElement); filterBox.innerHTML = '';
+        var seg = segment('Show', [['all', 'All ' + decs.length], ['open', 'Open ' + (decs.length - n)], ['answered', 'Answered ' + n]], filter, setFilter);
+        filterBox.appendChild(seg); if (was) seg.querySelector('[aria-pressed="true"]').focus();
+      }
+    }
+    paintCopy(); mark();
+  }
+  function paintCopy() {
+    var n = count(), all = n === decs.length;
+    copyButtons.forEach(function (b) { b.disabled = false; b.classList.toggle('is-primary', all); if (!b.asxBusy) b.textContent = n === 0 ? 'Copy answers' : all ? 'Copy all ' + n + ' answers' : 'Copy ' + n + (n === 1 ? ' answer' : ' answers'); });
+    var none = !n && !decs.some(function (d) { return get(d).text || get(d).extra; });
+    if (rail) rail.querySelector('.asx-rail__copy').hidden = none;
+    if (slotCount) { slotCount.textContent = n + ' of ' + decs.length + ' answered'; slotCount.parentNode.querySelector('.asx-rail__copy').hidden = none; }
+    if (preview) preview.textContent = text();
+    msgs.forEach(function (m) { m.textContent = kept ? '' : 'This browser keeps no answers. Copy them before you close the page.'; });
+  }
+  function text() {
+    var t = [document.title + ': my answers (page ' + main.getAttribute('data-asx-page') + ', version ' + main.getAttribute('data-asx-version') + ')', count() + ' of ' + decs.length + ' answered', ''];
+    decs.forEach(function (d) {
+      var a = get(d); if (!a.v) return;
+      t.push(d.id + '. ' + d.title);
+      t.push('   ' + (a.v === 'comment' ? 'COMMENT' : WORD[a.v].toUpperCase()) + (a.v === 'approve' && d.rec ? ' (' + d.rec + ')' : '') + (a.text ? (a.v === 'comment' ? ': ' : '. Comment: ') + a.text.replace(/\n+/g, '\n   ') : ''));
+      if (a.extra) t.push('   EXTRA: ' + d.extra);
+    });
+    var open = decs.filter(isOpen);
+    if (open.length) { t.push('', 'Still open: ' + open.map(function (d) { return d.id; }).join(', ')); }
+    open.filter(function (d) { return get(d).text || get(d).extra; }).forEach(function (d) { t.push('   ' + d.id + ' (no answer yet)' + (get(d).text ? ', draft: ' + get(d).text : '') + (get(d).extra ? ', extra: ' + d.extra : '')); });
+    var notes = []; try { notes = JSON.parse(localStorage.getItem('asx-notes:' + document.title) || '[]'); } catch (e) { notes = []; }
+    if (notes.length) { t.push('', 'Notes:'); notes.forEach(function (n) { t.push('- [' + n.about + '] ' + n.text); }); }
+    return t.join('\n');
+  }
+  function copyText(s, b) {
+    function done(ok) { b.asxBusy = true; b.textContent = ok ? 'Copied' : 'Open "See the text first"'; live.textContent = ok ? 'Answers copied.' : 'Copying is blocked. The text is at the end of the decisions.'; setTimeout(function () { b.asxBusy = false; paintCopy(); }, 1800); }
+    function old() { var ta = el('textarea', 'asx-visually-hidden'), ok = false; ta.value = s; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(ta); b.focus({ preventScroll: true }); done(ok); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { done(true); }, old); else old();
+  }
+  var queued = false;
+  function mark() { queued = false; var c = current(); items.forEach(function (it) { if (it.d === c) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current'); }); }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(mark); } }
+  window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue);
+
+  /* ---------- pictures: several sets (desktop, phone) and the large view ---------- */
+  each(main.querySelectorAll('.asx-compare'), function (c) {
+    var sets = Array.prototype.slice.call(c.querySelectorAll('.asx-compare__set'));
+    each(c.querySelectorAll('figure'), function (f) { if (!f.querySelector('.asx-compare__name')) { var n = el('p', 'asx-compare__name', f.classList.contains('is-before') ? 'Before' : 'After'); f.insertBefore(n, f.firstChild); var fc = f.querySelector('figcaption'); if (fc) n.after(fc); } });
+    if (sets.length > 1) {
+      var show = function (v) { sets.forEach(function (s, i) { s.hidden = String(i) !== v; }); };
+      c.insertBefore(segment('Pictures', sets.map(function (s, i) { return [String(i), s.getAttribute('data-asx-set') || 'Set ' + (i + 1)]; }), '0', show), c.firstChild);
+      c.firstChild.style.justifySelf = 'start';
+      show('0');
+      window.addEventListener('beforeprint', function () { sets.forEach(function (s) { s.hidden = false; }); });
+      window.addEventListener('afterprint', function () { show('0'); each(c.querySelectorAll('.asx-seg button'), function (b, i) { b.setAttribute('aria-pressed', String(i === 0)); }); });
+    }
+  });
+  var light = null, stage, cap, bar, group = [], at = 0, backTo = null;
+  function showPic(i) {
+    at = (i + group.length) % group.length; var g = group[at]; stage.innerHTML = '';
+    var w = el('div', 'asx-light__pic'); each(g.zoom.childNodes, function (n) { if (!(n.classList && n.classList.contains('asx-zoom__hint'))) w.appendChild(n.cloneNode(true)); });
+    stage.appendChild(w); cap.textContent = g.cap; each(bar.querySelectorAll('.asx-seg button'), function (b, k) { b.setAttribute('aria-pressed', String(k === at)); });
+  }
+  function openPic(list, i, from) {
+    if (!light) {
+      light = el('dialog', 'asx-light'); bar = el('div', 'asx-light__bar'); stage = el('div', 'asx-light__stage'); cap = el('p', 'asx-light__cap'); light.append(bar, stage, cap); light.setAttribute('aria-label', 'Large picture'); main.appendChild(light);
+      light.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') showPic(at + 1); else if (e.key === 'ArrowLeft') showPic(at - 1); });
+      light.addEventListener('click', function (e) { if (e.target === stage) light.close(); });
+      light.addEventListener('close', function () { if (backTo) backTo.focus({ preventScroll: true }); });
+    }
+    group = list; backTo = from; bar.innerHTML = '';
+    bar.appendChild(list.length > 1 ? segment('Picture', list.map(function (g, k) { return [String(k), g.name]; }), String(i), function (v) { showPic(Number(v)); }) : el('span'));
+    var x = button('Close'); x.addEventListener('click', function () { light.close(); }); bar.appendChild(x);
+    showPic(i); light.showModal();
+  }
+  function zoomable(figs) {
+    var list = figs.map(function (f) {
+      var pic = f.querySelector('.asx-pic') || f.querySelector('img'), img = f.querySelector('img'), fc = f.querySelector('figcaption'), nm = f.querySelector('.asx-compare__name');
+      if (!img) return null;
+      var z = el('button', 'asx-zoom'); z.type = 'button'; if (img.getAttribute('height') > img.getAttribute('width') * 1.2) z.classList.add('is-tall');
+      pic.parentNode.insertBefore(z, pic);
+      if (pic === img) z.appendChild(img); else { while (pic.firstChild) z.appendChild(pic.firstChild); pic.parentNode.removeChild(pic); }
+      z.appendChild(el('span', 'asx-zoom__hint', 'Make it large'));
+      z.setAttribute('aria-label', 'Make it large: ' + img.alt);
+      return { zoom: z, name: nm ? nm.textContent : 'Picture', cap: fc ? fc.textContent.trim() : img.alt };
+    }).filter(Boolean);
+    list.forEach(function (g, i) { g.zoom.addEventListener('click', function () { openPic(list, i, g.zoom); }); });
+  }
+  each(main.querySelectorAll('.asx-compare__set'), function (s) { zoomable(Array.prototype.slice.call(s.querySelectorAll('figure'))); });
+  each(main.querySelectorAll('figure[data-asx-zoom]'), function (f) { zoomable([f]); });
+
+  /* ---------- closed parts: a link opens its part, printing opens all ---------- */
+  function reveal(hash) {
+    var t = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); if (!t) return;
+    for (var p = t; p && p !== main; p = p.parentNode) if (p.tagName === 'DETAILS') p.open = true;
+    t.scrollIntoView({ block: 'start' });
+  }
+  main.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && !a.closest('.asx-rail')) setTimeout(function () { reveal(a.getAttribute('href')); }, 0); });
+  window.addEventListener('hashchange', function () { reveal(location.hash); });
+  var closed = [], modeWas = null;
+  window.addEventListener('beforeprint', function () { modeWas = document.documentElement.getAttribute('data-theme'); document.documentElement.setAttribute('data-theme', 'light'); closed = Array.prototype.filter.call(main.querySelectorAll('details:not([open])'), function (d) { d.open = true; return true; }); decs.forEach(function (d) { d.body.hidden = false; }); });
+  window.addEventListener('afterprint', function () { if (modeWas) document.documentElement.setAttribute('data-theme', modeWas); else document.documentElement.removeAttribute('data-theme'); closed.forEach(function (d) { d.open = false; }); closed = []; paint(); });
+  each(main.querySelectorAll('[data-asx-open-all]'), function (b) {
+    b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Close all parts' : 'Open all parts'; each(main.querySelectorAll('details.asx-part'), function (d) { d.open = on; }); });
+  });
+  var ns = document.getElementById('asx-n-save'); if (ns) ns.addEventListener('click', function () { setTimeout(paintCopy, 0); });
+  paint();
+  if (location.hash) reveal(location.hash);
+})();
+</script>
+<!-- ASX:SCRIPT:END -->
+</body>
+</html>

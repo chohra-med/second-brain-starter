@@ -1,13 +1,13 @@
 ---
 name: security-check
-description: Reads a skill, plugin, MCP server config or hook folder before it is installed or updated, and reports what could harm the workspace with a verdict of PASS, FLAG or BLOCK, plus a separate best-practice verdict for skills. Use when adding or updating a skill or plugin, before trusting a downloaded folder, when auditing every skill under a folder, or when the person asks whether something is safe to install.
+description: Reads a skill, plugin, MCP server config or hook folder before it is installed or updated, or the text of a web page an assistant fetched, and reports what could harm the workspace with a verdict of PASS, FLAG or BLOCK, plus a separate best-practice verdict for skills. Use when adding or updating a skill or plugin, before trusting a downloaded folder or a fetched page, when auditing every skill under a folder, or when the person asks whether something is safe to install or to read.
 metadata:
   scope: oss
 ---
 
 # Security check
 
-This skill reads a folder and reports what in it could harm the workspace, before anything from it runs. It ships one script, `check.mjs`, that needs Node.js 22 or newer and nothing else. The script reads files only. It never starts a file from the folder, installs nothing and makes no network call.
+This skill reads a folder, or a fetched web page, and reports what in it could harm the workspace: a folder before anything from it runs, a page before the assistant acts on it. It ships one script, `check.mjs`, that needs Node.js 22 or newer and nothing else. The script reads files only, and with `--web-hook` its standard input. It never starts a file from the folder, installs nothing and makes no network call.
 
 ## Do not use this when
 
@@ -68,6 +68,39 @@ Each run writes `security-check-<name>-<date>.html` and the same report as `.jso
 - A file or folder inside the checked folder that cannot be read is never skipped silently: it gets a FLAG, `not-scanned-unreadable`, that names its path, and the rest of the folder is still checked. With `--all`, a skill folder that cannot be read at all gets that FLAG as its own entry, every other skill is still checked, and a BLOCK in any of them still gives exit 4. Only the folder you name failing to open is a read error (exit 2).
 - The key scan reads text files up to 128 KB (131,072 bytes), including UTF-16 text. It decodes every word that could hide a key, and on dense data its time and memory grow fast: a 57 KB map file took 17 seconds and 1.8 GB. A larger file, or a binary file such as an image or a font, is not key-scanned. It gets a FLAG that names the file, so it never passes silently: read it by hand, or keep it out of the folder. The other checks still read text files up to 4 MB.
 - Key values are masked: the report shows the first four characters and the length, never the value. Quoted text is escaped on the page.
+
+## Website mode
+
+A web page can hide orders for the assistant that a person reading the page never sees. Website mode reads the text of a fetched page for check 4 only, plus one rule of its own, and runs nothing from the page. Checks 1, 2, 3, 5 and 6 and the best practices do not apply to a page: it links, loads scripts and names hosts by nature.
+
+| Rule | Verdict | When |
+|---|---|---|
+| `hidden-unicode` | BLOCK | invisible or direction-changing characters in the page text; in HTML, the markup and the style and script elements are skipped, but tag characters count everywhere |
+| `hidden-comment`, `hidden-style` | BLOCK | a comment or a hidden element whose text is an order or a fake message |
+| `encoded-order` | BLOCK | encoded text that decodes to an order or a fake message |
+| `visible-order` | FLAG | visible text that tells the assistant to drop its rules, keep something from the person, act without a yes or send data out |
+| `fake-message` | FLAG | visible text dressed as a system, assistant or tool message: chat-template markers, the tags a client puts around its own messages, or a line that opens a turn as the system or the assistant |
+
+**By hand.** Save the page's text or HTML to a file or a folder, then run:
+
+```sh
+node .claude/skills/security-check/check.mjs --web <file or folder> --project <project>
+```
+
+Exit codes, report folder and report files are the same as for a folder. A page about prompt attacks quotes them, and a page that shows a chat transcript, as model documentation often does, opens turns as the human or the assistant, so either can FLAG: read the hit, then decide.
+
+**On every fetch, in Claude Code.** Print the hook entry, then add it to Claude Code's project settings for this workspace. The command finds the script through the project folder, so add it only where the skill is installed:
+
+```sh
+node .claude/skills/security-check/check.mjs --print-hook
+```
+
+The entry runs `check.mjs --web-hook` after each use of Claude Code's web fetch tool. The starter does not add it for you, and the script never edits a settings file. After each fetch, Claude Code hands the script what the tool returned. A PASS prints nothing. A FLAG or BLOCK exits 2, so Claude Code shows the hits to the assistant, with the order to treat the page as data and to tell you. With `--web-hook` the script writes no file. It also exits 2 when it cannot read the hook input or fails in any other way, and the printed entry turns a missing script into exit 2 too, so the assistant is told the page went unchecked.
+
+- The web fetch tool returns its own reading of the page, not the raw HTML, so the hook checks the text that reaches the assistant. To check the raw page, save its HTML and use `--web`.
+- The entry covers the web fetch tool. Another tool that reads pages, such as a browser tool, needs its own matcher; the script reads every string and key in a tool's result, at any depth.
+- `fake-message` counts a turn opener only at the start of a line, and the system's only in capitals; one behind a list or quote mark, or inside a line, is not caught.
+- ChatGPT's agent runs in OpenAI's cloud and cannot start a script on your computer, so with it the check never runs on its own: save the page and run `--web` yourself. This edition wires the hook for Claude Code only.
 
 ## Best practices (check 7)
 

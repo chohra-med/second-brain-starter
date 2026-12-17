@@ -6,6 +6,11 @@
 // usage: node build-page.mjs --theme <theme-slug.css> --body <body.html> --title "<Two to four words>" --out <page.html>
 //        [--components <asx-components.css>]   (default: asx-components.css beside this script)
 //        [--script <asx-page.js>]              (default: asx-page.js beside this script; copy, tabs, dialog, notes)
+//        [--second-theme <theme-slug.css>]     (review and report layout only: a second brand with a switch on the page)
+//        [--labels "<First>,<Second>"]         (the names on that switch; default: the theme slugs)
+// A page whose <main> says data-asx-layout="review" or "report" also gets the files in layouts/ (styles, script and the layer
+// tokens worked out from the theme). Every other page is built exactly as before: the same inputs give the same bytes.
+//
 //
 // --body is either
 //   (a) a fragment: the markup that goes inside <body>, optionally starting with one
@@ -26,6 +31,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { layoutTokens } from './layouts/layout-tokens.mjs';
+import { checkLayout } from './layouts/layout-checks.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = {};
@@ -43,15 +50,33 @@ const read = (p) => {
   try { return fs.readFileSync(path.resolve(p), 'utf8'); }
   catch (e) { console.error(`build-page: cannot read ${p}: ${e.message}`); process.exit(2); }
 };
-const theme = read(args.theme).replace(/\r\n/g, '\n').trimEnd();
-const components = read(componentsPath).replace(/\r\n/g, '\n').trimEnd();
-const script = read(scriptPath).replace(/\r\n/g, '\n').trimEnd();
+let theme = read(args.theme).replace(/\r\n/g, '\n').trimEnd();
+let components = read(componentsPath).replace(/\r\n/g, '\n').trimEnd();
+let script = read(scriptPath).replace(/\r\n/g, '\n').trimEnd();
 if (script.includes('</script')) { console.error('build-page: the script file contains </script'); process.exit(2); }
 let body = read(args.body).replace(/\r\n/g, '\n');
 
 const slugMatch = theme.match(/data-astryx-theme="([^"]+)"/);
 if (!slugMatch) { console.error('build-page: the theme file has no data-astryx-theme selector'); process.exit(2); }
 const slug = slugMatch[1];
+// review and report layouts: their files are added only here, so no other page changes
+const layout = (body.replace(/<!--[\s\S]*?-->/g, '').match(/<main\b[^>]*\bdata-asx-layout="(review|report)"/) || [])[1];
+const layoutProblems = [];
+let themesAttr = '';
+if (args['second-theme'] && !layout) { console.error('build-page: --second-theme works only with the review or report layout'); process.exit(2); }
+if (layout) {
+  const lay = (f) => read(path.join(here, 'layouts', f)).replace(/\r\n/g, '\n').trimEnd();
+  const themes = [theme];
+  if (args['second-theme']) themes.push(read(args['second-theme']).replace(/\r\n/g, '\n').trimEnd());
+  const made = themes.map(layoutTokens);
+  for (const m of made) layoutProblems.push(...m.problems);
+  const labels = (args.labels || '').split(',').map((x) => x.trim().replace(/["<>&:]/g, ''));
+  if (themes.length > 1) themesAttr = ` data-asx-themes="${made.map((m, i) => `${m.slug}:${labels[i] || m.slug}`).join(',')}"`;
+  theme = [...themes, ...made.map((m) => m.css)].join('\n');
+  components = [components, lay('review.css'), ...(layout === 'report' ? [lay('report.css')] : [])].join('\n');
+  script = [script, lay('decide.js')].join('\n');
+  if (script.includes('</script')) { console.error('build-page: a layout script contains </script'); process.exit(2); }
+}
 const fontsMatch = theme.match(/asx-fonts-url:\s*(\S+)/);
 const fontsBlock = fontsMatch
   ? `<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="${fontsMatch[1]}">`
@@ -118,7 +143,8 @@ page = between(page, M.fonts, fontsBlock, 'fonts');
 page = between(page, M.script, `<script>\n${script}\n</script>`, 'script');
 page = page.replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`);
 page = page.replace(/(<html\b[^>]*?)\s+data-astryx-theme="[^"]*"/, '$1');
-page = page.replace(/<html\b/, `<html data-astryx-theme="${slug}"`);
+page = page.replace(/(<html\b[^>]*?)\s+data-asx-themes="[^"]*"/, '$1');
+page = page.replace(/<html\b/, `<html data-astryx-theme="${slug}"${themesAttr}`);
 
 // ---------- checks ----------
 const problems = [];
@@ -220,6 +246,12 @@ if (/<main\b[^>]*\bdata-asx-layout="status-first"/.test(html)) {
     if (parts.length && a.index < parts[parts.length - 1].at) problems.push('status-first page: the archive line must come after the last part');
     if (!/\basx-path\b|<a\b/.test(a[1])) problems.push('status-first page: the archive line names no archive page (an asx-path or a link)');
   }
+}
+
+if (layout) {
+  problems.push(...layoutProblems);
+  const c = checkLayout(layout, html.replace(/<!--[\s\S]*?-->/g, ''), textOf);
+  problems.push(...c.problems); warnings.push(...c.warnings);
 }
 
 fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });

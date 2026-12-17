@@ -11,7 +11,7 @@ One job: turn page content into one HTML file that opens from disk, offline, in 
 
 The kit is the folder `kit/` beside this file. `kit/README.md` lists every part and its markup. `kit/NOTICE.md` says what the kit borrows from the Astryx design system. The kit needs Node 22 or newer and nothing else. Run the commands from this skill's folder.
 
-Scripts: run `kit/build-page.mjs` (step 4). Do not run `kit/asx-page.js`: the build copies it into the page, where it gives the copy buttons, folds and note boxes their behaviour. `kit/test/asx-page.test.mjs` is the kit's own browser test. It is skipped unless you set `ASX_BROWSER_TEST=1`, and then it starts a local headless Chrome with name lookups turned off.
+Scripts: run `kit/build-page.mjs` (step 4). Do not run `kit/asx-page.js`: the build copies it into the page, where it gives the copy buttons, folds and note boxes their behaviour. The same holds for `kit/layouts/decide.js`, which gives a review or report page its answers. Do not run `kit/layouts/layout-tokens.mjs` or `kit/layouts/layout-checks.mjs` either: the build loads them for these two pages. `kit/test/asx-page.test.mjs` and the click tests in `kit/test/layouts.test.mjs` are the kit's own browser tests. They are skipped unless you set `ASX_BROWSER_TEST=1`, and then they start a local headless Chrome with name lookups turned off.
 
 ## Do not use this when
 
@@ -28,7 +28,7 @@ Scripts: run `kit/build-page.mjs` (step 4). Do not run `kit/asx-page.js`: the bu
 
 ## Steps
 
-1. **Pick the template.** `kit/templates/status-first-page.html` for a page the person reviews over several rounds (a review, a decision, a release). It is the default. `kit/templates/communication-page.html` for a one-time status or explainer page. A status-first page also gets a history page from `kit/templates/archive-page.html`, beside it.
+1. **Pick the template.** `kit/templates/review-page.html` when the person has to decide something: it is the default for a review. `kit/templates/report-page.html` for a long report with ranked findings. `kit/templates/status-first-page.html` for a status page that lives over several rounds. `kit/templates/communication-page.html` for a one-time status or explainer page. A status-first page also gets a history page from `kit/templates/archive-page.html`, beside it.
    Check: you can say in one sentence why this template fits, and a status-first page has its archive page planned.
 
 2. **Pick the theme.** Use `kit/theme-sample.css` unless the person has a theme file for their brand. To make one by hand, copy the sample to `theme-<slug>.css` outside the kit, change the slug in its selectors, and take the values from the person's `Brand.md`. `kit/sample-Brand.md` shows the brand file format.
