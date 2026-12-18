@@ -3,7 +3,7 @@
   "version": 1,
   "tool": "Second Brain",
   "title": "Set up your Second Brain",
-  "lede": "Pick an answer for each item, or let the assistant use its recommendation. Add a comment anywhere. Then copy your answers and paste them in the chat.",
+  "lede": "Choose what you need in four steps. Review your answers, then copy and paste them into the setup chat.",
   "always": [
     "Nothing is written until you say yes in the chat to the exact plan.",
     "Every skill is installed for both the Claude app and the Codex app.",
@@ -11,6 +11,13 @@
     "The assistant never asks for a password, a key or a token.",
     "This page sends nothing. You copy your answers and paste them yourself."
   ],
+  "steps": [
+    {"id": "workspace", "title": "Workspace", "items": ["S1", "S2", "S3"]},
+    {"id": "preferences", "title": "Preferences", "items": ["P1", "P2", "P3", "P4"]},
+    {"id": "first-result", "title": "First result", "items": ["J1", "J2", "J3"]},
+    {"id": "ground-rules", "title": "Ground rules and next action", "items": ["W1", "W2", "W3", "N1"]}
+  ],
+  "explicit": ["S1", "S3", "J3"],
   "sections": [
     { "id": "where", "title": "Where it lives", "items": ["S1", "S2", "S3"] },
     { "id": "you", "title": "About you", "items": ["P1", "P2", "P3", "P4"] },
@@ -63,6 +70,7 @@
       "example": "Reading your own saved articles from a website that has no export button."
     },
     "P1": {
+      "example": "Use it for your job and personal projects, with one line about your role.",
       "kind": "choice",
       "title": "What do you do?",
       "choiceLabel": "This workspace is for",
@@ -92,8 +100,9 @@
       "example": "Short. English. One reason for each recommendation."
     },
     "P3": {
+      "followUp": {"question": "Which category needs the strongest privacy boundary?", "example": "For example: keep personnel notes entirely out of scope. Use categories only."},
       "kind": "multi",
-      "title": "What must the assistant never touch or share?",
+      "title": "Which folders or kinds of information should stay private?",
       "why": "These are standing limits. The assistant reads them before it changes anything.",
       "does": "Saved in your profile, under Never touch. Name kinds of files and folders only: never type a client's name or a password here.",
       "options": [
@@ -104,10 +113,11 @@
       ],
       "rec": ["personal", "clients", "money", "secrets"],
       "recWhy": "These are the usual private areas. Untick what does not apply to you.",
-      "text": { "for": "always", "label": "Folders or systems to add, by name (optional)", "placeholder": "For example: the Finance folder", "max": 300 },
-      "example": "The Finance folder. Client files, but not client names."
+      "text": { "for": "always", "label": "Folder categories only (optional)", "placeholder": "For example: the Finance folder", "max": 300 },
+      "example": "Finance folders and customer records. Use categories and leave out names, paths and secrets."
     },
     "P4": {
+      "example": "A shared drive, team chat and a spreadsheet.",
       "kind": "text",
       "title": "Which tools do you use every day?",
       "why": "The assistant suggests steps that fit the tools you already have.",
@@ -115,6 +125,7 @@
       "fields": [ { "label": "Names only (optional)", "placeholder": "For example: the shared drive, the team chat, a spreadsheet", "max": 300 } ]
     },
     "J1": {
+      "example": "Start with the operations report. Add research notes later.",
       "kind": "text",
       "title": "Which one to three projects should it hold first?",
       "why": "Start small. You can add projects at any time.",
@@ -126,11 +137,12 @@
       ]
     },
     "J2": {
+      "followUp": {"question": "How will you check that the result is done?", "example": "For example: match all three charts to the source export."},
       "kind": "text",
-      "title": "For the first project: what does done look like in two weeks?",
+      "title": "Which result would make the next two weeks successful?",
       "why": "A clear finish line lets the assistant suggest the next small step.",
       "does": "Saved in the first project's roadmap. The assistant then proposes one small first step for your yes.",
-      "fields": [ { "label": "Done looks like (optional)", "placeholder": "For example: The report goes to the team lead by Friday, with the three charts checked.", "max": 400, "lines": 3 } ],
+      "fields": [ { "label": "A result you can check (optional)", "placeholder": "For example: Publish a first draft with all three charts checked.", "max": 400, "lines": 3 } ],
       "example": "Done: the report is sent on Friday with three checked charts. A first step the assistant might propose: check the three charts against the data export."
     },
     "J3": {
@@ -148,8 +160,9 @@
       "example": "A folder with your website's code, or a shared folder of monthly reports."
     },
     "W1": {
+      "followUp": {"question": "What should each progress review cover first?", "example": "For example: start with blocked tasks, then choose one next action."},
       "kind": "choice",
-      "title": "How often do you want to review your progress?",
+      "title": "When and how should we review progress together?",
       "why": "A review keeps the records true: what is done, what is stuck, what is next.",
       "does": "Saved as a decision in your workspace rules.",
       "options": [

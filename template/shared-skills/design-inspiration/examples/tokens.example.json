@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "brand": "Quillbrook Studio",
+  "font": "\"Quillsans\", system-ui, sans-serif",
+  "space": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "type": {
+    "xs": 0.75,
+    "sm": 0.875,
+    "md": 1.063,
+    "lg": 1.25,
+    "xl": 1.5
+  },
+  "radius": {
+    "sm": 6,
+    "md": 10,
+    "lg": 14
+  },
+  "themes": {
+    "light": {
+      "ground": "#F4F5F5",
+      "surface": "#FFFFFF",
+      "sunken": "#ECEEED",
+      "ink": "#181B1A",
+      "muted": "#5F6D67",
+      "line": "#7B8C85",
+      "track": "#D9DEDC",
+      "action": "#3E6B5A",
+      "onAction": "#FFFFFF",
+      "status": {
+        "attention": {
+          "fg": "#765B2D",
+          "soft": "#F3EFE8"
+        },
+        "waiting": {
+          "fg": "#4F2D76",
+          "soft": "#EDE8F3"
+        },
+        "progress": {
+          "fg": "#2D6A76",
+          "soft": "#E8F1F3"
+        },
+        "todo": {
+          "fg": "#495A53",
+          "soft": "#ECEEED"
+        },
+        "done": {
+          "fg": "#2D764B",
+          "soft": "#E8F3EC"
+        },
+        "blocked": {
+          "fg": "#76322D",
+          "soft": "#F3E8E8"
+        }
+      },
+      "series": [
+        "#3E6B5A",
+        "#AC6F25",
+        "#343B39"
+      ]
+    },
+    "dark": {
+      "ground": "#131615",
+      "surface": "#1D211F",
+      "sunken": "#262B29",
+      "ink": "#ECEEED",
+      "muted": "#A8B3AE",
+      "line": "#687671",
+      "track": "#343C39",
+      "action": "#5B9D84",
+      "onAction": "#0E1010",
+      "status": {
+        "attention": {
+          "fg": "#D8C097",
+          "soft": "#392F1E"
+        },
+        "waiting": {
+          "fg": "#B597D8",
+          "soft": "#2A1E39"
+        },
+        "progress": {
+          "fg": "#97CDD8",
+          "soft": "#1E3439"
+        },
+        "todo": {
+          "fg": "#B0BFB9",
+          "soft": "#282E2C"
+        },
+        "done": {
+          "fg": "#97D8B2",
+          "soft": "#1E3929"
+        },
+        "blocked": {
+          "fg": "#D89C97",
+          "soft": "#39201E"
+        }
+      },
+      "series": [
+        "#5B9D84",
+        "#E6BC89",
+        "#768982"
+      ]
+    }
+  },
+  "needsLabels": true,
+  "seriesFrom": [
+    "action (the main brand colour)",
+    "second brand colour",
+    "the neutral"
+  ],
+  "neutralFrom": "neutral colour (hue and a little saturation only)",
+  "warnings": [
+    "light: series1 and series2 are 1.46:1 apart; give every chart series a text label or a key entry",
+    "light: series2 and series3 are 2.76:1 apart; give every chart series a text label or a key entry",
+    "dark: series1 and series2 are 1.80:1 apart; give every chart series a text label or a key entry",
+    "dark: series2 and series3 are 2.10:1 apart; give every chart series a text label or a key entry"
+  ],
+  "changes": [
+    {
+      "theme": "light",
+      "token": "series2",
+      "from": "#C9822B",
+      "to": "#AC6F25",
+      "reason": "brand colour moved in lightness only, to meet 3:1 on all surfaces and against the track, and to be told apart from series 1"
+    },
+    {
+      "theme": "dark",
+      "token": "action",
+      "from": "#3E6B5A",
+      "to": "#5B9D84",
+      "reason": "brand colour moved in lightness only, to meet text 4.5:1 on all surfaces, 3:1 against the track and 4.5:1 for the label on it"
+    },
+    {
+      "theme": "dark",
+      "token": "series2",
+      "from": "#C9822B",
+      "to": "#E6BC89",
+      "reason": "brand colour moved in lightness only, to meet 3:1 on all surfaces and against the track, and to be told apart from series 1"
+    }
+  ]
+}

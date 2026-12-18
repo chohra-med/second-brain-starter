@@ -269,7 +269,7 @@ test('the documented sources example lists the companion skills unapproved: each
   addSkill(workspace, 'alpha');
   const example = readFileSync(path.join(SKILL_DIR, 'SKILL.md'), 'utf8').match(/```json\n([\s\S]*?)\n\s*```/)[1];
   const rows = JSON.parse(example).sources;
-  assert.deepEqual(rows.map((row) => row.name), ['diagram-design', 'taste-skill', 'ui-ux-pro-max', 'impeccable']);
+  assert.deepEqual(rows.map((row) => row.name), ['diagram-design', 'taste-skill', 'ui-ux-pro-max', 'impeccable', 'apple-design']);
   for (const row of rows) {
     assert.equal(row.approved, undefined, `${row.name}: the starter approves no source`);
     assert.match(row.address, /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/, row.name);
@@ -281,7 +281,7 @@ test('the documented sources example lists the companion skills unapproved: each
   assert.equal(code, 3);
   assert.deepEqual(calls(), [], 'no address is contacted');
   assert.deepEqual(report.upstream, []);
-  assert.deepEqual(kinds(report, 'left').filter((entry) => entry.startsWith('not-approved')), ['not-approved:diagram-design', 'not-approved:impeccable', 'not-approved:taste-skill', 'not-approved:ui-ux-pro-max']);
+  assert.deepEqual(kinds(report, 'left').filter((entry) => entry.startsWith('not-approved')), ['not-approved:apple-design', 'not-approved:diagram-design', 'not-approved:impeccable', 'not-approved:taste-skill', 'not-approved:ui-ux-pro-max']);
 });
 
 test('no file of a skill is ever run', (t) => {
@@ -424,7 +424,7 @@ test('the security check gives skill-sync no BLOCK: best practices PASS, its onl
   assert.equal(result.status, 3, JSON.stringify(report.findings));
   assert.equal(report.counts.BLOCK, 0);
   const addresses = report.findings.filter((finding) => finding.rule === 'address-in-code');
-  assert.deepEqual(addresses.map((finding) => finding.text.match(/"name": "([^"]+)"/)[1]), ['diagram-design', 'taste-skill', 'ui-ux-pro-max', 'impeccable']);
+  assert.deepEqual(addresses.map((finding) => finding.text.match(/"name": "([^"]+)"/)[1]), ['diagram-design', 'taste-skill', 'ui-ux-pro-max', 'impeccable', 'apple-design']);
   for (const finding of addresses) assert.equal(finding.file, 'SKILL.md');
   const schedule = report.findings.filter((finding) => finding.rule === 'scheduled-job');
   assert.equal(schedule.length, 7, 'the check sees the scheduler lines of the schedule file: three for macOS, two each for Linux and Windows');
@@ -510,7 +510,7 @@ test('the skill is registered: both manifest entries per file carry the file SHA
 });
 
 
-test('optional adapters recognise only an exact wrapper and preserve separate baselines', (t) => {
+test('optional adapters recognise only an exact wrapper, report a changed owner description and preserve separate baselines', (t) => {
   const dir = sandbox(t), workspace = path.join(dir, 'workspace');
   const owner = '.claude/skills/example/SKILL.md', adapter = '.agents/skills/example/SKILL.md';
   const description = 'Example.';
@@ -542,6 +542,12 @@ test('optional adapters recognise only an exact wrapper and preserve separate ba
   for (const bad of [wrapper.replace(description,'Different.'), wrapper+'Extra text\n', wrapper.replace(delegation,`<!-- ${delegation} -->`), wrapper.replace(delegation,`\`\`\`\n${delegation}\n\`\`\``), wrapper.replaceAll('skills/example/SKILL.md','skills/other/SKILL.md')]) {
     putWorkspace(adapter,bad); report=run(); assert.ok(kinds(report,'review').includes('adapter-misdirected:example')); assert.ok(kinds(report,'review').includes('copies-differ:example')); assert.equal(report.reportFiles.lock,null); assert.ok(!readdirSync(path.dirname(report.reportFiles.json)).some(f=>f.endsWith('.lock.json')));
   }
+  // The owner's description changes while wrapper and mapping keep the old text: the drift is reported, and no skill file is edited.
+  putWorkspace(adapter,wrapper); putWorkspace(owner,canonical.replace(description,'Example, changed.')); report=run();
+  assert.ok(kinds(report,'review').includes('adapter-description-drift:example'));
+  assert.ok(report.sections.review.some((x)=>x.kind==='adapter-description-drift'&&x.text.includes('Example, changed.')&&x.text.includes('line 3 of '+adapter)));
+  assert.equal(readFileSync(path.join(workspace,adapter),'utf8'),wrapper,'the scan never edits the wrapper');
+  putWorkspace(owner,canonical); report=run(); assert.ok(!kinds(report,'review').includes('adapter-description-drift:example'),'equal descriptions give no drift item');
   putWorkspace(adapter,wrapper); rmSync(path.join(workspace,owner)); report=run(); assert.ok(kinds(report,'review').includes('adapter-owner-missing:example'));
 });
 

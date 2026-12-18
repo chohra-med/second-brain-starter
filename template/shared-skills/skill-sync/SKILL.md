@@ -29,7 +29,8 @@ These files live in `.skill-sync/` in the workspace. They are optional and yours
       { "name": "diagram-design", "address": "https://github.com/cathrynlavery/diagram-design", "ref": "HEAD", "path": "skills/diagram-design", "licence": "MIT" },
       { "name": "taste-skill", "address": "https://github.com/Leonxlnx/taste-skill", "ref": "HEAD", "path": "skills/taste-skill", "licence": "MIT" },
       { "name": "ui-ux-pro-max", "address": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "ref": "HEAD", "path": ".claude/skills/ui-ux-pro-max", "licence": "MIT" },
-      { "name": "impeccable", "address": "https://github.com/pbakaus/impeccable", "ref": "HEAD", "path": "plugin/skills/impeccable", "licence": "Apache-2.0" }
+      { "name": "impeccable", "address": "https://github.com/pbakaus/impeccable", "ref": "HEAD", "path": "plugin/skills/impeccable", "licence": "Apache-2.0" },
+      { "name": "apple-design", "address": "https://github.com/emilkowalski/skills", "ref": "HEAD", "path": "skills/apple-design", "licence": "MIT" }
     ]
   }
   ```
@@ -40,6 +41,8 @@ These files live in `.skill-sync/` in the workspace. They are optional and yours
   ```json
   {"adapters":[{"name":"example","owner":".claude/skills/example/SKILL.md","adapter":".agents/skills/example/SKILL.md","description":"Example."}]}
   ```
+
+  The run also compares the mapped description with the one-line description in the owner's front matter. When they differ it lists `adapter-description-drift` with the owner's text and the two places to set it (line 3 of the wrapper and `adapters.json`); the scan never edits a skill. It appears under Need your review. A description in quotes or over several lines is not compared. The wrapper description is the text a tool that reads only the adapter folder chooses the skill by.
 
   For that example, the wrapper contains exactly:
 

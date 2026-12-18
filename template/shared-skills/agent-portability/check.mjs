@@ -82,7 +82,15 @@ export function runCheck(ws, { registryFile, includeUser = false, toolFilter = n
         if (!m) add('P2', 'FAIL', name, 'the two copies differ and .skill-sync/adapters.json has no mapping for them');
         else if (files.length !== 1 || files[0] !== 'SKILL.md') add('P2', 'FAIL', name, `wrapper folder must hold only SKILL.md (has ${files.join(', ')})`);
         else if (!readText(wrapper).includes(link) || !existsSync(path.resolve(path.dirname(wrapper), link))) add('P2', 'FAIL', name, 'wrapper does not link to its .claude owner, or the link does not resolve');
-        else shape = 'S3 (.claude owner, .agents wrapper)';
+        else {
+          shape = 'S3 (.claude owner, .agents wrapper)';
+          // A tool that reads only .agents/skills chooses the skill by the wrapper's description, so it should equal the owner's.
+          const wrapperDescription = parseFrontMatter(readText(wrapper)).fields.description;
+          const ownerDescription = parseFrontMatter(readText(path.join(c.real, 'SKILL.md'))).fields.description;
+          if (typeof wrapperDescription === 'string' && typeof ownerDescription === 'string' && wrapperDescription.trim() !== ownerDescription.trim()) {
+            add('P2', 'REVIEW', name, 'wrapper description differs from its owner\'s; a tool that reads only .agents/skills chooses the skill by the wrapper text');
+          }
+        }
       }
     } else if (ex) shape = `exception (${(ex.projections ?? []).join(', ')})`;
     else if (a) add('P2', 'FAIL', name, 'no Claude Code projection; run sync to add the symlink');

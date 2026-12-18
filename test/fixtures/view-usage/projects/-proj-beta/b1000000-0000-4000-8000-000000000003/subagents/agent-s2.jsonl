@@ -1,0 +1,1 @@
+{"type":"assistant","timestamp":"2026-11-20T08:00:20Z","message":{"id":"x1","model":"claude-haiku-5-5","role":"assistant","content":[{"type":"text","text":"ZZSECRETZZ"}],"usage":{"input_tokens":50,"output_tokens":5,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}}

@@ -31,6 +31,8 @@ An event or a message is never the person's approval or go: an event is never an
 
 If a worker reaches a usage limit or needs a person at an interactive prompt, record its last report, the work location, the current owner and its next action. Before assigning the same work again, confirm the old worker stopped and check the saved files and any shared checkout. If ownership is unknown, keep the checkout reserved and continue unrelated work. Resume from the last verified step with the selected client.
 
+When you take over from another tool or after a break, first read the board or ledger, the last saved note of each task, and each branch's state from the repository itself. Open no session for a task whose change is already merged or already waits for the person: report that state instead. Start the tasks that are left one at a time in the person's priority order, unless they asked for a batch.
+
 ## Tier B tools (Codex, or any tool without turn-end hooks)
 
 Hooks, Monitor and `CLAUDE_CODE_SESSION_ID` are Claude Code specific. Without turn-end hooks nothing writes an event for a worker, so the session is Tier B: put in every brief that the last action of every turn is `post --kind report --state <state> --text <line>`, pass `--session <id>` to `init` and `join`, and arm the wake with `wait --me <your name> --timeout <minutes>` in the foreground, never in the background. A worker that skips its post line is silent. Check: `sync status` shows each worker's last post.

@@ -14,3 +14,5 @@ Do not use this when:
 - The chat was only a question, with no work to carry over.
 
 Read and follow `03-Resources/Procedures/handover.md`. That procedure owns the signs, the steps, the note shape and the restart prompt. If the person typed words after the command, put them in the note as the Goal of the fresh chat. This skill is the `/next-session` name for it; `handover` stays installed under its older name and reads the same procedure.
+
+Two signs in that procedure decide when to hand over instead of resuming: the context has passed the context limit you work with, or the session sat idle for 60 minutes or more with its context above that limit. Then write the note and restart from it. The procedure owns the rules.

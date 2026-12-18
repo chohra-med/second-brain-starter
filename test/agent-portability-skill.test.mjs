@@ -161,6 +161,25 @@ test('check exit 3: only REVIEW items, here the Gemini CLI setting the person ad
   assert.deepEqual(snapshot(ws), before, 'the check wrote nothing');
 });
 
+test('P2: a wrapper that links to its owner but has another description gives REVIEW; an equal description gives none', (t) => {
+  const ws = workspace(t);
+  const owner = skillText('wrapped');
+  const wrapperOf = (description) => `---\nname: wrapped\ndescription: ${JSON.stringify(description)}\n---\n\nRead [the owner](../../../.claude/skills/wrapped/SKILL.md) and follow it.\n`;
+  put(path.join(ws, '.claude', 'skills', 'wrapped', 'SKILL.md'), owner);
+  put(path.join(ws, '.skill-sync', 'adapters.json'), JSON.stringify({ adapters: [{ name: 'wrapped' }] }));
+  const ownerDescription = owner.match(/^description: "(.*)"$/m)[1];
+  put(path.join(ws, '.agents', 'skills', 'wrapped', 'SKILL.md'), wrapperOf('Lists the open tasks.'));
+  const differs = check(ws);
+  assert.equal(differs.json.shapes.wrapped, 'S3 (.claude owner, .agents wrapper)');
+  assert.deepEqual(differs.json.findings.filter((f) => f.id === 'P2').map((f) => [f.level, f.subject]), [['REVIEW', 'wrapped']]);
+  assert.equal(differs.json.fails, 0, 'a different description is REVIEW, not FAIL');
+  assert.equal(differs.code, 3, differs.out);
+  put(path.join(ws, '.agents', 'skills', 'wrapped', 'SKILL.md'), wrapperOf(ownerDescription));
+  const equal = check(ws);
+  assert.deepEqual(equal.json.findings.filter((f) => f.id === 'P2'), []);
+  assert.equal(equal.code, 0, equal.out);
+});
+
 test('check exit 1: a skill in one folder only, bad front matter, a command without a route line and a broken link each FAIL', (t) => {
   const ws = workspace(t, { command: true });
   put(path.join(ws, '.agents', 'skills', 'one-folder', 'SKILL.md'), skillText('one-folder'));
@@ -260,7 +279,7 @@ test('a skill that sits in one folder only gets a relative link in the other, in
   assert.deepEqual([after.json.shapes['agents-owner'], after.json.shapes['claude-owner']], ['S2 (.agents owner, Claude symlink)', 'S2r (.claude owner, .agents symlink)']);
 });
 
-test('sync never touches .gemini/settings.json: without it the run lists one item for the person and exits 3, also after --apply', (t) => {
+test('sync never touches .gemini/settings.json: without it the run lists one item for the person and exits 3, also after --apply, and the printed Codex setting carries the budget and the rule example', (t) => {
   const ws = workspace(t, { gemini: false });
   const result = sync(ws, ['--apply']);
   assert.equal(result.code, 3, result.out);
@@ -270,6 +289,9 @@ test('sync never touches .gemini/settings.json: without it the run lists one ite
   assert.equal(printed.code, 0);
   assert.ok(printed.out.includes(ws) && printed.out.includes('.gemini/settings.json') && printed.out.includes('{ "context": { "fileName": ["AGENTS.md"] } }'));
   for (const tool of ['hermes', 'codex', 'opencode']) assert.equal(run(SYNC, ['--workspace', ws, '--print-user-config', tool]).code, 0, tool);
+  const codexConfig = run(SYNC, ['--workspace', ws, '--print-user-config', 'codex']).out;
+  for (const phrase of ['saves an approval as the exact command', 'rules folder of the Codex home folder', 'prefix_rule(', 'decision = "allow"', 'not_match = ["/path/to/your/script delete"]', 'writes nothing there', 'matches every command that starts with the listed words', 'only read and change nothing outside the machine']) assert.ok(codexConfig.includes(phrase), `the printed Codex setting is missing: ${phrase}`);
+  assert.doesNotMatch(codexConfig, /\/Users\/|\/home\//, 'the printed example rule names no personal path');
   assert.equal(existsSync(path.join(ws, '.gemini')), false, 'printing a user setting writes nothing');
 });
 
@@ -405,4 +427,8 @@ test('PRIVACY.md and the docs say what the two scripts read and write', () => {
   assert.ok(privacy.includes('seven shipped scripts can read files outside the workspace'));
   const docs = readFileSync(path.join(sourceRoot, 'docs', 'other-agent-tools.md'), 'utf8');
   assert.ok(docs.includes('`agent-portability`') && docs.includes('test/agent-portability-skill.test.mjs'));
+  // Hooks and the browser connection: worded as observations, never as a claim about a named hook event.
+  assert.ok(docs.includes('- **Hooks.** A hook you register for one tool') && docs.includes('check which of your gates are hooks'));
+  assert.ok(docs.includes('a terminal session can lack the connection that the desktop app has') && docs.includes('name the file for the person to attach'));
+  assert.doesNotMatch(docs, /cannot (?:reach|use) the browser|has no hook/i);
 });

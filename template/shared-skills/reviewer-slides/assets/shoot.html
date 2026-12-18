@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Capture harness for make_review.py. Not a page for people.
+     Loads the deck in a 1280x720 frame, then asks it to show slide i at click step k
+     with the deck engine's own message {deck: 'go', i, step}. "?all" switches motion off. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capture</title>
+<style>
+html, body { margin: 0; overflow: hidden; }
+iframe { border: 0; width: 1280px; height: 720px; display: block; }
+</style>
+</head>
+<body>
+<iframe id="f" title="deck"></iframe>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var i = Number(p.get('i')) || 0;
+  var k = Number(p.get('k')) || 0;
+  var f = document.getElementById('f');
+  f.addEventListener('load', function () {
+    f.contentWindow.postMessage({ deck: 'go', i: i, step: k }, '*');
+  });
+  f.src = p.get('deck') + '?all#' + (i + 1);
+})();
+</script>
+</body>
+</html>

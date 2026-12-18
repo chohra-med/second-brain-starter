@@ -1,0 +1,702 @@
+#!/bin/bash
+# claude-switch: continue the same Claude Code conversation under your other Claude account.
+#
+# Switch now (only once you decide to; a usage limit alone switches nothing):
+#   in a herdr pane, typed in the session:  ! claude-switch here second
+#   in a plain terminal:                    type /exit, then run: claude-switch to second <id shown at /exit>
+#   back to the first account:              the same, with the first profile's label (for example main)
+#
+# usage:
+#   claude-switch setup  <label>                 link <label>'s profile to the first one, copy its settings once
+#   claude-switch sync   <label>                 copy the first profile's settings again (old ones are kept aside)
+#   claude-switch status [<session-id>]          profiles, sign-in, links, settings, and who has a session open
+#   claude-switch to     <label> [<session-id>]  this terminal: resume the session under <label> (after /exit)
+#   claude-switch pane   <pane-id> <label>       herdr: end the session in that pane and resume it there under <label>
+#   claude-switch here   <label>                 inside a session (`! claude-switch here second`): switch this pane
+#   claude-switch offer                          for the StopFailure hook (matcher rate_limit): ASK the person, never switch
+#   options: --dry-run (to, pane, here: show what would happen), --yes (pane: the person already said
+#            yes), --wait-idle <seconds> and --expect <session-id> (pane)
+#
+# How it works. Each Claude subscription has its own profile folder (CLAUDE_CONFIG_DIR) and its own
+# sign-in. `setup` links the second profile's session folders to the first profile's, so both see one
+# copy of every conversation and of the project memory. A switch ends the session and starts it again
+# under the other profile with `claude --resume <id>`: same id, same file, same context. Claude Code
+# lets two processes write one conversation (it splits), so a switch first checks nobody has it open.
+# The person signs in. This script never runs a sign-in, never prints a token or an e-mail address,
+# and never writes into the first profile's folder (Claude Code's own `claude auth status` may still
+# refresh its own files there, as any start of Claude does).
+#
+# A switch happens only on the person's yes: typing `to` or `here` is that yes; `pane` asks on a terminal
+# and otherwise needs --yes, which a manager passes only after the person said yes for that session.
+#
+# Profiles live in "$CLAUDE_SWITCH_HOME/profiles" (default ~/.config/claude-switch/profiles), one per line:
+#   label | profile folder | folders this account may work in, separated by ;   (* = any folder;
+#   empty = the same folders as the first profile)
+# The first line is the first profile, the source of the shared folders. Example:
+#   main   | ~/.claude        | ~/work
+#   second | ~/.claude-second | ~/work/personal-projects
+#
+# Before anything else, a switch runs the shared work check (the switch check every AI runs when work
+# moves between tools or accounts) when it is set up as "$CLAUDE_SWITCH_HOME/work-check": it prints the
+# work's picture, and its exit 7 (work held by another session) stops the switch.
+#
+# exit codes: 0 done, 2 usage, 3 profile set-up, 4 sign-in, 5 session not found, 6 folder not allowed
+# for that account, 7 session open somewhere or a switch is running, 8 settings differ, 9 pane not
+# ready, 10 relaunch not seen.
+set -u
+VERSION="0.1.0"
+# The limit ask, first and fast. Claude Code can end a hook's process group as soon as the failed turn is over
+# (it does under `claude -p`, a few milliseconds after the hook gets its input). So `offer` hands its input to a
+# copy of itself in its own process group (set -m) and returns at once; that copy writes the ask and shows it.
+# It always exits 0, even with no HOME.
+if [ "${1:-}" = "offer" ]; then
+  _sd="${CLAUDE_SWITCH_HOME:-${HOME:+$HOME/.config/claude-switch}}"
+  [ -n "$_sd" ] && [ -f "$_sd/profiles" ] || exit 0
+  set -m
+  "${BASH:-bash}" "$0" offer-now <&0 >/dev/null 2>&1 &
+  exit 0
+fi
+STATE_DIR="${CLAUDE_SWITCH_HOME:-${HOME:?HOME is not set}/.config/claude-switch}"
+PROFILES_FILE="$STATE_DIR/profiles"
+CLAUDE_BIN="${CLAUDE_SWITCH_CLAUDE_BIN:-claude}"
+HERDR_BIN="${CLAUDE_SWITCH_HERDR_BIN:-herdr}"
+SHARED_DIRS="projects file-history plans todos tasks skills agents commands hooks output-styles plugins"
+COPIED_FILES="settings.json keybindings.json CLAUDE.md"
+OVERRIDE_VARS="ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CODE_USE_BEDROCK CLAUDE_CODE_USE_VERTEX CLAUDE_CODE_USE_FOUNDRY"
+LOCK_HELD=""
+
+say() { printf '%s\n' "$*"; }
+die() {
+  local code="$1"; shift; printf 'claude-switch: %s\n' "$*" >&2; log_line "refused" "$code" "$*"
+  # A switch started with `here` runs in the background: show its refusal in herdr, or nobody sees it.
+  if [ -n "${CLAUDE_SWITCH_NOTIFY_PANE:-}" ] && [ "${CLAUDE_SWITCH_NOTIFY:-on}" != "none" ] && command -v "$HERDR_BIN" >/dev/null 2>&1; then
+    "$HERDR_BIN" notification show "Account switch stopped" --body "$* (exit $code)" --sound request >/dev/null 2>&1 || true
+  fi
+  exit "$code"
+}
+q() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+expand() { case "$1" in "~") printf '%s' "$HOME" ;; "~/"*) printf '%s/%s' "$HOME" "${1#\~/}" ;; *) printf '%s' "$1" ;; esac; }
+trim() { printf '%s' "$1" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+physical() { if [ -d "$1" ]; then (cd -P "$1" 2>/dev/null && pwd); else printf '%s' "$1"; fi; }
+short() { printf '%s' "$1" | cut -c1-8; }
+
+log_line() {
+  [ -d "$STATE_DIR" ] || return 0
+  printf '%s\t%s\t%s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1" "$(printf '%s ' "${@:2}" | tr '\n\t' '  ' | cut -c1-300)" >> "$STATE_DIR/switch.log" 2>/dev/null || true
+}
+
+# ---------- profiles ----------
+profile_lines() {
+  [ -f "$PROFILES_FILE" ] || die 3 "no profiles file at $PROFILES_FILE. Create it: one line per profile, 'label | profile folder | allowed folders'. Example and format: claude-switch help"
+  grep -v '^[[:space:]]*#' "$PROFILES_FILE" | grep -v '^[[:space:]]*$'
+}
+profile_field() { # label field-number
+  local line label
+  while IFS= read -r line; do
+    label=$(trim "$(printf '%s' "$line" | cut -d'|' -f1)")
+    if [ "$label" = "$1" ]; then trim "$(printf '%s' "$line" | cut -d'|' -f"$2")"; return 0; fi
+  done <<EOF
+$(profile_lines)
+EOF
+  return 1
+}
+main_label() { trim "$(profile_lines | head -1 | cut -d'|' -f1)"; }
+prof_dir() { local d; d=$(profile_field "$1" 2) || die 3 "unknown profile '$1' (see $PROFILES_FILE)"; [ -n "$d" ] || die 3 "profile '$1' has no folder"; expand "$d"; }
+prof_roots() { profile_field "$1" 3 || true; }
+labels() { profile_lines | cut -d'|' -f1 | while IFS= read -r l; do trim "$l"; echo; done; }
+is_default_dir() { [ "$(physical "$1")" = "$(physical "$HOME/.claude")" ]; }
+global_config() { if is_default_dir "$1"; then printf '%s' "$HOME/.claude.json"; else printf '%s/.claude.json' "$1"; fi; }
+
+# Run claude under a profile. The default folder runs with CLAUDE_CONFIG_DIR unset, the way it was signed in.
+claude_as() { local dir="$1"; shift; if is_default_dir "$dir"; then env -u CLAUDE_CONFIG_DIR "$CLAUDE_BIN" "$@"; else env CLAUDE_CONFIG_DIR="$dir" "$CLAUDE_BIN" "$@"; fi; }
+launch_line() { # dir cwd id -> one shell line for a pane
+  local dir="$1" cwd="$2" id="$3" envpart
+  # The pane's own shell may set a variable that overrides the sign-in: clear them in the line itself.
+  # The pane keeps the chosen profile afterwards: a later `claude` typed in that pane runs under it too.
+  if is_default_dir "$dir"; then envpart="unset CLAUDE_CONFIG_DIR $OVERRIDE_VARS"; else envpart="unset $OVERRIDE_VARS && export CLAUDE_CONFIG_DIR=$(q "$dir")"; fi
+  printf 'cd %s && %s && claude --resume %s' "$(q "$cwd")" "$envpart" "$id"
+}
+
+# ---------- checks ----------
+check_env_overrides() {
+  local v bad=""
+  for v in $OVERRIDE_VARS; do eval "[ -n \"\${$v:-}\" ]" && bad="$bad $v"; done
+  [ -z "$bad" ] || die 4 "this shell sets$bad, which overrides the profile's own sign-in. Open a shell without it and run the switch again."
+}
+
+auth_check() { # label -> prints one summary line; exit 4 when not usable
+  local dir out summary
+  dir=$(prof_dir "$1") || exit $?
+  [ -d "$dir" ] || die 3 "profile folder $dir does not exist. Run: claude-switch setup $1"
+  out=$(claude_as "$dir" auth status --json 2>/dev/null </dev/null)
+  summary=$(printf '%s' "$out" | python3 -I -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print("BAD could not read the sign-in status"); sys.exit(0)
+method = str(d.get("authMethod") or "none")
+provider = str(d.get("apiProvider") or "")
+org = ""
+for k in ("orgName", "organizationName", "organization"):
+    if isinstance(d.get(k), str) and d.get(k):
+        org = d[k]; break
+if not d.get("loggedIn"):
+    print("BAD not signed in"); sys.exit(0)
+if provider and provider != "firstParty":
+    print("BAD uses the provider %s, not a Claude subscription" % provider); sys.exit(0)
+if "key" in method.lower() or method.lower() in ("none", "token"):
+    print("BAD signs in with %s, not a Claude subscription" % method); sys.exit(0)
+print("OK signed in with %s%s|%s" % (method, (", organisation " + org) if org else "", d.get("projectsDirectory") or ""))
+')
+  case "$summary" in
+    OK*) printf '%s' "${summary#OK }" ;;
+    *) die 4 "profile '$1' cannot be used: ${summary#BAD }. Nothing changed. Sign in yourself, in your own terminal: CLAUDE_CONFIG_DIR=$(q "$dir") claude auth login --claudeai" ;;
+  esac
+}
+
+links_problem() { # label -> prints problems, one per line
+  local dir main d
+  dir=$(prof_dir "$1"); main=$(prof_dir "$(main_label)")
+  [ "$1" = "$(main_label)" ] && return 0
+  for d in $SHARED_DIRS; do
+    [ -d "$main/$d" ] || continue
+    if [ ! -L "$dir/$d" ]; then say "$d is not linked to the first profile"; continue; fi
+    [ "$(physical "$dir/$d")" = "$(physical "$main/$d")" ] || say "$d points somewhere else"
+  done
+}
+
+drift_problem() { # label -> prints differing files
+  local dir main f
+  dir=$(prof_dir "$1"); main=$(prof_dir "$(main_label)")
+  [ "$1" = "$(main_label)" ] && return 0
+  for f in $COPIED_FILES; do
+    [ -f "$main/$f" ] || continue
+    if [ ! -f "$dir/$f" ]; then say "$f is missing"; elif ! cmp -s "$main/$f" "$dir/$f"; then say "$f differs"; fi
+  done
+}
+
+require_ready() { # label
+  local p
+  p=$(links_problem "$1"); [ -z "$p" ] || die 3 "profile '$1' is not set up: $(printf '%s' "$p" | tr '\n' ';'). Run: claude-switch setup $1"
+  p=$(drift_problem "$1"); [ -z "$p" ] || die 8 "profile '$1' settings are not the first profile's ($(printf '%s' "$p" | tr '\n' ';')). The hooks and permission rules must be the same on both accounts. Run: claude-switch sync $1"
+}
+
+find_transcript() { # id -> path, exit 5 when none or several
+  local main hits n
+  case "$1" in *[!0-9a-fA-F-]*|"") die 5 "'$1' is not a session id" ;; esac
+  main=$(prof_dir "$(main_label)")
+  hits=$(ls "$main"/projects/*/"$1".jsonl 2>/dev/null)
+  n=$(printf '%s' "$hits" | grep -c . || true)
+  [ "$n" -eq 1 ] || { [ "$n" -eq 0 ] && die 5 "no conversation $1 in the shared folder $main/projects"; die 5 "conversation $1 is in $n project folders, so the switch cannot choose. Nothing changed. Ask for help before you resume it anywhere"; }
+  printf '%s' "$hits"
+}
+
+session_cwd() { # transcript -> the folder the session runs in
+  python3 -I - "$1" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8", errors="replace") as fh:
+    for line in fh:
+        if '"cwd"' not in line:
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        if isinstance(d.get("cwd"), str) and d["cwd"]:
+            print(d["cwd"]); break
+PY
+}
+
+roots_allow() ( # label cwd; a subshell, so set -f and IFS stay here
+  set -f
+  roots=$(prof_roots "$1")
+  [ -n "$roots" ] || roots=$(prof_roots "$(main_label)")
+  [ -n "$roots" ] || exit 1
+  cwdp=$(physical "$2")
+  IFS=';'
+  for r in $roots; do
+    r=$(trim "$r"); [ -n "$r" ] || continue
+    [ "$r" = "*" ] && exit 0
+    r=$(expand "$r"); r="${r%/}"; [ -n "$r" ] || r="/"
+    rp=$(physical "$r")
+    for c in "$2" "$cwdp"; do
+      case "$c" in "$r"|"$r"/*|"$rp"|"$rp"/*) exit 0 ;; esac
+    done
+  done
+  exit 1
+)
+
+holders() { # id -> lines "label pid status" or "process pid"
+  local id="$1" l dir f
+  for l in $(labels); do
+    dir=$(prof_dir "$l")
+    for f in "$dir"/sessions/*.json; do
+      [ -f "$f" ] || continue
+      python3 -I - "$f" "$id" "$l" <<'PY'
+import json, os, subprocess, sys
+f, want, label = sys.argv[1:4]
+try:
+    d = json.load(open(f, encoding="utf-8"))
+except Exception:
+    sys.exit(0)
+if d.get("sessionId") != want:
+    sys.exit(0)
+pid = d.get("pid")
+try:
+    os.kill(int(pid), 0)
+except Exception:
+    sys.exit(0)
+started = d.get("procStart")
+if started:
+    seen = set()
+    for tz in ("UTC", None):
+        env = dict(os.environ, LC_ALL="C")
+        if tz:
+            env["TZ"] = tz
+        try:
+            out = subprocess.run(["ps", "-o", "lstart=", "-p", str(pid)], capture_output=True, text=True, env=env).stdout
+        except Exception:
+            out = ""
+        seen.add(" ".join(out.split()))
+    if " ".join(str(started).split()) not in seen:
+        sys.exit(0)  # the process id was reused by another program
+print("%s %s %s" % (label, pid, d.get("status") or "open"))
+PY
+    done
+  done
+  ps -axo pid=,comm=,args= 2>/dev/null | while read -r pid comm args; do
+    [ "$(basename "$comm")" = "claude" ] || continue
+    case " $args " in *" $id "*|*"=$id "*) say "process $pid open" ;; esac
+  done
+}
+
+holders_text() { # holder lines -> "process 123 under 'main' (idle); process 456"
+  printf '%s\n' "$1" | awk 'NF == 0 { next }
+    { if (seen[$2]++) next
+      if ($1 == "process") s = "process " $2; else s = "process " $2 " under '"'"'" $1 "'"'"' (" $3 ")"
+      out = out (out == "" ? "" : "; ") s }
+    END { print (out == "" ? "no process" : out) }'
+}
+roots_text() { # label -> its allowed folders in words
+  local r; r=$(prof_roots "$1")
+  if [ -z "$r" ] && [ "$1" != "$(main_label)" ]; then r="the same as '$(main_label)': $(prof_roots "$(main_label)")"; fi
+  [ -n "$r" ] || r="none listed"
+  printf '%s' "$r"
+}
+ask_clear() { rm -f "$STATE_DIR/asks/$1.txt" 2>/dev/null || true; } # id: the ask is answered once the switch is done
+
+valid_id() { case "$1" in ""|*[!0-9a-fA-F-]*) return 1 ;; esac; return 0; }
+
+take_lock() { # id. The lock is one file, created with noclobber (atomic) and holding this process id.
+  local f other stale
+  valid_id "$1" || die 5 "'$1' is not a session id"
+  f="$STATE_DIR/locks/$1.pid"
+  mkdir -p "$STATE_DIR/locks" || die 3 "could not create $STATE_DIR/locks"
+  if ! ( set -C; printf '%s' "$$" > "$f" ) 2>/dev/null; then
+    other=$(cat "$f" 2>/dev/null || true)
+    [ -n "$other" ] || die 7 "another switch of this conversation is starting right now ($f). Wait a moment, then check: claude-switch status $1"
+    if kill -0 "$other" 2>/dev/null; then die 7 "another switch of this conversation is already running (process $other, lock $f). Wait for it to finish, then check: claude-switch status $1"; fi
+    stale="$f.stale.$$"
+    mv "$f" "$stale" 2>/dev/null || die 7 "could not take the switch lock $f"
+    if [ "$(cat "$stale" 2>/dev/null)" != "$other" ]; then mv "$stale" "$f" 2>/dev/null; die 7 "another switch of this conversation took the lock just now ($f)"; fi
+    rm -f "$stale"
+    ( set -C; printf '%s' "$$" > "$f" ) 2>/dev/null || die 7 "another switch of this conversation took the lock just now ($f)"
+  fi
+  LOCK_HELD="$f"
+  trap 'release_lock' EXIT
+  trap 'release_lock; die 130 "the switch was stopped by a signal; look at the pane"' INT TERM HUP
+}
+release_lock() { if [ -n "$LOCK_HELD" ] && [ "$(cat "$LOCK_HELD" 2>/dev/null)" = "$$" ]; then rm -f "$LOCK_HELD"; fi; LOCK_HELD=""; }
+
+work_check_cmd() { printf '%s' "${CLAUDE_SWITCH_WORK_CHECK:-$STATE_DIR/work-check}"; }
+
+# The shared switch check, owned by the work ledger: it prints the work's picture (ledger state, last
+# facts, git, open asks, who holds the checkout). Exit 0 or 5 (no ticket here) lets the switch go on,
+# 7 (held by another session) stops it, anything else stops it as a failed check.
+work_check() { # id cwd label
+  local wc out rc
+  wc=$(work_check_cmd)
+  if [ ! -x "$wc" ]; then say "work check: not set up ($wc), so the shared switch check did not run"; return 0; fi
+  out=$("$wc" --cwd "$2" --session "$1" --client claude --reason account-switch --to "$3" 2>&1 </dev/null); rc=$?
+  say "--- work check ---"; printf '%s\n' "$out" | tail -40; say "--- end of work check ---"
+  case "$rc" in
+    0|5) return 0 ;;
+    7) die 7 "nothing changed: the work check says another session holds this work (see the picture above). Finish or close that session first, then run the same command again" ;;
+    *) die 3 "the work check failed (exit $rc); nothing changed. Run it by hand to see why: $wc --cwd $(q "$2") --session $1" ;;
+  esac
+}
+
+preflight() { # label id [skip-open] -> sets P_DIR P_CWD P_AUTH
+  local label="$1" id="$2" h t
+  t=$(find_transcript "$id") || exit $?
+  P_CWD=$(session_cwd "$t")
+  [ -n "$P_CWD" ] || die 5 "could not read the folder of conversation $id. Nothing changed. Ask for help before you resume it anywhere"
+  [ -d "$P_CWD" ] || die 5 "the folder of conversation $id no longer exists: $P_CWD. Nothing changed. Create that folder again, or leave the conversation where it is"
+  work_check "$id" "$P_CWD" "$label"
+  check_env_overrides
+  P_DIR=$(prof_dir "$label") || exit $?
+  require_ready "$label"
+  P_AUTH=$(auth_check "$label") || exit $?
+  case "$P_AUTH" in *"|"?*)
+    [ "$(physical "${P_AUTH##*|}")" = "$(physical "$(prof_dir "$(main_label)")/projects")" ] || die 3 "profile '$label' reads sessions from ${P_AUTH##*|}, not from the first profile's folder. Run: claude-switch setup $label" ;;
+  esac
+  P_AUTH="${P_AUTH%%|*}"
+  P_AUTH="${P_AUTH%%, organisation *}"   # the organisation stays in `status`, never in logs or conversations
+  roots_allow "$label" "$P_CWD" || die 6 "nothing changed: the account '$label' may not work in $P_CWD. Allowed folders: $(roots_text "$label"). To allow it, add the folder to the '$label' line in $PROFILES_FILE, or stay on the current account."
+  if [ "${3:-}" != "skip-open" ]; then
+    h=$(holders "$id")
+    [ -z "$h" ] || die 7 "nothing changed: conversation $id is still open in $(holders_text "$h"). Type /exit there, then run the same command again."
+  fi
+}
+
+# ---------- commands ----------
+cmd_setup() {
+  local label="${1:-}" main dir d f n missing
+  [ -n "$label" ] || die 2 "usage: claude-switch setup <label>"
+  need_label "$label"
+  main=$(prof_dir "$(main_label)") || exit $?
+  [ "$label" != "$(main_label)" ] || die 3 "'$label' is the first profile; set up the second one"
+  dir=$(prof_dir "$label") || exit $?
+  [ -d "$main" ] || die 3 "the first profile folder $main does not exist"
+  [ "$(physical "$dir")" != "$(physical "$main")" ] || die 3 "both profiles use the same folder"
+  mkdir -p "$dir" && chmod 700 "$dir" || die 3 "could not create $dir"
+  for d in $SHARED_DIRS; do
+    [ -d "$main/$d" ] || continue
+    if [ -L "$dir/$d" ]; then
+      [ "$(physical "$dir/$d")" = "$(physical "$main/$d")" ] || die 3 "$dir/$d links somewhere else; move it away first"
+    elif [ -d "$dir/$d" ]; then
+      n=$(ls -A "$dir/$d" | wc -l | tr -d ' ')
+      [ "$n" -eq 0 ] || die 3 "$dir/$d already holds $n entries of its own. Move them into $main/$d (or away) first, so nothing is lost"
+      rmdir "$dir/$d" && ln -s "$main/$d" "$dir/$d" || die 3 "could not link $dir/$d"
+    elif [ -e "$dir/$d" ]; then
+      die 3 "$dir/$d is a file; move it away first"
+    else
+      ln -s "$main/$d" "$dir/$d" || die 3 "could not link $dir/$d"
+    fi
+  done
+  for f in $COPIED_FILES; do
+    [ -f "$main/$f" ] || continue
+    [ -f "$dir/$f" ] || cp -p "$main/$f" "$dir/$f" || die 3 "could not copy $f into $dir"
+  done
+  say "Profile '$label' at $dir now shares the conversations, project memory and user skills of the first profile."
+  f=$(drift_problem "$label"); [ -z "$f" ] || say "Settings differ from the first profile ($(printf '%s' "$f" | tr '\n' ';')). Run: claude-switch sync $label"
+  missing=$(python3 -I - "$(global_config "$main")" "$(global_config "$dir")" <<'PY'
+import json, sys
+def names(p):
+    try:
+        return set((json.load(open(p, encoding="utf-8")).get("mcpServers") or {}).keys())
+    except Exception:
+        return set()
+print(" ".join(sorted(names(sys.argv[1]) - names(sys.argv[2]))))
+PY
+)
+  [ -z "$missing" ] || say "User-level MCP servers the first profile has and this one does not: $missing. Add the ones this account needs with 'claude mcp add' under CLAUDE_CONFIG_DIR=$(q "$dir"); their keys are not copied."
+  say "Next, in your own terminal (the sign-in is yours):"
+  say "  CLAUDE_CONFIG_DIR=$(q "$dir") claude auth login --claudeai"
+  say "  CLAUDE_CONFIG_DIR=$(q "$dir") claude auth status --text"
+  log_line "setup" "$label"
+}
+
+cmd_sync() {
+  local label="${1:-}" main dir f keep
+  [ -n "$label" ] || die 2 "usage: claude-switch sync <label>"
+  need_label "$label"
+  [ "$label" != "$(main_label)" ] || die 3 "the first profile is the source; sync the second one"
+  main=$(prof_dir "$(main_label)") || exit $?; dir=$(prof_dir "$label") || exit $?
+  [ -d "$dir" ] || die 3 "profile folder $dir does not exist. Run: claude-switch setup $label"
+  keep="$dir/claude-switch-backups/$(date '+%Y%m%d-%H%M%S')"
+  for f in $COPIED_FILES; do
+    [ -f "$main/$f" ] || continue
+    if [ -f "$dir/$f" ] && cmp -s "$main/$f" "$dir/$f"; then continue; fi
+    if [ -f "$dir/$f" ]; then mkdir -p "$keep" && cp -p "$dir/$f" "$keep/$f" || die 3 "could not keep a copy of $dir/$f; nothing copied"; fi
+    cp -p "$main/$f" "$dir/$f" || die 3 "could not copy $f into $dir"; say "copied $f"
+  done
+  [ -d "$keep" ] && say "previous copies kept in $keep"
+  log_line "sync" "$label"
+}
+
+cmd_status() {
+  local id="${1:-}" l dir a p n t h
+  for l in $(labels); do
+    dir=$(prof_dir "$l")
+    a=$( (auth_check "$l") 2>&1 ) && a="${a%%|*}" || a="not usable: ${a#claude-switch: }"
+    p=$(links_problem "$l"; drift_problem "$l")
+    n=$(ls "$dir"/sessions/*.json 2>/dev/null | wc -l | tr -d ' ')
+    say "$l  $dir"
+    say "   sign-in: $a"
+    say "   set-up:  ${p:-ok}" | tr '\n' ' '; say ""
+    say "   Claude processes open under this profile: $n"
+  done
+  if [ -x "$(work_check_cmd)" ]; then say "work check: $(work_check_cmd)"; else say "work check: not set up ($(work_check_cmd))"; fi
+  for a in "$STATE_DIR"/asks/*.txt; do
+    [ -f "$a" ] || continue
+    say "ask waiting: $(sed -n 's/^time: //p' "$a"), conversation $(basename "$a" .txt | cut -c1-8), from '$(sed -n 's/^from: //p' "$a")' to '$(sed -n 's/^to: //p' "$a")': $(sed -n 's/^type: //p' "$a")"
+  done
+  if [ -n "$id" ]; then
+    t=$( (find_transcript "$id") 2>&1 ) || { say "conversation $id: ${t#claude-switch: }"; return 5; }
+    say "conversation $id"
+    say "   file:   $t"
+    say "   folder: $(session_cwd "$t")"
+    h=$(holders "$id"); if [ -n "$h" ]; then say "   open in: $(holders_text "$h")"; else say "   open in: nowhere"; fi
+  fi
+}
+
+pick_recent() { # cwd -> newest closed conversation of this folder (asks first)
+  local main cand id cwd n=0
+  main=$(prof_dir "$(main_label)")
+  while IFS= read -r cand; do
+    [ -n "$cand" ] || continue
+    cwd=$(session_cwd "$cand"); [ "$cwd" = "$1" ] || continue
+    id=$(basename "$cand" .jsonl)
+    [ -z "$(holders "$id")" ] || continue
+    printf '%s' "$id"; return 0
+  done <<EOF
+$(ls -t "$main"/projects/*/*.jsonl 2>/dev/null | head -60)
+EOF
+  return 1
+}
+
+cmd_to() {
+  local label="${1:-}" id="${2:-}" dry="${DRY_RUN:-}" ans
+  [ -n "$label" ] || die 2 "usage: claude-switch to <label> [<session-id>]"
+  need_label "$label"
+  if [ -z "$id" ] && [ -n "${HERDR_PANE_ID:-}" ] && command -v "$HERDR_BIN" >/dev/null 2>&1; then
+    id=$(pane_field "$HERDR_PANE_ID" session)
+  fi
+  if [ -z "$id" ]; then
+    id=$(pick_recent "$PWD") || die 5 "no closed conversation found for $PWD; give the id that Claude printed at /exit"
+    [ -t 0 ] || die 5 "no id given; the newest closed conversation here is $id. Run again with that id to confirm."
+    printf 'Resume conversation %s (the newest closed one in this folder) under %s? [y/N] ' "$id" "$label"
+    read -r ans; case "$ans" in y|Y|yes) ;; *) die 2 "stopped, nothing changed" ;; esac
+  fi
+  take_lock "$id"
+  preflight "$label" "$id"
+  say "Resuming conversation $(short "$id") under '$label' ($P_AUTH) in $P_CWD"
+  log_line "to" "$label" "$(short "$id")"
+  if [ -n "$dry" ]; then say "would run: $(launch_line "$P_DIR" "$P_CWD" "$id")"; return 0; fi
+  cd "$P_CWD" || die 5 "cannot enter $P_CWD"
+  ask_clear "$id"
+  release_lock; trap - EXIT INT TERM
+  if is_default_dir "$P_DIR"; then exec env -u CLAUDE_CONFIG_DIR "$CLAUDE_BIN" --resume "$id"; fi
+  exec env CLAUDE_CONFIG_DIR="$P_DIR" "$CLAUDE_BIN" --resume "$id"
+}
+
+pane_field() { # pane field(session|agent|status|cwd)
+  "$HERDR_BIN" pane get "$1" 2>/dev/null | python3 -I -c '
+import json, sys
+try:
+    p = json.load(sys.stdin)["result"]["pane"]
+except Exception:
+    sys.exit(0)
+s = p.get("agent_session") or {}
+f = sys.argv[1]
+if f == "session":
+    print(s.get("value") or "" if (s.get("agent") == "claude") else "")
+elif f == "agent":
+    print(p.get("agent") or "")
+elif f == "status":
+    print(p.get("agent_status") or "")
+elif f == "cwd":
+    print(p.get("cwd") or "")
+' "$2"
+}
+
+pids_alive() { local p; for p in $1; do kill -0 "$p" 2>/dev/null && return 0; done; return 1; }
+pane_ready() { # pane id wait-seconds: the pane is idle, shows no question and no unsent text, and still runs id
+  local pane="$1" id="$2" wait="$3" i=0 st screen
+  while :; do
+    st=$(registry_status "$id"); [ -n "$st" ] || st=$(pane_field "$pane" status)
+    case "$st" in idle|done|"") break ;; esac
+    [ "$i" -lt "$wait" ] || die 9 "pane $pane is $st; switch when it is idle (or pass --wait-idle <seconds>)"
+    sleep 2; i=$((i + 2))
+  done
+  [ "$(pane_field "$pane" session)" = "$id" ] || die 9 "pane $pane no longer runs conversation $(short "$id"); nothing changed"
+  screen=$("$HERDR_BIN" pane read "$pane" --lines 20 2>/dev/null || true)
+  printf '%s' "$screen" | grep -q "Enter to select\|Esc to cancel" && die 9 "pane $pane shows an open question; answer it first. Nothing changed"
+  printf '%s' "$screen" | grep -qE "^❯[ ]+[^ ]" && die 9 "pane $pane has unsent text in its prompt; send or clear it first. Nothing changed"
+  return 0
+}
+registry_status() { # id -> idle|busy|"" from the first live holder
+  holders "$1" | awk '$1 != "process" {print $3; exit}'
+}
+
+cmd_pane() {
+  local pane="" label="" wait=0 expect="" yes="" dry="${DRY_RUN:-}" id i h line target_dir ans pids
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --wait-idle) [ $# -ge 2 ] || die 2 "--wait-idle needs a number of seconds"; wait="$2"; shift 2 ;;
+      --expect) [ $# -ge 2 ] || die 2 "--expect needs a conversation id"; expect="$2"; shift 2 ;;
+      --yes) yes=1; shift ;;
+      *) if [ -z "$pane" ]; then pane="$1"; elif [ -z "$label" ]; then label="$1"; else die 2 "too many arguments"; fi; shift ;;
+    esac
+  done
+  [ -n "$pane" ] && [ -n "$label" ] || die 2 "usage: claude-switch pane <pane-id> <label> [--wait-idle <seconds>] [--expect <session-id>]"
+  need_label "$label"
+  case "$wait" in ""|*[!0-9]*) die 2 "--wait-idle takes a number of seconds" ;; esac
+  command -v "$HERDR_BIN" >/dev/null 2>&1 || die 9 "herdr is not installed"
+  [ "$(pane_field "$pane" agent)" = "claude" ] || die 9 "pane $pane does not run Claude"
+  id=$(pane_field "$pane" session)
+  [ -n "$id" ] || die 9 "pane $pane has no recorded Claude conversation id"
+  valid_id "$id" || die 9 "pane $pane reports '$id', which is not a conversation id"
+  [ -z "$expect" ] || [ "$expect" = "$id" ] || die 9 "pane $pane runs conversation $(short "$id"), not $(short "$expect")"
+  take_lock "$id"
+  preflight "$label" "$id" skip-open
+  target_dir="$P_DIR"
+  h=$(holders "$id" | awk '$1 != "process"')
+  case "$(printf '%s\n' "$h" | grep -c . || true)" in
+    1) ;;
+    0) die 9 "nothing changed: conversation $id is not in any profile's list of open sessions, so the switch cannot see it close. Is it really running in pane $pane? Check: claude-switch status $id" ;;
+    *) die 7 "nothing changed: conversation $id is open more than once, in $(holders_text "$h"). Type /exit in all but one, then run the same command again" ;;
+  esac
+  [ "$(printf '%s' "$h" | awk '{print $1; exit}')" != "$label" ] || die 2 "nothing changed: conversation $id already runs under '$label'"
+  pids=$(holders "$id" | awk '{print $2}' | sort -u | tr '\n' ' ')
+  pane_ready "$pane" "$id" "$wait"
+  line=$(launch_line "$target_dir" "$P_CWD" "$id")
+  if [ -n "$dry" ]; then say "would send /exit to pane $pane, then run: $line"; return 0; fi
+  if [ -z "$yes" ]; then
+    [ -t 0 ] || die 2 "switching pane $pane needs your yes. Run this in a terminal and answer y, or (manager only) pass --yes after the owner said yes for this session. Nothing changed"
+    printf "Switch pane %s (conversation %s) to '%s'? This closes the session in that pane with /exit and opens the same conversation again under '%s'. [y/N] " "$pane" "$(short "$id")" "$label" "$label"
+    read -r ans; case "$ans" in y|Y|yes) ;; *) die 2 "stopped, nothing changed" ;; esac
+    pane_ready "$pane" "$id" 0   # look again: the answer may have taken a while
+  fi
+  log_line "pane-exit" "$pane" "$label" "$(short "$id")"
+  "$HERDR_BIN" pane send-text "$pane" '/exit' >/dev/null && sleep 1 && "$HERDR_BIN" pane send-keys "$pane" Enter >/dev/null
+  i=0
+  while [ -n "$(holders "$id")" ] || pids_alive "$pids"; do
+    [ "$i" -lt 30 ] || die 7 "conversation $id did not close within 30 s after /exit (open in: $(holders_text "$(holders "$id")"); old processes: $pids). /exit was typed in the pane; nothing was relaunched. Look at the pane"
+    sleep 1; i=$((i + 1))
+  done
+  i=0   # herdr runs a command only at a shell prompt: give the pane a moment to get there
+  while [ "$(pane_field "$pane" agent)" = "claude" ] && [ "$i" -lt 10 ]; do sleep 1; i=$((i + 1)); done
+  i=0
+  until "$HERDR_BIN" pane run "$pane" "$line" >/dev/null 2>&1; do
+    [ "$i" -lt 5 ] || die 10 "herdr could not run the relaunch in pane $pane; the session there is closed. Run this in that pane by hand: $line"
+    sleep 2; i=$((i + 1))
+  done
+  i=0
+  while :; do
+    h=$(holders "$id" | awk -v l="$label" '$1 == l')
+    if [ -n "$h" ]; then
+      ask_clear "$id"
+      say "Switched: pane $pane runs conversation $(short "$id") again, now under '$label' ($P_AUTH). Check /status in the pane before giving it work."
+      log_line "pane-done" "$pane" "$label" "$(short "$id")"
+      return 0
+    fi
+    [ "$i" -lt 45 ] || die 10 "the relaunch in pane $pane was sent but conversation $id did not open under '$label' within 45 s; look at the pane"
+    sleep 1; i=$((i + 1))
+  done
+}
+
+cmd_here() {
+  local label="" id="${CLAUDE_CODE_SESSION_ID:-}" logf a dry=""
+  for a in "$@"; do case "$a" in --dry-run) dry=1 ;; *) [ -z "$label" ] && label="$a" || die 2 "too many arguments" ;; esac; done
+  [ -n "$label" ] || die 2 "usage: claude-switch here <label>   (inside a session: ! claude-switch here <label>)"
+  need_label "$label"
+  [ -n "$id" ] || die 5 "run this inside a Claude session, as: ! claude-switch here $label"
+  if [ -n "${CLAUDE_CONFIG_DIR:-}" ] && [ "$(physical "$CLAUDE_CONFIG_DIR")" = "$(physical "$(prof_dir "$label")")" ] ||
+     { [ -z "${CLAUDE_CONFIG_DIR:-}" ] && is_default_dir "$(prof_dir "$label")"; }; then
+    die 2 "nothing changed: this session already runs under '$label'"
+  fi
+  if [ -z "${HERDR_PANE_ID:-}" ] || ! command -v "$HERDR_BIN" >/dev/null 2>&1; then
+    say "This terminal is not a herdr pane, so the session cannot restart itself here."
+    say "Type /exit, then run:  claude-switch to $label $id"
+    return 0
+  fi
+  preflight "$label" "$id" skip-open
+  if [ -n "$dry" ]; then say "would close this session with /exit and open it again here under '$label' ($P_AUTH): $(launch_line "$P_DIR" "$P_CWD" "$id")"; return 0; fi
+  mkdir -p "$STATE_DIR/logs"; logf="$STATE_DIR/logs/$(short "$id")-$(date '+%Y%m%d-%H%M%S').log"
+  set -m   # its own process group, like `offer`: it must outlive this command
+  CLAUDE_SWITCH_NOTIFY_PANE="$HERDR_PANE_ID" nohup bash "$0" pane "$HERDR_PANE_ID" "$label" --yes --wait-idle 120 --expect "$id" > "$logf" 2>&1 < /dev/null &
+  say "Switching this pane to '$label' ($P_AUTH) now. Do not type until the session reopens here with the same conversation (a few seconds). A refusal shows as a herdr notification. Log: $logf"
+}
+
+# Called by Claude Code's StopFailure hook when a turn fails on a limit. It never switches: it asks.
+# It writes the ask to $STATE_DIR/asks/<id>.txt (label, folder, the line to type; no account data),
+# shows it in herdr when the session runs in a pane (else as a local macOS notification), and prints it (to /dev/null when it runs detached, as
+# `offer` starts it). Always exits 0.
+cmd_offer() {
+  local input sid cwd err cur="" l d other="" msg line what nonfirst
+  input=$(cat 2>/dev/null || true)
+  sid=$(printf '%s' "$input" | python3 -I -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: d={}
+print(d.get("session_id") or "")' 2>/dev/null)
+  cwd=$(printf '%s' "$input" | python3 -I -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: d={}
+print(" ".join(str(d.get("cwd") or "").split("\n")).replace("\r", " "))' 2>/dev/null)
+  err=$(printf '%s' "$input" | python3 -I -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: d={}
+print(" ".join(str(d.get("error") or "").split()))' 2>/dev/null)
+  [ -n "$sid" ] || sid="${CLAUDE_CODE_SESSION_ID:-}"
+  case "$sid" in ""|*[!0-9a-fA-F-]*) exit 0 ;; esac
+  for l in $(labels); do
+    d=$(prof_dir "$l") || continue
+    if [ -n "${CLAUDE_CONFIG_DIR:-}" ]; then [ "$(physical "$CLAUDE_CONFIG_DIR")" = "$(physical "$d")" ] && cur="$l"
+    else is_default_dir "$d" && cur="$l"; fi
+  done
+  for l in $(labels) $(labels); do
+    if [ -z "$other" ] && [ "$l" != "$cur" ] && [ -n "$cur" ]; then other="$l"; fi
+  done
+  [ -n "$other" ] || exit 0
+  case "$err" in rate_limit|"") what="Usage limit reached" ;; *) what="This turn stopped ($err)" ;; esac
+  if [ "$cur" = "$(main_label)" ]; then nonfirst="$other"; else nonfirst="$cur"; fi
+  if [ -n "${HERDR_PANE_ID:-}" ]; then
+    line="! claude-switch here $other"
+    msg="$what under '${cur:-?}'. Nothing has changed yet. To go on with this same conversation under '$other', type this here: $line"
+  else
+    line="/exit, then: claude-switch to $other $sid"
+    msg="$what under '${cur:-?}'. Nothing has changed yet. To go on under '$other': 1. type /exit  2. run: claude-switch to $other $sid"
+  fi
+  mkdir -p "$STATE_DIR/asks"
+  printf 'time: %s\nconversation: %s\nfolder: %s\nfrom: %s\nto: %s\npane: %s\nstatus: waiting for your yes; nothing switched\ntype: %s\nif it refuses with exit 8: claude-switch sync %s, then type the line again\n' \
+    "$(date '+%Y-%m-%d %H:%M')" "$sid" "$cwd" "$cur" "$other" "${HERDR_PANE_ID:-none}" "$line" "$nonfirst" > "$STATE_DIR/asks/$sid.txt"
+  if [ "${CLAUDE_SWITCH_NOTIFY:-on}" != "none" ]; then
+    if [ -n "${HERDR_PANE_ID:-}" ] && command -v "$HERDR_BIN" >/dev/null 2>&1; then
+      "$HERDR_BIN" notification show "Limit reached: switch account?" --body "$msg" --sound request >/dev/null 2>&1 || true
+    elif command -v osascript >/dev/null 2>&1; then
+      # Outside herdr: a local macOS notification (no network). The text goes in as an argument, never as script.
+      osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title (item 2 of argv)' -e 'end run' \
+        "$msg" "Limit reached: switch account?" >/dev/null 2>&1 || true
+    fi
+  fi
+  log_line "offer" "$cur" "$other" "$(short "$sid")"
+  printf '%s\n' "$msg" >&2
+  exit 0
+}
+
+validate_profiles() {
+  local line label dir seen=" " n=0
+  [ -f "$PROFILES_FILE" ] || die 3 "no profiles file at $PROFILES_FILE. Create it: one line per profile, 'label | profile folder | allowed folders'; the first line is your current profile. Example and format: claude-switch help"
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    label=$(trim "$(printf '%s' "$line" | cut -d'|' -f1)"); dir=$(trim "$(printf '%s' "$line" | cut -d'|' -f2)")
+    case "$label" in ""|*[!A-Za-z0-9_-]*) die 3 "profile label '$label' must be letters, digits, - or _ ($PROFILES_FILE)" ;; esac
+    [ -n "$dir" ] || die 3 "profile '$label' has no folder ($PROFILES_FILE)"
+    case "$seen" in *" $label "*) die 3 "profile '$label' is listed twice ($PROFILES_FILE)" ;; esac
+    seen="$seen$label "; n=$((n + 1))
+  done <<EOF
+$(grep -v '^[[:space:]]*#' "$PROFILES_FILE" | grep -v '^[[:space:]]*$')
+EOF
+  [ "$n" -ge 1 ] || die 3 "$PROFILES_FILE lists no profile"
+}
+need_label() { profile_field "$1" 1 >/dev/null || die 3 "unknown profile '$1' (known: $(labels | tr '\n' ' '))"; }
+
+case "${1:-}" in
+  setup|sync|status|to|pane|here) validate_profiles ;;
+  offer-now) [ -f "$PROFILES_FILE" ] || exit 0 ;;
+esac
+case "${1:-}" in
+  setup) shift; cmd_setup "$@" ;;
+  sync) shift; cmd_sync "$@" ;;
+  status) shift; cmd_status "$@" ;;
+  to) shift; args=(); for a in "$@"; do case "$a" in --dry-run) DRY_RUN=1 ;; --yes) ;; *) args+=("$a") ;; esac; done; cmd_to "${args[@]+"${args[@]}"}" ;;
+  pane) shift; args=(); for a in "$@"; do [ "$a" = "--dry-run" ] && DRY_RUN=1 || args+=("$a"); done; cmd_pane "${args[@]+"${args[@]}"}" ;;
+  here) shift; cmd_here "$@" ;;
+  offer-now) shift; cmd_offer ;;
+  --version|version) say "claude-switch $VERSION" ;;
+  -h|--help|help|"") awk 'NR == 1 { next } /^set -u/ { exit } { sub(/^# ?/, ""); print }' "$0" ;;
+  *) die 2 "unknown command '$1' (try: claude-switch help)" ;;
+esac

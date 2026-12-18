@@ -8,7 +8,7 @@
 // The block is data. Nothing in it is ever run or followed; comments are only shown back to the person.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { loadForm, visibleIds } from './setup-lib.mjs';
+import { loadForm, looksLikeSecret, setupSteps, visibleIds } from './setup-lib.mjs';
 
 const HEADER = /^Setup answers\s*[·|-]\s*([a-z][a-z0-9-]*) v(\d+)\s*[·|-]\s*choices ([0-9a-f]{12})\s*$/;
 const MADE = /^Made (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\b/;
@@ -33,6 +33,10 @@ function readText(raw, problems, where) {
   try {
     const text = JSON.parse(raw);
     if (typeof text !== 'string') throw new Error('not text');
+    if (looksLikeSecret(text)) {
+      problems.push({ level: 'stop', where, problem: 'Possible credential omitted. Remove passwords, keys and tokens before copying again.' });
+      return null;
+    }
     return text;
   } catch {
     problems.push({ level: 'stop', where, problem: 'text could not be read; ask the person to copy the answers again' });
@@ -86,7 +90,7 @@ export function check(form, input) {
     const codes = head === 'none' ? [] : head.split(/\s*,\s*/);
     const known = item.options.map((entry) => entry.code);
     const unknown = codes.filter((code) => !known.includes(code));
-    if (unknown.length) { problems.push({ level: 'stop', where, problem: `${item.id}: unknown option ${unknown.join(', ')}` }); continue; }
+    if (unknown.length) { problems.push({ level: 'stop', where, problem: `${item.id}: unknown option` }); continue; }
     if (item.kind === 'choice' && codes.length !== 1) { problems.push({ level: 'stop', where, problem: `${item.id}: pick exactly one option` }); continue; }
     codesById[item.id] = codes;
   }
@@ -130,14 +134,34 @@ export function check(form, input) {
   return result;
 }
 
-function chat(form) {
-  const out = [`Setup questions (${form.form} v${form.version}, choices ${form.fingerprint}).`, 'Reply with the item and your pick, for example "S1 new", or say "all recommended". Skip any item you like.', ''];
-  for (const section of form.sections) {
-    const condition = section.showIf ? ` (only if ${Object.entries(section.showIf).map(([id, codes]) => `${id} is ${codes.join(' or ')}`).join(', ')})` : '';
-    out.push(`${section.title}${condition}`);
-    for (const id of section.items) {
+function chatPicks(form, raw) {
+  let picks;
+  try { picks = JSON.parse(raw); } catch { usage('--picks needs a JSON object of choice codes'); }
+  if (!picks || typeof picks !== 'object' || Array.isArray(picks)) usage('--picks needs a JSON object of choice codes');
+  for (const [id, codes] of Object.entries(picks)) {
+    const item = form.byId[id];
+    if (!item?.options || !Array.isArray(codes) || (item.kind === 'choice' && codes.length !== 1)
+        || new Set(codes).size !== codes.length || codes.some((code) => !item.options.some((entry) => entry.code === code))) {
+      usage('a choice in --picks is invalid');
+    }
+  }
+  return picks;
+}
+
+function chat(form, rawPicks, stepId) {
+  const resolved = rawPicks !== undefined || stepId !== undefined;
+  const eligible = resolved ? visibleIds(form, chatPicks(form, rawPicks ?? '{}')) : form.items.map((item) => item.id);
+  const groups = form.steps ? setupSteps(form.steps, eligible) : form.sections;
+  if (stepId && !groups.some((group) => group.id === stepId)) usage('that step is unavailable with these choices');
+  const out = [`Setup questions (${form.form} v${form.version}, choices ${form.fingerprint}).`, 'Reply with the item and your pick, for example "S1 new". You can ask to fill safe recommendations or skip any question.', ''];
+  for (const [index, group] of groups.entries()) {
+    if (stepId && group.id !== stepId) continue;
+    out.push(`Step ${index + 1} of ${groups.length} · ${group.title} [${group.id}]`);
+    for (const id of group.items) {
       const item = form.byId[id];
-      const only = item.showIf ? ` (only if ${Object.entries(item.showIf).map(([key, codes]) => `${key} is ${codes.join(' or ')}`).join(', ')})` : '';
+      const section = form.sections.find((entry) => entry.items.includes(id));
+      const conditions = [section.showIf, item.showIf].flatMap((rule) => Object.entries(rule ?? {}));
+      const only = !resolved && conditions.length ? ` (only if ${conditions.map(([key, codes]) => `${key} is ${codes.join(' or ')}`).join(', ')})` : '';
       out.push(`${id}. ${item.title}${only}`);
       out.push(`   ${item.why}`);
       if (item.kind === 'text') {
@@ -151,6 +175,9 @@ function chat(form) {
         out.push(item.rec === null ? '   No recommendation: only you know this one.' : `   Why recommended: ${item.recWhy}`);
       }
       if (item.example) out.push(`   Example: ${item.example}`);
+      out.push(`   What happens: ${item.does}`);
+      if (item.followUp) out.push(`   Optional follow-up: ${item.followUp.question} Example: ${item.followUp.example}`);
+      if (form.explicit?.includes(id)) out.push('   Choose explicitly if you want to answer this.');
     }
     out.push('');
   }
@@ -164,7 +191,7 @@ if (command === 'check' || command === 'chat') {
   if (!formFile) usage('--form is required');
   const form = loadForm(formFile);
   if (command === 'chat') {
-    console.log(chat(form));
+    console.log(chat(form, option(args, '--picks'), option(args, '--step')));
   } else {
     const file = option(args, '--file');
     const input = readFileSync(file ?? 0, 'utf8');

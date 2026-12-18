@@ -35,6 +35,18 @@ export function loadForm(file) {
     }
   }
   const resolved = order.map((id) => validateItem(id, items[id]));
+  if (own.steps) {
+    const ids = own.steps.flatMap((step) => step.items);
+    if (own.steps.length > 7 || ids.length !== order.length || new Set(ids).size !== ids.length
+        || ids.some((id) => !order.includes(id))) fail('setup steps must cover every question once');
+    const keys = own.steps.map((step) => step.id);
+    if (new Set(keys).size !== keys.length || keys.some((key) => !CODE.test(key))) fail('invalid or duplicate setup step');
+    for (const step of own.steps) {
+      if (!step.borrow) continue;
+      const source = own.steps.find((entry) => entry.id === step.borrow.from);
+      if (!source || source === step || step.borrow.items.some((id) => !source.items.includes(id))) fail('invalid setup step reflow');
+    }
+  }
   return { ...own, items: resolved, byId: Object.fromEntries(resolved.map((item) => [item.id, item])), fingerprint: fingerprint(own, resolved) };
 }
 
@@ -90,4 +102,42 @@ export function visibleIds(form, codesById) {
     for (const id of section.items) if (holds(form.byId[id].showIf)) ids.push(id);
   }
   return ids;
+}
+
+// Presentation only. The canonical sections still determine eligibility and export order.
+// The generator embeds this same function in the offline page.
+export function setupSteps(groups, eligible) {
+  const steps = groups.map((group) => ({ ...group, items: group.items.filter((id) => eligible.includes(id)) }));
+  for (const step of steps) {
+    if (!step.borrow || step.items.length >= 3) continue;
+    const source = steps.find((entry) => entry.id === step.borrow.from);
+    const move = step.borrow.items.filter((id) => source.items.includes(id));
+    step.items.push(...move);
+    source.items = source.items.filter((id) => !move.includes(id));
+  }
+  return steps.filter((step) => step.items.length);
+}
+
+// Keep this heuristic self-contained so the generator and the v1 checker run the same check.
+export function looksLikeSecret(text) {
+  const knownShapes = [
+    /-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----/i,
+    /\b(?:gh[pousr]_[A-Za-z0-9]{24,}|github_pat_[A-Za-z0-9_]{24,}|glpat-[A-Za-z0-9_-]{16,})\b/,
+    /\b(?:sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}|xox[baprs]-[A-Za-z0-9-]{15,}|AIza[A-Za-z0-9_-]{35})\b/,
+    /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/,
+    /\beyJ[A-Za-z0-9_-]{7,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/,
+    /\bbearer[ \t]+[A-Za-z0-9._~+\/=-]{12,}/i,
+    /\b[a-z][a-z0-9+.-]*:\/\/[^\s/:@]{1,120}:[^\s/@]{3,120}@[\w.-]+/i,
+  ];
+  if (knownShapes.some((pattern) => pattern.test(text))) return true;
+
+  const assignment = /\b(?:[a-z][a-z0-9]{0,20}[_.-]){0,3}(?:password|passwd|passphrase|api[ _-]?(?:key|token|secret)|(?:access|refresh|auth)[ _-]?token|(?:client|webhook|signing)[ _-]?(?:secret|key)|secret[ _-]?access[ _-]?key|token|secret)[ \t]*([=:])[ \t]*(?:"([^"\r\n]{6,})"|'([^'\r\n]{6,})'|([^\s,;(){}<>"'\x60]{6,}))/gi;
+  for (const match of text.matchAll(assignment)) {
+    if (match[2] || match[3] || match[1] === '=') return true;
+    // A colon can introduce prose. Keep ordinary descriptions after a field label.
+    if (/^(?:required|optional|unknown|redacted|example|placeholder)$/i.test(match[4])) continue;
+    const tail = text.slice(match.index + match[0].length);
+    if (/[^A-Za-z]/.test(match[4]) || /^[ \t]*(?:$|[\r\n,;])/.test(tail)) return true;
+  }
+  return false;
 }

@@ -111,7 +111,7 @@ test('ledger-fold writes state.json and state.js by atomic rename: rev is the nu
   ok(add(sb, 'task:A-1', 'done', 'session'));
   const second = fold(sb);
   assert.deepEqual([second.rev, itemOf(second, 'task:A-1').state, itemOf(second, 'task:A-1').reported, itemOf(second, 'task:A-2').state], [3, 'working', 'done, not verified', 'review'], 'A5: a session done is a claim, not an end');
-  assert.deepEqual(Object.keys(itemOf(second, 'task:A-1')), ['item', 'type', 'state', 'source', 'at', 'by', 'refs', 'words', 'typed_at', 'evidence', 'checked_at', 'text', 'reported', 'later', 'fact']);
+  assert.deepEqual(Object.keys(itemOf(second, 'task:A-1')), ['item', 'type', 'state', 'source', 'at', 'by', 'refs', 'words', 'typed_at', 'evidence', 'checked_at', 'text', 'reported', 'later', 'fact', 'since', 'parent']);
   writeFileSync(path.join(sb.ledger, 'facts', 'junk.json'), '{ broken');
   const withBad = cli(sb, ['ledger-fold', '--ledger', sb.ledger]);
   assert.equal(withBad.code, 0);

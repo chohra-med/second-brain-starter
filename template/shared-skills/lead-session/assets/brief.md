@@ -8,6 +8,8 @@ Script: `<script path>` (the full path that `init` printed). It is called "sync"
 
 <what this worker gets: the task, the files it may touch, its limits>
 
+Workspace rules: `<full absolute path of the workspace AGENTS.md>`. Read that file first if your session starts outside the workspace folder. Your tool loads only the rules of the folder it starts in.
+
 ## Join the run (optional)
 
 The lead registers you; you have no duty to join, post or add a SYNC line. `join` stays an option: run it only if the person asks you to, or if you cannot report any other way. Your session id is read from your session.

@@ -32,7 +32,7 @@ The workspace's own choices live in `.agent-portability/registry.json`: skills t
    | Id | What it checks |
    |---|---|
    | P1 | skill front matter: `---` on line 1, `name` equal to the folder, lowercase with hyphens, a description of 1 to 1,024 characters, no plain value holding `: ` or ` #` |
-   | P2 | the `.agents` and `.claude` pair: byte-equal copies, a symlink to the other folder's owner, or a wrapper mapped in `.skill-sync/adapters.json` |
+   | P2 | the `.agents` and `.claude` pair: byte-equal copies, a symlink to the other folder's owner, or a wrapper mapped in `.skill-sync/adapters.json`; a wrapper's description equals its owner's (REVIEW when it differs) |
    | P3 | every symlink resolves and stays inside the workspace or an allowed root |
    | P4 | each tool's documented discovery rules, from `tools.mjs`; a rule that is not documented gives REVIEW |
    | P5 | each command has a description and a route line in `AGENTS.md` |
