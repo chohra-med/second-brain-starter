@@ -74,7 +74,7 @@
     {
       "source": "template/Home.md",
       "destination": "Home.md",
-      "sha256": "8cd4b736ed7bdd43d47ed51597d26b8756d8a7565f01aa55093a683072aec0f3",
+      "sha256": "64fd3e42f7280fc2b0972512b6ac541694944094c3562ee0148d783ce5b7ed92",
       "mergeKind": "seed-file"
     },
     {
@@ -267,18 +267,6 @@
       "source": "template/03-Resources/README.md",
       "destination": "03-Resources/README.md",
       "sha256": "062d76c8e2511e41700f256bbaefd46d699cddde8f50e2fb73d741996c986b05",
-      "mergeKind": "managed-file"
-    },
-    {
-      "source": "template/03-Resources/Learning/Workflows-Learning-openOS.html",
-      "destination": "03-Resources/Learning/Workflows-Learning-openOS.html",
-      "sha256": "87935a3f1449daf46a97ae28e4dfbba88ae688321ffad8bd810e6854c9db608c",
-      "mergeKind": "managed-file"
-    },
-    {
-      "source": "template/03-Resources/Learning/ADDED-VALUE.md",
-      "destination": "03-Resources/Learning/ADDED-VALUE.md",
-      "sha256": "9dd2133e3642d42a897388b2bd327ab4e003a4092e412a705b1beb9ac9afb3e6",
       "mergeKind": "managed-file"
     },
     {

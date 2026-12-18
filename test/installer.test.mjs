@@ -256,7 +256,6 @@ test('installed Home is a complete operating dashboard with valid contained link
     '01-Projects/Selected-Project/progress.md',
     '02-Areas/Areas.md',
   '03-Resources/Extensions.md',
-    '03-Resources/Learning/ADDED-VALUE.md',
     '03-Resources/PARA-CODE.md',
     '03-Resources/Procedures/first-use.md',
     '03-Resources/Procedures/extend.md',

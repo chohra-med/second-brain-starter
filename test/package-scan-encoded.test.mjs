@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { scanDiffEntries, sensitiveContentRules } from '../lib/package-scan.mjs';
 
@@ -55,8 +54,14 @@ test('a broken UTF-16 file gives its own finding and the scan goes on', () => {
   assert.equal(findings.some(({ path }) => path === 'clean.txt'), false);
 });
 
-test('the largest shipped page is scanned to the end', async () => {
-  // The old scanner kept every candidate in one Map and stopped here with "Map maximum size exceeded".
-  const page = new URL('../template/03-Resources/Learning/Workflows-Learning-openOS.html', import.meta.url);
-  assert.deepEqual(sensitiveContentRules(await readFile(page)), []);
+test('a page over 1 MB with many wrapped runs is scanned to the end', () => {
+  // The old scanner kept every candidate in one Map and stopped with "Map maximum size exceeded" on a 1.4 MB page.
+  // A synthetic page of about 1.5 MB, with a marker only at its very end, must still report that marker.
+  const runs = [];
+  for (let index = 0; index < 60000; index += 1) runs.push(Buffer.from(`filler ${index} text`).toString('base64'));
+  const body = Buffer.from(runs.join(' \n'));
+  assert.ok(body.length > 1_000_000, String(body.length));
+  assert.deepEqual(sensitiveContentRules(body), []);
+  const tail = Buffer.from(`${join('pAiD', ' pRiVaTe')} text`).toString('base64');
+  assert.ok(sensitiveContentRules(Buffer.concat([body, Buffer.from(` \n${tail}`)])).includes('PREMIUM_MARKER'));
 });
