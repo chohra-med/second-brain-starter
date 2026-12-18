@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.join(HERE, '..', 'template', 'shared-skills', 'view-usage');
@@ -333,7 +333,7 @@ test('every path the page reads exists in the real CLI output, or is listed as o
   const log = path.join(dir, 'paths.json');
   fs.writeFileSync(inPath, JSON.stringify(usage));
   fs.writeFileSync(pre, RECORD_PRELOAD);
-  const r = spawnSync(process.execPath, ['--import', pre, RENDER, '--in', inPath, '--out', path.join(dir, 'page.html')], {
+  const r = spawnSync(process.execPath, ['--import', pathToFileURL(pre).href, RENDER, '--in', inPath, '--out', path.join(dir, 'page.html')], {
     encoding: 'utf8',
     env: { ...process.env, VU_PATH_LOG: log },
   });
