@@ -60,7 +60,8 @@ test('the skill and the script have no em dash, no personal path and no outside 
 });
 
 test('the script is executable and never signals a process it did not start', () => {
-  assert.ok((statSync(SCRIPT).mode & 0o111) !== 0, 'the execute bit is set');
+  // Windows has no execute bit: the mode check applies to every other platform.
+  if (process.platform !== 'win32') assert.ok((statSync(SCRIPT).mode & 0o111) !== 0, 'the execute bit is set');
   assert.doesNotMatch(script, /\bpkill\b|\bkillall\b|\brenice\b|\blaunchctl\b|\bcurl\b|\bwget\b|\bnc\b/);
 });
 
