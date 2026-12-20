@@ -96,7 +96,7 @@ Each row is a problem you will meet, what fixes it, and where the fix ships. **S
 | For | One workspace and the repositories you connect to it | Builders who want the prepared layer on top of the same foundation |
 | Licence and price | MIT, free | Paid on Gumroad. Currently a beta build, tested in Codex CLI only |
 | Setup | Guided setup page, `init`, `verify`, `rollback`, `connect` | Prepared setup and ownership diagnostics |
-| Skills | Thirty-two shared skills, listed below | More skills and adapters for Claude, Codex and Hermes |
+| Skills | Forty-one shared skills, listed below | More skills and adapters for Claude, Codex and Hermes |
 | Learning | The recorded-correction procedure and `harness-session` | Controlled learning ratchet: approved improvements are recorded in the changelog |
 | Practice | Day 1, 7 and 14 plan | Worked sessions and a failure clinic |
 | Updates | Community source updates | Paid product updates and private repository access |
