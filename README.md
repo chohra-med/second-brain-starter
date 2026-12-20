@@ -21,6 +21,8 @@ Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_sou
 
 ---
 
+<p align="center"><a href="https://casainnov.com/second-brain"><img src="docs/images/second-brain-memory.gif" alt="A brain made of linked points; a path lights up from one point to the next" width="420"></a><br><sub>One project memory, linked file to file, that your AI reads first.</sub></p>
+
 **Shortest start.** Clone it, open the folder in Claude Code or Codex, and say `Set this up for me`. Nothing is written until you approve the exact plan. [Full steps](#start).
 
 ```sh
