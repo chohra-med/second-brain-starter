@@ -6,6 +6,8 @@
 
 A free, plain-Markdown workspace that keeps your facts, decisions, progress and next work where your AI reads them first, in Claude Code or Codex.
 
+**Works with:** Claude Code and Codex, in the terminal or the apps. [Other agent tools](docs/other-agent-tools.md) read the same files.
+
 **Came from the AI Wrapped reel?** Get the skill in two commands, [jump to it](#get-ai-wrapped-in-two-commands).
 
 [![license](https://img.shields.io/github/license/chohra-med/second-brain-starter.svg)](LICENSE)
@@ -18,6 +20,22 @@ Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_sou
 </div>
 
 ---
+
+**Shortest start.** Clone it, open the folder in Claude Code or Codex, and say `Set this up for me`. Nothing is written until you approve the exact plan. [Full steps](#start).
+
+```sh
+git clone https://github.com/chohra-med/second-brain-starter.git
+```
+
+**Free or paid:** this Starter is free and MIT. [Builder AI OS](#starter-or-builder-ai-os) is the paid layer on top, with prepared setup, more skills and paid updates.
+
+**What this starter adds:**
+
+- A [handover](template/shared-skills/handover/SKILL.md) note you ask for, so a long chat can be cleared and restarted. It does not fire by itself.
+- One home per record, so a fact lives in one file and not in five.
+- A [security check](template/shared-skills/security-check/SKILL.md) that reads a skill, plugin, MCP config or hook folder before you install it.
+- `verify` checks the files the starter manages, and `rollback` undoes one applied change.
+- [Answer pages](template/shared-skills/answer-page/SKILL.md): your decisions on one page, with a recommendation and a note box.
 
 ## The problem, short
 
@@ -68,6 +86,8 @@ Each row is a problem you will meet, what fixes it, and where the fix ships. **S
 | 3 | Move to **[Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_source=github&utm_medium=readme&utm_campaign=builder-ai-os)** when you want the prepared layer on top | Paid, founding price on the Gumroad page |
 
 ### Starter or Builder AI OS
+
+**In one line:** the Starter is free (MIT). Builder AI OS is paid, on Gumroad, and adds prepared setup, more skills and paid updates.
 
 | | Second Brain Starter | Builder AI OS |
 |---|---|---|
@@ -288,6 +308,15 @@ Verify checks the files the starter manages. Run it after setup and after any up
 - **Verify:** checks that the managed files still match what was installed.
 - **Connect:** registers one repository you name with the workspace. It can stage Spec Harness, a set of agent rules and commands, into that repository.
 - **Skill:** a folder with a `SKILL.md` file. An assistant loads it for one kind of task.
+
+## How it compares
+
+Other projects aim at the same pain. Each line quotes the project's own first words and says what it does better. Check their pages, they change.
+
+- **[claude-mem](https://github.com/thedotmack/claude-mem):** "Your coding agent forgets everything between sessions. Claude-Mem remembers for it." It captures memory for you as you work. This starter keeps memory as Markdown files you can read and edit, and you ask for the handover.
+- **[claudesidian](https://github.com/heyitsnoah/claudesidian):** "Turn your Obsidian vault into an AI-powered second brain using Claude Code." Better if you already live in Obsidian. Its `upgrade` command merges new features and keeps your customizations.
+- **[coleam00/second-brain-starter](https://github.com/coleam00/second-brain-starter):** "Build Your AI Second Brain with Claude Code." A different project with a similar name. It generates a plan for a proactive assistant that watches your email, calendar and tasks. This starter has no such assistant.
+- **[gbrain](https://github.com/garrytan/gbrain):** "GBrain gives your AI agents shared, cited memory over plain Markdown." Better at search: it has keyword search, a knowledge graph, an MCP server and published benchmarks. This starter has none of these.
 
 ## License and boundaries
 
