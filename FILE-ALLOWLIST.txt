@@ -396,6 +396,7 @@ template/shared-skills/design-inspiration/references/frames.md
 template/shared-skills/optmise-workflow/SKILL.md
 template/shared-skills/design-from-tokens/SKILL.md
 template/shared-skills/design-from-tokens/assets/options-page.html
+template/shared-skills/design-from-tokens/assets/theme-sample.css
 template/shared-skills/design-from-tokens/references/local-bindings.md
 template/shared-skills/design-from-tokens/scripts/theme-tokens.mjs
 template/shared-skills/astryx-pages/kit/layouts/decide.js

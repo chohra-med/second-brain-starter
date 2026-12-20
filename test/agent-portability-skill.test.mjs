@@ -99,7 +99,7 @@ test('SKILL.md passes the testable writing-skills checklist points and documents
   const items = steps.split(/\n(?=\d+\. )/).filter((item) => /^\d+\. /.test(item));
   assert.equal(items.length, 5);
   for (const item of items) assert.match(item, /Check:/, item.slice(0, 40));
-  for (const phrase of ['exit 0 (all pass), 3 (only REVIEW items), 1 (at least one FAIL) or 2 (usage or read error)', 'exit 0 (nothing to do), 3 (changes planned or an item for the person), 1 (refused', 'or 2 (usage or read error)', 'writes nothing', '--apply', '--prune', '--print-user-config', 'Never `.gemini/settings.json`', 'Only a file with that header is ever replaced or pruned', '.agent-portability/registry.json']) {
+  for (const phrase of ['exit 0 (all pass), 3 (only REVIEW items), 1 (at least one FAIL) or 2 (usage or read error)', 'exit 0 (nothing to do), 3 (changes planned or an item for the person), 1 (refused', 'or 2 (usage or read error)', 'writes nothing', '--apply', '--prune', '--print-user-config', 'Never write `settings.json` in `.gemini/`', 'Only a file with that header is ever replaced or pruned', '.agent-portability/registry.json']) {
     assert.ok(text.includes(phrase), `SKILL.md is missing: ${phrase}`);
   }
   for (const id of ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10']) assert.match(text, new RegExp(`^ {3}\\| ${id} \\|`, 'm'), id);

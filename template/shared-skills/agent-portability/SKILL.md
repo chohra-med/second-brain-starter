@@ -16,7 +16,7 @@ Four files, all Node.js 22 or newer with no dependencies:
 - `tools.mjs` holds what each tool reads, with the documentation page behind every fact. When a tool's documentation changes, edit its row there.
 - `lib.mjs` holds the shared code of the two scripts.
 
-The workspace's own choices live in `.agent-portability/registry.json`: skills to leave out while someone else is changing them, skills that live in one folder on purpose, commands whose adapters are held, commands that get an explicit-only skill, command overrides (a generic skill other tools use instead, with a note on what needs Claude Code), named waivers, extra allowed symlink roots and text the rules file must keep.
+The workspace's own choices live in the file .agent-portability/registry.json: skills to leave out while someone else is changing them, skills that live in one folder on purpose, commands whose adapters are held, commands that get an explicit-only skill, command overrides (a generic skill other tools use instead, with a note on what needs Claude Code), named waivers, extra allowed symlink roots and text the rules file must keep.
 
 ## Do not use this when
 
@@ -32,7 +32,7 @@ The workspace's own choices live in `.agent-portability/registry.json`: skills t
    | Id | What it checks |
    |---|---|
    | P1 | skill front matter: `---` on line 1, `name` equal to the folder, lowercase with hyphens, a description of 1 to 1,024 characters, no plain value holding `: ` or ` #` |
-   | P2 | the `.agents` and `.claude` pair: byte-equal copies, a symlink to the other folder's owner, or a wrapper mapped in `.skill-sync/adapters.json`; a wrapper's description equals its owner's (REVIEW when it differs) |
+   | P2 | the `.agents` and `.claude` pair: byte-equal copies, a symlink to the other folder's owner, or a wrapper mapped in `adapters.json` in `.skill-sync/`; a wrapper's description equals its owner's (REVIEW when it differs) |
    | P3 | every symlink resolves and stays inside the workspace or an allowed root |
    | P4 | each tool's documented discovery rules, from `tools.mjs`; a rule that is not documented gives REVIEW |
    | P5 | each command has a description and a route line in `AGENTS.md` |
@@ -52,13 +52,13 @@ The workspace's own choices live in `.agent-portability/registry.json`: skills t
 
 ## What sync writes
 
-- For each command in `.claude/commands`: a Gemini CLI file in `.gemini/commands/<name>.toml` and an OpenCode file in `.opencode/commands/<name>.md`. Each points to the skill's `.agents/skills` entry when the command says "Invoke the `<skill>` skill", to the override's generic skill when the registry names one (and says what needs Claude Code), else to the command file, and passes the arguments.
-- For a command listed under `skillShims`: an explicit-only skill in `.agents/skills/<kebab-name>/` (`disable-model-invocation: true`, plus `agents/openai.yaml` for Codex), so tools that type skill names can run it.
-- Never `.gemini/settings.json`: that file is the person's. Sync lists it as an item for the person until it names `AGENTS.md`, and `--print-user-config gemini-cli` prints the one key it needs.
+- For each command in `.claude/commands/`: a Gemini CLI file in `.gemini/commands/<name>.toml` and an OpenCode file in `.opencode/commands/<name>.md`. Each points to the skill's `.agents/skills` entry when the command says "Invoke the `<skill>` skill", to the override's generic skill when the registry names one (and says what needs Claude Code), else to the command file, and passes the arguments.
+- For a command listed under `skillShims`: an explicit-only skill in `.agents/skills/<kebab-name>/` (`disable-model-invocation: true`, plus an `openai.yaml` in its `agents/` folder for Codex), so tools that type skill names can run it.
+- Never write `settings.json` in `.gemini/`: that file is the person's. Sync lists it as an item for the person until it names `AGENTS.md`, and `--print-user-config gemini-cli` prints the one key it needs.
 - A relative symlink for a new skill that has its owner in one folder only: `.claude/skills/<name>` for an `.agents` owner, `.agents/skills/<name>` for a `.claude` owner.
 
 Every generated file carries a header line naming its owner and the owner's hash: its first line, or the first line after its front matter. Only a file with that header is ever replaced or pruned. Edit the owner and run sync again; never edit the generated file.
 
 ## Example
 
-A new command `reviewNotes` is added to `.claude/commands`. The check gives FAIL P5 (no route line) and FAIL P6 (adapters missing). The person adds the route line to `AGENTS.md`; the dry run lists two new files; `--apply` writes them; the check then passes for that command in every tool.
+A new command `reviewNotes` is added to `.claude/commands/`. The check gives FAIL P5 (no route line) and FAIL P6 (adapters missing). The person adds the route line to `AGENTS.md`; the dry run lists two new files; `--apply` writes them; the check then passes for that command in every tool.

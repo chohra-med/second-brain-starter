@@ -1,0 +1,19 @@
+/* Sample theme for design-from-tokens: neutral values so the mock page shows a real layout before a product theme is pasted.
+   Replace every value with the product's own tokens. Run `node scripts/theme-tokens.mjs css <this file>` to print the block
+   the mock page takes between its two marker lines. Its text on background pairs each reach at least 7.9:1, above WCAG AA for body text; check the pairs of your own theme. */
+@theme {
+  --color-gray: #f2f2f0;
+  --color-surface-background-primary: #ffffff;
+  --color-hl-on-light: #1c1c1e;
+  --color-p-on-light: #3a3a3c;
+  --color-divider-on-light: #d1d1d6;
+  --color-boxes: #e8e8e6;
+  --yellow-100: #fff6cc;
+  --yellow-900: #5c4a00;
+  --default-font-family: system-ui, sans-serif;
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
