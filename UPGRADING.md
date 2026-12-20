@@ -1,6 +1,8 @@
 # Upgrading the free starter
 
-## Unreleased
+## Upgrading to v1.13.0
+
+This version adds no skill and deletes nothing. It updates files you already have: the wording of example paths in `agent-portability`, `design-check`, `design-inspiration`, `session-sync` and `view-usage`; the `design-from-tokens` skill, which gains a sample theme file, `assets/theme-sample.css`, in both skill folders, and whose mock page now carries that sample; and the `second-brain-setup-page` skill, whose page keeps its bottom bar clear of the content on a phone. A file you edited is kept or merged as the plan shows. The measured plan in the next paragraphs was taken before this version; run `status` on your workspace for this version's plan.
 
 `session-sync` changes how a lead reads events. Its `inbox`, `wait` and `follow` commands no longer move your read cursor. A digest ends with `ack: <token>`, and the cursor moves only when you run the `ack` command with your name and that token, after you handled the events (the exact line is in the commands table of the `session-sync` skill). A lead that never acknowledges sees the same events again (`not yet acked: N`), and a new `wait` wakes on them at once. If you wrote your own lead instructions or a monitor around `session-sync`, add that step before it re-arms. A hook copy you pinned earlier still writes every event; after the update, read the change, then pin the copy again.
 

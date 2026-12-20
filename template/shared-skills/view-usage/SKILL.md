@@ -11,7 +11,7 @@ One job: run the local analyser, copy its ranked findings, and report the top th
 
 Every command runs from the workspace root: the folder that contains `.claude/skills/view-usage` (or `.agents/skills/view-usage`). Claude Code uses the `.claude/skills/view-usage/` form. A client that reads `.agents/skills/` uses the `.agents/skills/view-usage/` form. That form exists only after the workspace mirror step. If it is missing, use the other form.
 
-OUT is the output folder: `local/view-usage`, or the folder the person named. In every command, check and report line, write the value of OUT inside double quotes, for example `--out "local/view-usage"`, so that a folder name with a space works.
+OUT is the output folder: `local/view-usage/`, or the folder the person named. In every command, check and report line, write the value of OUT inside double quotes, for example `--out "local/view-usage"`, so that a folder name with a space works.
 
 Options, exit codes, estimates, thresholds and tests are in `REFERENCE.md` beside this file.
 
@@ -163,7 +163,7 @@ A `Proposal` label can sit on a finding that still needs the owner's OK. That ma
 Read it from the findings table in `review.md` (step 5), all rows, in table order. Include a row when its `Huge (yes/no)` is `yes` or its `Owner OK (yes/no)` is `yes`.
 
 - Label: `Proposal, do not apply` when `Huge (yes/no)` is `yes`. Otherwise `owner decides`.
-- Saving: the Low cell is either an amount or `n/a`. Copy the row's Saving and Low cells as they are. Apply only this rule: when Low is an amount, write `from <Low> to <Saving>`. When Low is `n/a`, write the Saving cell alone. When Saving is `n/a`, write `saving not estimated`.
+- Saving: the Low cell is either an amount or n/a. Copy the row's Saving and Low cells as they are. Apply only this rule: when Low is an amount, write `from <Low> to <Saving>`. When Low is n/a, write the Saving cell alone. When Saving is n/a, write `saving not estimated`.
 - One line per row, in this exact form: `- <Id> (<label>): <saving>`.
 
 If no row qualifies, the decisions line is `Decisions for the owner: none`.
