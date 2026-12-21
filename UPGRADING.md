@@ -1,5 +1,9 @@
 # Upgrading the free starter
 
+## Upgrading to v1.13.1
+
+This version adds no skill and deletes nothing. It updates one file you may already have: `design-inspiration/SKILL.md`, step 3. The step names `references/new-profile.md` again, and the file is unchanged in every other way.
+
 ## Upgrading to v1.13.0
 
 This version adds no skill and deletes nothing. It updates files you already have: the wording of example paths in `agent-portability`, `design-check`, `design-inspiration`, `session-sync` and `view-usage`; the `design-from-tokens` skill, which gains a sample theme file, `assets/theme-sample.css`, in both skill folders, and whose mock page now carries that sample; and the `second-brain-setup-page` skill, whose page keeps its bottom bar clear of the content on a phone. A file you edited is kept or merged as the plan shows. The measured plan in the next paragraphs was taken before this version; run `status` on your workspace for this version's plan.

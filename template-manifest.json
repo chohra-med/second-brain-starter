@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "metadata": {
     "edition": "free",
-    "templateVersion": "1.13.0",
+    "templateVersion": "1.13.1",
     "stateNamespace": ".second-brain",
     "contract": {
       "entry": {
@@ -1508,13 +1508,13 @@
     {
       "source": "template/shared-skills/design-inspiration/SKILL.md",
       "destination": ".agents/skills/design-inspiration/SKILL.md",
-      "sha256": "4a62e2dc812219783ff60789b7fa5bb47bce340b5ac35a68163eafc64dafad76",
+      "sha256": "5231824bdd929a243b107ab106a7ad2eb15cc1ad237c57d282c073277fbcd197",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/design-inspiration/SKILL.md",
       "destination": ".claude/skills/design-inspiration/SKILL.md",
-      "sha256": "4a62e2dc812219783ff60789b7fa5bb47bce340b5ac35a68163eafc64dafad76",
+      "sha256": "5231824bdd929a243b107ab106a7ad2eb15cc1ad237c57d282c073277fbcd197",
       "mergeKind": "managed-file"
     },
     {
