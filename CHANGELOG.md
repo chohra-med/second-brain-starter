@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.13.1 (2026-12-20)
+
+- Builder AI OS test repair: v1.13.0 reworded the profile step in `design-inspiration` to "`new-profile.md` in `references/`", so the Builder AI OS test that looks for the literal path `references/new-profile.md` went red. Step 3 names the path again, `references/new-profile.md` (detailed edition only). The brain check still gives 0 hits on a Builder AI OS install, because the detailed edition ships that file at that path.
+- Version: `VERSION`, `package.json`, the manifest `templateVersion`, the CLI help line and the README name v1.13.1. The manifest hash of `design-inspiration/SKILL.md` is updated to the new bytes.
+
 ## v1.13.0 (2026-12-20)
 
 - Builder AI OS brain check: five starter skill texts named example paths that the check reads as dead routes. On an emulated Builder AI OS install of these five skills the check gave 28 flags before and passes with 0 after. `agent-portability`, `design-check`, `design-inspiration`, `session-sync` and `view-usage` now write a folder with a trailing slash, a bare file name, or plain text where the example path is not a real file in the workspace. The meaning is unchanged. `test/agent-portability-skill.test.mjs` pins that rule in its new wording, "Never write settings.json in .gemini/" (it was "Never .gemini/settings.json"), with the same rule and no weaker check.
