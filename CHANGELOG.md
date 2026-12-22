@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Learning: optional capture at the correction (pending lessons), one lesson list, a use log, a correction reminder hook for Claude Code and a read-only memory index check, in the `second-brain-learning` skill. Nothing is installed or switched on by itself: the procedure `learning-and-scaling.md` gives the lines to add. `test/second-brain-learning-mechanism.test.mjs` is new.
+- `astryx-pages`, a scene review page: `templates/scene-review-page.html` with `data-asx-layout="scenes"`. One reel or film per page, one card per scene, each with a player that plays only its scene, a still, and its script, voice, captions, motion, sounds and length. A strip at the top picks a scene; the answers copy as text per scene number. An answer from an earlier version of the film can be carried over, with a note where it comes from.
+- `astryx-pages`, review pages: a card with a video shows the answers and the comment field beside the video on a wide screen and under it on a phone. `data-asx-comment` keeps the comment field of each card open. The answer bar shrinks to its three buttons while it floats, and the open comment field no longer sits inside it, where it covered the picture.
+- `astryx-pages`: the build check names two more things, as warnings that keep the exit code. A decision on a review or report page that sends the reader to another page, a file or a film without a link to it, unless it says `data-asx-where="here"`. And a local link (`file://` or relative) whose file is missing or whose `#name` the target page does not hold; web addresses are not checked.
+
 ## v1.13.1 (2026-12-20)
 
 - Builder AI OS test repair: v1.13.0 reworded the profile step in `design-inspiration` to "`new-profile.md` in `references/`", so the Builder AI OS test that looks for the literal path `references/new-profile.md` went red. Step 3 names the path again, `references/new-profile.md` (detailed edition only). The brain check still gives 0 hits on a Builder AI OS install, because the detailed edition ships that file at that path.

@@ -753,6 +753,9 @@ body { background: var(--asx-l0); }
 .asx-state[data-v="approve"] { color: var(--page-status-done-text); }
 .asx-state[data-v="approve"]::before { content: "\2713\00a0" / ""; }
 .asx-state[data-v="reject"]::before { content: "\2715\00a0" / ""; }
+/* a card that was not on the earlier version of the page (data-asx-new): a word in a plain ring, no colour of its own */
+.asx-new { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 calc(var(--asx-u) * 2.5); border-radius: var(--page-radius-pill); box-shadow: inset 0 0 0 1.5px var(--color-text-primary); color: var(--color-text-primary); font-size: var(--asx-t-small); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.asx-strip__name .asx-new, .asx-rail__list .asx-new { min-height: 1.25rem; margin-left: calc(var(--asx-u) * 1.5); padding: 0 calc(var(--asx-u) * 1.5); font-size: 0.75rem; }
 
 /* ---------- decisions ---------- */
 .asx-decs { grid-column: 2; display: grid; gap: calc(var(--asx-u) * 8); min-width: 0; }
@@ -799,7 +802,27 @@ body { background: var(--asx-l0); }
 /* the answer bar: the recommendation and the three answers. It stays in view while its decision is on the screen */
 /* the last shadow is the card colour: it covers the strip under the bar, so no half line of text shows there */
 .asx-dock { position: sticky; bottom: calc(var(--asx-u) * 3); z-index: 2; display: grid; gap: calc(var(--asx-u) * 4); padding: calc(var(--asx-u) * 4) calc(var(--asx-u) * 5); border-radius: var(--radius-container); background: var(--asx-l2); box-shadow: 0 0 0 1px var(--color-border), var(--shadow-med), 0 calc(var(--asx-u) * 3.5) 0 0 var(--asx-l1); }
-.asx-dock:has(.asx-say:not([hidden])) .asx-answers .asx-button.is-primary[aria-pressed="false"] { background: var(--asx-l1) !important; color: var(--color-text-primary) !important; border-color: var(--page-text-secondary) !important; }
+:is(.asx-dec__body, .asx-dec__side, .asx-scene__act):has(> .asx-say:not([hidden])) .asx-answers .asx-button.is-primary[aria-pressed="false"] { background: var(--asx-l1) !important; color: var(--color-text-primary) !important; border-color: var(--page-text-secondary) !important; }
+/* while the bar floats over the card (its content is still below the screen) it shrinks to the three buttons, on the right, so it hides little */
+.asx-dock__pin { height: 0; margin-bottom: calc(var(--asx-u) * -6); }
+.asx-dock.is-stuck { justify-self: end; width: max-content; max-width: 100%; padding: calc(var(--asx-u) * 2) calc(var(--asx-u) * 2.5); }
+.asx-dock.is-stuck .asx-dec__rec { display: none; }
+.asx-dock.is-stuck .asx-answers .asx-button { min-height: 2.5rem; }
+/* the comment field: under the bar, in the card, never floating */
+:is(.asx-dec__body, .asx-dec__side, .asx-scene__act) > .asx-say { margin-top: calc(var(--asx-u) * -3); padding: calc(var(--asx-u) * 4) calc(var(--asx-u) * 5); border-radius: var(--radius-container); background: var(--asx-l2); box-shadow: 0 0 0 1px var(--color-border); }
+/* a video or tall picture fits the screen, whatever width the page gives it */
+.asx-dec__body video { display: block; width: auto !important; max-width: 100%; height: auto !important; max-height: min(75vh, 46rem); }
+/* a card with a video (a reel or a film): the video, and beside it the text, the answer bar and the comment field.
+   decide.js moves everything but the video into asx-dec__side.
+   Side by side when the card is 44rem wide or more; on a phone the comment field stays under the video. The bar floats only
+   inside its own column, so it never covers the video. */
+.asx-dec.has-media { container: asx-card / inline-size; }
+.asx-dec__media { margin: 0; min-width: 0; }
+.asx-dec__side { display: grid; gap: calc(var(--asx-u) * 6); align-content: start; min-width: 0; }
+.asx-dec__side > * { min-width: 0; }
+@container asx-card (min-width: 44rem) {
+  .asx-dec__body:has(> .asx-dec__side) { grid-template-columns: fit-content(62%) minmax(min-content, 1fr); align-items: start; column-gap: clamp(1.25rem, 3cqi, 2.5rem); }
+}
 .asx-dock__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--asx-u) * 3) calc(var(--asx-u) * 6); }
 .asx-dec__rec { flex: 1 1 13rem; min-width: 0; }
 .asx-dec__rec::before { content: "I recommend"; display: block; font-size: var(--asx-t-small); color: var(--page-text-secondary); }
@@ -1518,12 +1541,15 @@ Rules
 /* layouts/decide.js: the working part of the review and report layouts. No network, no library.
    The author writes only the question, the pictures, the reasons and the recommendation. This script adds Approve, Comment
    and Reject to every .asx-dec, the list at the side, the large picture view and the one button that copies all answers.
-   Answers stay in this browser, under a key that holds the page name and its version. Nothing is sent, nothing is started. */
+   Answers stay in this browser, under a key that holds the page name and its version. Nothing is sent, nothing is started.
+   The scene review (data-asx-layout="scenes") is a review page with one card per scene of one reel: a strip of the
+   scenes at the top instead of the list at the side, a player that plays only its scene, and the answers copied per scene number. */
 (function () {
-  var main = document.querySelector('main[data-asx-layout="review"], main[data-asx-layout="report"]');
+  var main = document.querySelector('main[data-asx-layout="review"], main[data-asx-layout="report"], main[data-asx-layout="scenes"]');
   if (!main) return;
   var root = document.documentElement;
-  var isReview = main.getAttribute('data-asx-layout') === 'review';
+  var isScenes = main.getAttribute('data-asx-layout') === 'scenes';
+  var isReview = main.getAttribute('data-asx-layout') === 'review' || isScenes;
   var KEY = 'asx-answers:' + main.getAttribute('data-asx-page') + ':' + main.getAttribute('data-asx-version');
   var sendTo = main.getAttribute('data-asx-send-to') || 'the chat';
   var WORD = { approve: 'Approved', comment: 'Commented', reject: 'Rejected' };
@@ -1562,10 +1588,17 @@ Rules
   try { answers = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { kept = false; }
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(answers)); kept = true; } catch (e) { kept = false; } }
   var decs = Array.prototype.slice.call(main.querySelectorAll('.asx-dec')).map(function (box, i) {
-    return { box: box, n: i + 1, id: box.getAttribute('data-asx-id') || String(i + 1), q: box.querySelector('.asx-dec__q'),
-      short: box.getAttribute('data-asx-short'), small: !!box.closest('.asx-small'), extra: box.getAttribute('data-asx-extra') || main.getAttribute('data-asx-extra') };
+    return { box: box, n: i + 1, num: box.getAttribute('data-asx-scene') || String(i + 1), id: box.getAttribute('data-asx-id') || String(i + 1), q: box.querySelector('.asx-dec__q'),
+      short: box.getAttribute('data-asx-short'), small: !!box.closest('.asx-small'), extra: box.getAttribute('data-asx-extra') || main.getAttribute('data-asx-extra'),
+      open: box.getAttribute('data-asx-comment') || main.getAttribute('data-asx-comment'),
+      was: box.getAttribute('data-asx-was'), wasNote: box.getAttribute('data-asx-was-note'), fresh: box.getAttribute('data-asx-new') };
   });
   decs.forEach(function (d) { d.title = d.q.textContent.trim(); var r = d.box.querySelector('.asx-dec__rec strong'); d.rec = r ? r.textContent.trim() : ''; });
+  // An answer given on an earlier version of the page, for a card that did not change (data-asx-was="approve" with
+  // data-asx-was-note saying where it comes from). The card starts with that answer until the reader changes or takes it back;
+  // the copied text names where it came from.
+  decs.forEach(function (d) { if (d.was && WORD[d.was] && !answers[d.id]) answers[d.id] = { v: d.was, carried: d.wasNote || 'from an earlier version' }; });
+  var carried = function (a) { return a.carried ? ' (' + a.carried + ')' : ''; };
   var live = el('p', 'asx-visually-hidden'); live.setAttribute('role', 'status'); main.appendChild(live);
   var lockUntil = 0; /* after a fold the next decision slides under the pointer: a double click must not answer it */
   var get = function (d) { return answers[d.id] || {}; };
@@ -1577,9 +1610,11 @@ Rules
     if (!box.id) box.id = 'decision-' + d.n;
     d.q.setAttribute('tabindex', '-1');
     var head = el('div', 'asx-dec__head'), label = el('div', 'asx-dec__label'), body = el('div', 'asx-dec__body');
-    d.mark = el('span', 'asx-mark' + (d.small ? ' is-quiet' : ''), d.n); d.mark.setAttribute('aria-hidden', 'true');
+    d.mark = el('span', 'asx-mark' + (d.small ? ' is-quiet' : ''), d.num); d.mark.setAttribute('aria-hidden', 'true');
     d.state = el('span', 'asx-state', '');
     label.append(d.mark, d.state);
+    // data-asx-new="New scene": a card that was not on the earlier version is marked with that word
+    if (d.fresh) label.appendChild(el('span', 'asx-new', d.fresh));
     d.again = button('Open again', 'asx-dec__again'); d.again.hidden = true;
     d.again.setAttribute('aria-label', 'Open again: ' + d.title);
     d.said = el('span', 'asx-dec__said asx-state'); d.said.hidden = true;
@@ -1606,24 +1641,57 @@ Rules
     var say = el('div', 'asx-say'); say.hidden = true; say.id = box.id + '-say';
     var sl = el('label', '', 'Your comment'); d.t = el('textarea', 'asx-input'); d.t.id = box.id + '-text'; sl.htmlFor = d.t.id; d.t.value = get(d).text || '';
     var sr = el('div', 'asx-say__row'), save = button('Save comment', 'is-primary'), close = button('Close'), sm = el('span', 'asx-say__msg'); sm.setAttribute('role', 'status');
-    sr.append(save, close, sm); say.append(sl, d.t, sr); dock.appendChild(say);
-    body.appendChild(dock);
+    sr.append(save, close, sm); say.append(sl, d.t, sr);
+    // The comment field sits under the answer bar, not inside it: the bar floats over the card while
+    // its content scrolls by, and an open field inside it covered half the picture.
+    // pin marks where the content ends; while it is below the screen, the bar floats and shows only its buttons.
+    var pin = el('div', 'asx-dock__pin');
+    body.append(pin, dock, say);
+    // The comment belongs beside the video it is about. A card that holds a video gets two parts:
+    // the video, and beside it (on a wide card) everything else: the text, the answer bar and the comment field. review.css puts
+    // them side by side when the card is wide enough and one under the other on a phone. In a scene card the answer bar and the
+    // comment field come first, right beside the player, and the scene's script, voice, captions, motion and sounds follow.
+    var media = null;
+    if (!d.small) each(body.children, function (c) { if (!media && c !== pin && c !== dock && c !== say && (c.tagName === 'VIDEO' || c.querySelector('video'))) media = c; });
+    if (media) {
+      var side = el('div', 'asx-dec__side');
+      Array.prototype.slice.call(body.children).forEach(function (c) { if (c !== media) side.appendChild(c); });
+      // a scene card: the answer bar and the comment field are one group, so on a wide card both stay in view beside the player
+      // while the scene sheet scrolls by (scenes.css)
+      if (isScenes) { var act = el('div', 'asx-scene__act'); side.insertBefore(act, pin); act.append(pin, dock, say); each(side.querySelectorAll(':scope > .asx-scene__sheet'), function (s) { side.appendChild(s); }); }
+      body.appendChild(side);
+      media.classList.add('asx-dec__media'); box.classList.add('has-media');
+      d.videos = Array.prototype.slice.call(media.querySelectorAll('video'));
+      if (media.tagName === 'VIDEO') d.videos.push(media);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var e = es[es.length - 1];
+        dock.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top > 0);
+      }, { rootMargin: '0px 0px -96px 0px' }).observe(pin);
+    }
     d.b.comment.setAttribute('aria-expanded', 'false'); d.b.comment.setAttribute('aria-controls', say.id);
     d.sayFor = null;
 
     function openSay(kind) {
       d.sayFor = kind; say.hidden = false; sm.textContent = '';
-      sl.textContent = kind === 'reject' ? 'What should be different? (you can leave this empty)' : 'Your comment';
-      save.textContent = kind === 'reject' ? 'Done' : 'Save comment'; close.hidden = kind === 'reject';
+      sl.textContent = kind === 'reject' ? 'What should be different? (you can leave this empty)' : (d.label || 'Your comment');
+      save.textContent = kind === 'reject' ? 'Done' : 'Save comment'; close.hidden = kind === 'reject' || !!d.label;
       d.b.comment.setAttribute('aria-expanded', String(kind === 'comment'));
       d.t.focus({ preventScroll: true });
       say.scrollIntoView({ block: 'nearest' });
     }
-    function closeSay() { say.hidden = true; d.sayFor = null; d.b.comment.setAttribute('aria-expanded', 'false'); }
+    function closeSay() {
+      if (d.label) { d.sayFor = 'comment'; sl.textContent = d.label; save.textContent = 'Save comment'; close.hidden = true; d.b.comment.setAttribute('aria-expanded', 'true'); return; }
+      say.hidden = true; d.sayFor = null; d.b.comment.setAttribute('aria-expanded', 'false');
+    }
     d.closeSay = closeSay;
+    // data-asx-comment="<label>" on a card or on <main>: the comment field stays open from the start, with that label.
+    // It is for a page that collects fixes per item, for example one comment per film.
+    if (d.open && !d.small) { d.label = d.open === 'open' ? 'Your comment' : d.open; say.hidden = false; closeSay(); }
     d.t.addEventListener('input', function () { var a = get(d); a.text = d.t.value; answers[d.id] = a; sm.textContent = ''; keep(); paintCopy(); });
     d.b.approve.addEventListener('click', function () { if (Date.now() < lockUntil) return; if (get(d).v === 'approve') take(d); else answer(d, 'approve'); });
-    d.b.comment.addEventListener('click', function () { if (Date.now() < lockUntil) return; if (d.sayFor === 'comment') closeSay(); else openSay('comment'); });
+    d.b.comment.addEventListener('click', function () { if (Date.now() < lockUntil) return; if (d.sayFor === 'comment' && !d.label) closeSay(); else openSay('comment'); });
     d.b.reject.addEventListener('click', function () {
       if (Date.now() < lockUntil) return;
       if (get(d).v === 'reject') { take(d); closeSay(); return; }
@@ -1637,8 +1705,8 @@ Rules
     d.again.addEventListener('click', function () { d.opened = true; paint(); d.q.focus({ preventScroll: true }); });
   });
 
-  function set(d, v) { var a = get(d); a.v = v; a.text = d.t.value.trim(); a.at = new Date().toISOString(); answers[d.id] = a; keep(); }
-  function take(d) { var a = get(d); delete a.v; answers[d.id] = a; keep(); d.opened = false; paint(); live.textContent = 'Answer taken back.'; }
+  function set(d, v) { var a = get(d); a.v = v; a.text = d.t.value.trim(); a.at = new Date().toISOString(); delete a.carried; answers[d.id] = a; keep(); }
+  function take(d) { var a = get(d); delete a.v; delete a.carried; answers[d.id] = a; keep(); d.opened = false; paint(); live.textContent = 'Answer taken back.'; }
   function answer(d, v) {
     set(d, v); d.opened = false; d.closeSay(); lockUntil = Date.now() + 450; paint();
     var next = nextOpen(d);
@@ -1672,19 +1740,25 @@ Rules
     copyButtons.push(b); return b;
   }
   if (isReview && decs.length) {
-    rail = el('nav', 'asx-rail'); rail.setAttribute('aria-label', 'Decisions');
-    var top = el('div'); countEl = el('p', 'asx-rail__count'); var track = el('div', 'asx-rail__track'); fill = el('span', 'asx-rail__fill'); track.appendChild(fill); top.append(countEl, track);
-    var ol = el('ol', 'asx-rail__list'); ol.id = 'asx-rail-list';
+    // a scene page: a strip of the scenes at the top, each with its still, number, name and state;
+    // every other review page: the list at the side
+    rail = el('nav', isScenes ? 'asx-strip' : 'asx-rail'); rail.setAttribute('aria-label', isScenes ? 'Scenes' : 'Decisions');
+    var top = el('div', isScenes ? 'asx-strip__count' : ''); countEl = el('p', 'asx-rail__count'); var track = el('div', 'asx-rail__track'); fill = el('span', 'asx-rail__fill'); track.appendChild(fill); top.append(countEl, track);
+    var ol = el('ol', isScenes ? 'asx-strip__list' : 'asx-rail__list'); ol.id = 'asx-rail-list';
     var smallSeen = false;
     decs.forEach(function (d) {
       if (d.small && !smallSeen) { smallSeen = true; var s = el('li', 'asx-rail__sep', d.box.closest('.asx-small').getAttribute('data-asx-short') || 'Small ones'); ol.appendChild(s); }
       var li = el('li'), a = el('a'); a.href = '#' + d.box.id;
-      var m = el('span', 'asx-mark' + (d.small ? ' is-quiet' : ''), d.n), t = el('span', '', d.short || d.title), st = el('span', 'asx-rail__state asx-state'); m.setAttribute('aria-hidden', 'true');
-      t.appendChild(st); a.append(m, t); li.appendChild(a); ol.appendChild(li);
+      var m = el('span', 'asx-mark' + (d.small ? ' is-quiet' : ''), d.num), t = el('span', isScenes ? 'asx-strip__name' : '', d.short || d.title), st = el('span', 'asx-rail__state asx-state'); m.setAttribute('aria-hidden', 'true');
+      if (d.fresh) t.appendChild(el('span', 'asx-new', d.fresh));
+      t.appendChild(st);
+      var still = isScenes && d.box.querySelector('video[poster]');
+      if (still) { var th = el('img', 'asx-strip__still'); th.src = still.getAttribute('poster'); th.alt = ''; th.width = 36; th.height = 64; a.appendChild(th); }
+      a.append(m, t); li.appendChild(a); ol.appendChild(li);
       a.addEventListener('click', function (e) { e.preventDefault(); rail.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); if (filter !== 'all') setFilter('all'); go(d); });
       items.push({ d: d, li: li, a: a, m: m, st: st });
     });
-    var acts = el('div', 'asx-rail__actions'), next = button('Next open', 'asx-rail__next'); next.appendChild(el('span', 'asx-rail__word', '\u00a0decision'));
+    var acts = el('div', 'asx-rail__actions'), next = button('Next open', 'asx-rail__next'); next.appendChild(el('span', 'asx-rail__word', isScenes ? '\u00a0scene' : '\u00a0decision'));
     next.addEventListener('click', function () { var d = nextOpen(current()); rail.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); if (filter === 'answered') setFilter('all'); if (d) go(d); else finishTitle.scrollIntoView({ block: 'center' }); });
     var toggle = button('List', 'asx-rail__toggle'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', ol.id);
     toggle.addEventListener('click', function () { var on = rail.classList.toggle('is-open'); toggle.setAttribute('aria-expanded', String(on)); });
@@ -1694,8 +1768,13 @@ Rules
     if (decs.length > 10 || main.hasAttribute('data-asx-filters')) {
       filterBox = el('div', 'asx-filters'); rail.appendChild(filterBox);
     }
-    rail.append(toggle, ol, acts, rm);
-    main.insertBefore(rail, main.firstChild);
+    if (isScenes) {
+      rail.append(ol, acts, rm); var head = main.querySelector('.asx-top'); main.insertBefore(rail, head ? head.nextSibling : main.firstChild);
+      // the strip stays at the top: a jump to a scene stops under it, whatever height it has on this screen (scenes.css reads it)
+      var stripH = function () { main.style.setProperty('--asx-strip-h', Math.ceil(rail.getBoundingClientRect().height) + 'px'); };
+      stripH(); window.addEventListener('resize', stripH);
+    }
+    else { rail.append(toggle, ol, acts, rm); main.insertBefore(rail, main.firstChild); }
 
     var fin = el('section', 'asx-finish'); finishTitle = el('h2', '', ''); finishTitle.tabIndex = -1; finishTitle.id = 'asx-finish';
     var how = el('p', '', 'Copy your answers and paste them into ' + sendTo + '. This page sends nothing and starts nothing.');
@@ -1717,10 +1796,11 @@ Rules
     decs.forEach(function (d) {
       var a = get(d), folded = !!a.v && !d.opened && d.sayFor !== 'reject';
       d.box.classList.toggle('is-folded', folded); d.body.hidden = folded; d.again.hidden = !folded;
+      if (folded && d.videos) d.videos.forEach(function (v) { if (!v.paused) v.pause(); });
       if (a.v) d.mark.setAttribute('data-v', a.v); else d.mark.removeAttribute('data-v');
       [d.state, d.said].forEach(function (x) { if (a.v) x.setAttribute('data-v', a.v); else x.removeAttribute('data-v'); });
       d.state.textContent = a.v ? WORD[a.v] : 'Needs your answer';
-      d.said.hidden = !folded; d.said.textContent = folded ? WORD[a.v] + (a.text ? ': ' + a.text : '') + (a.extra ? ' \u00B7 ' + d.extra : '') : '';
+      d.said.hidden = !folded; d.said.textContent = folded ? WORD[a.v] + carried(a) + (a.text ? ': ' + a.text : '') + (a.extra ? ' \u00B7 ' + d.extra : '') : '';
       if (a.v) d.acts.setAttribute('data-v', a.v); else d.acts.removeAttribute('data-v');
       d.b.approve.setAttribute('aria-pressed', String(a.v === 'approve')); d.b.reject.setAttribute('aria-pressed', String(a.v === 'reject'));
       d.b.comment.classList.toggle('has-text', !!a.text);
@@ -1754,19 +1834,38 @@ Rules
     if (preview) preview.textContent = text();
     msgs.forEach(function (m) { m.textContent = kept ? '' : 'This browser keeps no answers. Copy them before you close the page.'; });
   }
+  function notesText(t) {
+    var notes = []; try { notes = JSON.parse(localStorage.getItem('asx-notes:' + document.title) || '[]'); } catch (e) { notes = []; }
+    if (notes.length) { t.push('', 'Notes:'); notes.forEach(function (n) { t.push('- [' + n.about + '] ' + n.text); }); }
+  }
+  /* a scene page: every scene in its order, under its number, so the reel's own tab can work through them one by one */
+  function sceneText() {
+    var t = [document.title + ': my answers (page ' + main.getAttribute('data-asx-page') + ', version ' + main.getAttribute('data-asx-version') + ')'];
+    if (main.getAttribute('data-asx-reel')) t.push('Reel: ' + main.getAttribute('data-asx-reel'));
+    t.push(count() + ' of ' + decs.length + ' scenes answered', '');
+    decs.forEach(function (d) {
+      var a = get(d), when = d.box.getAttribute('data-asx-time'), say = (a.text || '').replace(/\n+/g, '\n   ');
+      t.push('Scene ' + d.num + ' \u00B7 ' + d.title + (when ? ' \u00B7 ' + when : '') + (d.fresh ? ' (' + d.fresh + ')' : ''));
+      if (a.v) t.push('   ' + (a.v === 'comment' ? 'COMMENT' : WORD[a.v].toUpperCase()) + carried(a) + (say ? (a.v === 'comment' ? ': ' : '. Comment: ') + say : ''));
+      else t.push('   NO ANSWER YET' + (say ? ', draft: ' + say : ''));
+      if (a.extra) t.push('   EXTRA: ' + d.extra);
+    });
+    notesText(t);
+    return t.join('\n');
+  }
   function text() {
+    if (isScenes) return sceneText();
     var t = [document.title + ': my answers (page ' + main.getAttribute('data-asx-page') + ', version ' + main.getAttribute('data-asx-version') + ')', count() + ' of ' + decs.length + ' answered', ''];
     decs.forEach(function (d) {
       var a = get(d); if (!a.v) return;
       t.push(d.id + '. ' + d.title);
-      t.push('   ' + (a.v === 'comment' ? 'COMMENT' : WORD[a.v].toUpperCase()) + (a.v === 'approve' && d.rec ? ' (' + d.rec + ')' : '') + (a.text ? (a.v === 'comment' ? ': ' : '. Comment: ') + a.text.replace(/\n+/g, '\n   ') : ''));
+      t.push('   ' + (a.v === 'comment' ? 'COMMENT' : WORD[a.v].toUpperCase()) + (a.v === 'approve' && d.rec ? ' (' + d.rec + ')' : '') + carried(a) + (a.text ? (a.v === 'comment' ? ': ' : '. Comment: ') + a.text.replace(/\n+/g, '\n   ') : ''));
       if (a.extra) t.push('   EXTRA: ' + d.extra);
     });
     var open = decs.filter(isOpen);
     if (open.length) { t.push('', 'Still open: ' + open.map(function (d) { return d.id; }).join(', ')); }
     open.filter(function (d) { return get(d).text || get(d).extra; }).forEach(function (d) { t.push('   ' + d.id + ' (no answer yet)' + (get(d).text ? ', draft: ' + get(d).text : '') + (get(d).extra ? ', extra: ' + d.extra : '')); });
-    var notes = []; try { notes = JSON.parse(localStorage.getItem('asx-notes:' + document.title) || '[]'); } catch (e) { notes = []; }
-    if (notes.length) { t.push('', 'Notes:'); notes.forEach(function (n) { t.push('- [' + n.about + '] ' + n.text); }); }
+    notesText(t);
     return t.join('\n');
   }
   function copyText(s, b) {
@@ -1775,9 +1874,32 @@ Rules
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { done(true); }, old); else old();
   }
   var queued = false;
-  function mark() { queued = false; var c = current(); items.forEach(function (it) { if (it.d === c) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current'); }); }
+  // In the scene strip the current scene's entry is kept in view: on a phone the strip is one row that scrolls sideways.
+  var lastCur = null;
+  function mark() {
+    queued = false; var c = current(), on = null;
+    items.forEach(function (it) { if (it.d === c) { it.a.setAttribute('aria-current', 'true'); on = it.a; } else it.a.removeAttribute('aria-current'); });
+    if (!isScenes || !on || c === lastCur) return; lastCur = c;
+    var L = on.closest('.asx-strip__list'); if (!L || L.scrollWidth <= L.clientWidth) return;
+    var a = on.getBoundingClientRect(), l = L.getBoundingClientRect();
+    if (a.left < l.left || a.right > l.right) L.scrollLeft += (a.left - l.left) - (l.width - a.width) / 2;
+  }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(mark); } }
   window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', queue);
+
+  /* ---------- a player that plays only its scene: video[data-asx-start][data-asx-end], in seconds of the whole reel ----------
+     Play starts at the scene's first frame and stops on its last one; a seek outside the scene is brought back into it.
+     One video plays at a time. The still (poster) stays until the first play, so nothing loads before that. */
+  var players = Array.prototype.slice.call(main.querySelectorAll('video'));
+  players.forEach(function (v) {
+    v.addEventListener('play', function () { players.forEach(function (o) { if (o !== v && !o.paused) o.pause(); }); });
+    var a = parseFloat(v.getAttribute('data-asx-start')), b = parseFloat(v.getAttribute('data-asx-end'));
+    if (!(b > a && a >= 0)) return;
+    var last = Math.max(a, b - 0.04), raf = 0; /* stop a little before the cut, so the next scene's first frame never shows */
+    function watch() { raf = 0; if (v.currentTime >= last) { v.pause(); v.currentTime = last; return; } if (!v.paused) raf = requestAnimationFrame(watch); }
+    v.addEventListener('play', function () { if (v.currentTime < a - 0.05 || v.currentTime >= last - 0.01) v.currentTime = a; if (!raf) raf = requestAnimationFrame(watch); });
+    v.addEventListener('seeking', function () { if (v.currentTime < a - 0.05 || v.currentTime > last + 0.05) v.currentTime = Math.min(last, Math.max(a, v.currentTime)); });
+  });
 
   /* ---------- pictures: several sets (desktop, phone) and the large view ---------- */
   each(main.querySelectorAll('.asx-compare'), function (c) {

@@ -176,7 +176,7 @@
     {
       "source": "template/03-Resources/Procedures/learning-and-scaling.md",
       "destination": "03-Resources/Procedures/learning-and-scaling.md",
-      "sha256": "27add07ba04764307af942c8cc24ffc616e21c93e78c2352794d2c5d30919c37",
+      "sha256": "bba093bd1974d7fe53fcadf489c18383b815281157d185457b1a90eb370f009c",
       "mergeKind": "managed-file"
     },
     {
@@ -1040,13 +1040,13 @@
     {
       "source": "template/shared-skills/second-brain-learning/SKILL.md",
       "destination": ".agents/skills/second-brain-learning/SKILL.md",
-      "sha256": "21d4204dd7df377e4c34e5a1a0464bb5a04cb5e69900247f14f3beee4ff1f80c",
+      "sha256": "1ebc6a4aea91d1c1869ad6ee3927d06a342d91588f148f628f11b7d4dc53e1ab",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/second-brain-learning/SKILL.md",
       "destination": ".claude/skills/second-brain-learning/SKILL.md",
-      "sha256": "21d4204dd7df377e4c34e5a1a0464bb5a04cb5e69900247f14f3beee4ff1f80c",
+      "sha256": "1ebc6a4aea91d1c1869ad6ee3927d06a342d91588f148f628f11b7d4dc53e1ab",
       "mergeKind": "managed-file"
     },
     {
@@ -1652,13 +1652,13 @@
     {
       "source": "template/shared-skills/astryx-pages/SKILL.md",
       "destination": ".agents/skills/astryx-pages/SKILL.md",
-      "sha256": "624487a19a81d0cac618d7dac31d93b0cbe912b01ba286d7cae34c093e2e2706",
+      "sha256": "7734f85e60b55e4155a05e2bc8bdd48f5fe39e933685e77e173f1f6cc4f71d39",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/SKILL.md",
       "destination": ".claude/skills/astryx-pages/SKILL.md",
-      "sha256": "624487a19a81d0cac618d7dac31d93b0cbe912b01ba286d7cae34c093e2e2706",
+      "sha256": "7734f85e60b55e4155a05e2bc8bdd48f5fe39e933685e77e173f1f6cc4f71d39",
       "mergeKind": "managed-file"
     },
     {
@@ -1676,13 +1676,13 @@
     {
       "source": "template/shared-skills/astryx-pages/kit/README.md",
       "destination": ".agents/skills/astryx-pages/kit/README.md",
-      "sha256": "07b74c547c6328e6161a37ed3a2f83a43da8af35c8f6b9762ff35e673b63f436",
+      "sha256": "cce4d633d645ffb2f23baff4f9325d55ba73124a168c83bafd2abe4d84679ec8",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/README.md",
       "destination": ".claude/skills/astryx-pages/kit/README.md",
-      "sha256": "07b74c547c6328e6161a37ed3a2f83a43da8af35c8f6b9762ff35e673b63f436",
+      "sha256": "cce4d633d645ffb2f23baff4f9325d55ba73124a168c83bafd2abe4d84679ec8",
       "mergeKind": "managed-file"
     },
     {
@@ -1712,13 +1712,13 @@
     {
       "source": "template/shared-skills/astryx-pages/kit/build-page.mjs",
       "destination": ".agents/skills/astryx-pages/kit/build-page.mjs",
-      "sha256": "c04df6ad862784ff3ca355c05ed08be077a76704c9eff01146a2d53099518967",
+      "sha256": "95fbc3618b8e879aeb8c6b29c95674dd898b3bc08100b0ed4255473b9c18e9fe",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/build-page.mjs",
       "destination": ".claude/skills/astryx-pages/kit/build-page.mjs",
-      "sha256": "c04df6ad862784ff3ca355c05ed08be077a76704c9eff01146a2d53099518967",
+      "sha256": "95fbc3618b8e879aeb8c6b29c95674dd898b3bc08100b0ed4255473b9c18e9fe",
       "mergeKind": "managed-file"
     },
     {
@@ -1964,25 +1964,25 @@
     {
       "source": "template/shared-skills/astryx-pages/kit/layouts/decide.js",
       "destination": ".agents/skills/astryx-pages/kit/layouts/decide.js",
-      "sha256": "524b9c7ed65a904935a232dcd137d1a52c2a647059eea47c752883b500f363c3",
+      "sha256": "fd2c24fa65b91e456f231e643e372f16f91a589b78ec5df91ecadedc24d4ef88",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/layouts/decide.js",
       "destination": ".claude/skills/astryx-pages/kit/layouts/decide.js",
-      "sha256": "524b9c7ed65a904935a232dcd137d1a52c2a647059eea47c752883b500f363c3",
+      "sha256": "fd2c24fa65b91e456f231e643e372f16f91a589b78ec5df91ecadedc24d4ef88",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/layouts/layout-checks.mjs",
       "destination": ".agents/skills/astryx-pages/kit/layouts/layout-checks.mjs",
-      "sha256": "9b9479f58b5ebc6598221805c2f1c0f40d46cc3aff9e7f07747dee261317e26f",
+      "sha256": "faeee65e2a21498cfd7a43b6090b4ea8d315fd05d19be430c2e92071ec4db610",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/layouts/layout-checks.mjs",
       "destination": ".claude/skills/astryx-pages/kit/layouts/layout-checks.mjs",
-      "sha256": "9b9479f58b5ebc6598221805c2f1c0f40d46cc3aff9e7f07747dee261317e26f",
+      "sha256": "faeee65e2a21498cfd7a43b6090b4ea8d315fd05d19be430c2e92071ec4db610",
       "mergeKind": "managed-file"
     },
     {
@@ -2012,49 +2012,133 @@
     {
       "source": "template/shared-skills/astryx-pages/kit/layouts/review.css",
       "destination": ".agents/skills/astryx-pages/kit/layouts/review.css",
-      "sha256": "1b9d4223d2365635704b589a0026acd8988f215b1d2f686cfae3d525135db255",
+      "sha256": "8111f60a68b6bca42542d9ff2327eb39bfb62771298257a261df1a2f0efbee40",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/layouts/review.css",
       "destination": ".claude/skills/astryx-pages/kit/layouts/review.css",
-      "sha256": "1b9d4223d2365635704b589a0026acd8988f215b1d2f686cfae3d525135db255",
+      "sha256": "8111f60a68b6bca42542d9ff2327eb39bfb62771298257a261df1a2f0efbee40",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/templates/report-page.html",
       "destination": ".agents/skills/astryx-pages/kit/templates/report-page.html",
-      "sha256": "e4eb9660a3a45b9fa57dc1eb8ec3f8256587c5a909718f58b38830459c31e2ca",
+      "sha256": "f8828823feaa694fbffa0b1d08963d9f299b15473c90d3eeabc88d476811014e",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/templates/report-page.html",
       "destination": ".claude/skills/astryx-pages/kit/templates/report-page.html",
-      "sha256": "e4eb9660a3a45b9fa57dc1eb8ec3f8256587c5a909718f58b38830459c31e2ca",
+      "sha256": "f8828823feaa694fbffa0b1d08963d9f299b15473c90d3eeabc88d476811014e",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/templates/review-page.html",
       "destination": ".agents/skills/astryx-pages/kit/templates/review-page.html",
-      "sha256": "cb30ed5a7bc9c49acb5d78a11558fa677098b5bfece069d92049ac3f0e86fff1",
+      "sha256": "f7ce33b43fba61b696576289c7dd3acfed02c25289ad0ceb28d1de8aa50d9f71",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/templates/review-page.html",
       "destination": ".claude/skills/astryx-pages/kit/templates/review-page.html",
-      "sha256": "cb30ed5a7bc9c49acb5d78a11558fa677098b5bfece069d92049ac3f0e86fff1",
+      "sha256": "f7ce33b43fba61b696576289c7dd3acfed02c25289ad0ceb28d1de8aa50d9f71",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/test/layouts.test.mjs",
       "destination": ".agents/skills/astryx-pages/kit/test/layouts.test.mjs",
-      "sha256": "32d151d76d42265b8150ddb309ddfd6f526f60f1a43e99ee16d0183f3b0b7c38",
+      "sha256": "a25ba9c3b7602fa2132656378a9c1f52182176f09b88b96eee3b11d226b46546",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/shared-skills/astryx-pages/kit/test/layouts.test.mjs",
       "destination": ".claude/skills/astryx-pages/kit/test/layouts.test.mjs",
-      "sha256": "32d151d76d42265b8150ddb309ddfd6f526f60f1a43e99ee16d0183f3b0b7c38",
+      "sha256": "a25ba9c3b7602fa2132656378a9c1f52182176f09b88b96eee3b11d226b46546",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/assets/Learning-README.md",
+      "destination": ".agents/skills/second-brain-learning/assets/Learning-README.md",
+      "sha256": "968da420f603819499228f4a1008f960ca36ad6c81c609060badb0af359406b8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/assets/Learning-README.md",
+      "destination": ".claude/skills/second-brain-learning/assets/Learning-README.md",
+      "sha256": "968da420f603819499228f4a1008f960ca36ad6c81c609060badb0af359406b8",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/assets/Lessons.md",
+      "destination": ".agents/skills/second-brain-learning/assets/Lessons.md",
+      "sha256": "4440e97e22f0517b4da07c6b9e512698b19bd34adbbe717fc314e8b21c4515b9",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/assets/Lessons.md",
+      "destination": ".claude/skills/second-brain-learning/assets/Lessons.md",
+      "sha256": "4440e97e22f0517b4da07c6b9e512698b19bd34adbbe717fc314e8b21c4515b9",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/assets/uses.md",
+      "destination": ".agents/skills/second-brain-learning/assets/uses.md",
+      "sha256": "ed3ca467f6ff82fbdd292beea6cf4efc43c15a584626da35cd1063ebc6d8e93b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/assets/uses.md",
+      "destination": ".claude/skills/second-brain-learning/assets/uses.md",
+      "sha256": "ed3ca467f6ff82fbdd292beea6cf4efc43c15a584626da35cd1063ebc6d8e93b",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/correction-reminder.py",
+      "destination": ".agents/skills/second-brain-learning/correction-reminder.py",
+      "sha256": "718ba5f5b982b1d8239fd3aa500cd6113ea2fad86358af915b9c640cde2cbfc3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/correction-reminder.py",
+      "destination": ".claude/skills/second-brain-learning/correction-reminder.py",
+      "sha256": "718ba5f5b982b1d8239fd3aa500cd6113ea2fad86358af915b9c640cde2cbfc3",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/memory-index-check.py",
+      "destination": ".agents/skills/second-brain-learning/memory-index-check.py",
+      "sha256": "c64fc3d5a648da923ab62694a16a7b41c14b53620e7912429ca4c6340864fc4d",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/second-brain-learning/memory-index-check.py",
+      "destination": ".claude/skills/second-brain-learning/memory-index-check.py",
+      "sha256": "c64fc3d5a648da923ab62694a16a7b41c14b53620e7912429ca4c6340864fc4d",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/scenes.css",
+      "destination": ".agents/skills/astryx-pages/kit/layouts/scenes.css",
+      "sha256": "9eb55b46a5a775271a536df12670fa0602c55b46b90398adac140ed6fecae74f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/layouts/scenes.css",
+      "destination": ".claude/skills/astryx-pages/kit/layouts/scenes.css",
+      "sha256": "9eb55b46a5a775271a536df12670fa0602c55b46b90398adac140ed6fecae74f",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/scene-review-page.html",
+      "destination": ".agents/skills/astryx-pages/kit/templates/scene-review-page.html",
+      "sha256": "23587911861c34cca47d704d5a289be940368af5de380f372633424a6dca25ad",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/astryx-pages/kit/templates/scene-review-page.html",
+      "destination": ".claude/skills/astryx-pages/kit/templates/scene-review-page.html",
+      "sha256": "23587911861c34cca47d704d5a289be940368af5de380f372633424a6dca25ad",
       "mergeKind": "managed-file"
     }
   ]

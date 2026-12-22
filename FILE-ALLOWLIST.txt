@@ -407,6 +407,13 @@ template/shared-skills/astryx-pages/kit/layouts/review.css
 template/shared-skills/astryx-pages/kit/templates/report-page.html
 template/shared-skills/astryx-pages/kit/templates/review-page.html
 template/shared-skills/astryx-pages/kit/test/layouts.test.mjs
+template/shared-skills/second-brain-learning/assets/Learning-README.md
+template/shared-skills/second-brain-learning/assets/Lessons.md
+template/shared-skills/second-brain-learning/assets/uses.md
+template/shared-skills/second-brain-learning/correction-reminder.py
+template/shared-skills/second-brain-learning/memory-index-check.py
+template/shared-skills/astryx-pages/kit/layouts/scenes.css
+template/shared-skills/astryx-pages/kit/templates/scene-review-page.html
 template/03-Resources/_templates/project/README.md
 template/03-Resources/_templates/project/FACTS.md
 template/03-Resources/_templates/project/roadmap.md
@@ -663,3 +670,4 @@ template/optional-skills/website-seo-aeo-check/references/report.md
 template/optional-skills/website-seo-aeo-check/references/timings.md
 template/optional-skills/website-seo-aeo-check/scripts/site_pages.py
 test/website-seo-aeo-check-skill.test.mjs
+test/second-brain-learning-mechanism.test.mjs
