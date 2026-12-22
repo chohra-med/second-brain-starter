@@ -19,7 +19,7 @@ const SKILL_DIR = path.join(sourceRoot, 'template', 'shared-skills', 'astryx-pag
 const KIT = path.join(SKILL_DIR, 'kit');
 const BUILD = path.join(KIT, 'build-page.mjs');
 const THEME = path.join(KIT, 'theme-sample.css');
-const TEMPLATES = ['communication-page', 'status-first-page', 'archive-page', 'review-page', 'report-page'];
+const TEMPLATES = ['communication-page', 'status-first-page', 'archive-page', 'review-page', 'report-page', 'scene-review-page'];
 const text = readFileSync(path.join(SKILL_DIR, 'SKILL.md'), 'utf8');
 const front = text.match(/^---\n([\s\S]*?)\n---/)[1];
 const EM_DASH = String.fromCharCode(0x2014);
@@ -355,8 +355,8 @@ test('the review and report layouts pass their build checks, and their click tes
   delete env.NODE_TEST_CONTEXT;
   const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', path.join(KIT, 'test', 'layouts.test.mjs')], { encoding: 'utf8', env });
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /^# pass 14$/m);
-  assert.match(result.stdout, /^# skipped 5$/m);
+  assert.match(result.stdout, /^# pass 25$/m);
+  assert.match(result.stdout, /^# skipped 13$/m);
 });
 
 test('the kit browser test in headless Chrome', { skip: 'starts a browser: run it by hand with ASX_BROWSER_TEST=1 node --test kit/test/asx-page.test.mjs' }, () => {});
