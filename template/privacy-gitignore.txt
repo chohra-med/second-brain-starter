@@ -1,9 +1,11 @@
 # second-brain:privacy:start
-# Added by Second Brain Starter. Git ignores these paths: installer state, personal daily notes, your profile, task
+# Added by Second Brain Starter. Git ignores these paths: installer state, personal daily notes, the raw captures in 06-Dump, your profile, task
 # plan and voice DNA, connection records, the security-check, writing-check, design-check and answer pages, and the skill-sync reports and weekly job log. To keep one of these paths in version control, leave this block and add an exception line (!path) below it.
 .second-brain/
 05-Daily/*
 !05-Daily/daily-template.md
+06-Dump/*
+!06-Dump/README.md
 00-Meta/Profile.md
 00-Meta/Daily-Task-Plan.md
 00-Meta/Voice-DNA.md

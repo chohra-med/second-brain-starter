@@ -110,7 +110,7 @@ Each row is a problem you will meet, what fixes it, and where the fix ships. **S
 | For | One workspace and the repositories you connect to it | Builders who want the prepared layer on top of the same foundation |
 | Licence and price | MIT, free | Paid on Gumroad. Currently a beta build, tested in Codex CLI only |
 | Setup | Guided setup page, `init`, `verify`, `rollback`, `connect` | Prepared setup and ownership diagnostics |
-| Skills | Forty-one shared skills, listed below | More skills and adapters for Claude, Codex and Hermes |
+| Skills | Forty-two shared skills, listed below | More skills and adapters for Claude, Codex and Hermes |
 | Learning | The recorded-correction procedure and `harness-session` | Controlled learning ratchet: approved improvements are recorded in the changelog |
 | Practice | Day 1, 7 and 14 plan | Worked sessions and a failure clinic |
 | Updates | Community source updates | Paid product updates and private repository access |
@@ -196,7 +196,7 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 
 ## How it works
 
-<img src="docs/images/workspace-map-light.png" alt="Home.md on top, then six numbered folders: Meta, Projects, Areas, Resources, Archives and Daily. Each record has one home." width="100%">
+<img src="docs/images/workspace-map-light.png" alt="Home.md on top, then seven numbered folders: Meta, Projects, Areas, Resources, Archives, Daily and Dump. Each record has one home." width="100%">
 
 <br>
 
@@ -205,14 +205,14 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | Part | What it is for |
 |---|---|
 | `Home.md` | The dashboard. It points to the next useful action. |
-| Numbered folders, `00-Meta` to `05-Daily` | Rules, projects, areas, resources, archives and daily notes. Each record has one home. |
+| Numbered folders, `00-Meta` to `06-Dump` | Rules, projects, areas, resources, archives, daily notes and the inbox for anything you save. Each record has one home. |
 | [Keeping it clean](template/00-Meta/README.md) | Eight plain rules for where files go, how tasks look and when to review. |
-| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships forty-one shared skills. The initializer installs them as forty-one local skills in `.claude/skills/` and `.agents/skills/`. Three more, `api-anything`, `watch` and `credential-actions`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). A fourth optional skill, [`ai-wrapped`](template/optional-skills/ai-wrapped/README.md), turns the logs of your AI coding tools into a year-in-review reel and page. |
+| Skills | The workspace can check itself: the skills you install (`security-check`), the skills you have (`skill-sync`), a text before it goes to people (`writing-check`) and a page or screen (`design-check`); [what each reads](docs/check-your-workspace.md). The starter ships forty-two shared skills. The initializer installs them as forty-two local skills in `.claude/skills/` and `.agents/skills/`. Three more, `api-anything`, `watch` and `credential-actions`, are optional: `init` does not install them, and an upgrade from v1.8.0, v1.9.0 or v1.10.0 leaves it in place, still active, until you delete it (see below). A fourth optional skill, [`ai-wrapped`](template/optional-skills/ai-wrapped/README.md), turns the logs of your AI coding tools into a year-in-review reel and page. |
 | Connect | Registers one repository you name with the workspace, one at a time. |
 | Safety | Plan first. Typed approval for a folder that already has files. A new or empty folder takes a plain yes. Rollback for each receipt. Verify for the managed files. Private files ignored by git. |
 
 <details>
-<summary><strong>The forty-one skills, and the optional ones</strong></summary>
+<summary><strong>The forty-two skills, and the optional ones</strong></summary>
 
 <br>
 
@@ -226,6 +226,7 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 | `second-brain-icm` | Guides changes to the workspace's rules, skills and routes. |
 | `context` | The `/context` command: loads bounded workspace context in one of three modes, default, one project or task, or full. |
 | `today` | The `/today` command: returns today's briefing from the task plan and the daily notes, with every open item listed and one first action. |
+| `dump` | The `/dump` command: opens each link or note you saved in `06-Dump/`, gives it one type, writes its lesson in one line and files it in the folder that owns it. What it cannot open stays in the inbox with the reason, and it deletes nothing. |
 | `context-modes` | Loads bounded workspace context in one of three modes: default, one project or task, or full. |
 | `end-session` | Closes a work session: writes the records, captures learning, lists the gaps and the next actions. |
 | `handover` | Writes a short note so a long or cluttered chat can be cleared and restarted fresh. |

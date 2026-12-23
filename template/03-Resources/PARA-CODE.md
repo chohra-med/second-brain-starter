@@ -9,7 +9,7 @@ Tiago Forte created both PARA and CODE. They solve different parts of the same p
 - Resources: reference material and procedures.
 - Archives: inactive material kept for retrieval.
 
-This starter also keeps `00-Meta` for operating rules and `05-Daily` for short-lived daily state. Those folders are additions, not replacements for PARA.
+This starter also keeps `00-Meta` for operating rules, `05-Daily` for short-lived daily state, and `06-Dump` as the inbox for links and notes that have no home yet. Those folders are additions, not replacements for PARA.
 
 ## CODE: how work moves
 
