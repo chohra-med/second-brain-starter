@@ -205,3 +205,18 @@ test('the procedure and the skill name every part, and say the reminder is optio
     assert.ok(skill.includes(part), part);
   }
 });
+
+test('PRIVACY.md says what the two scripts read, and its claims hold in the code and in the privacy block', () => {
+  const privacy = readFileSync(path.join(sourceRoot, 'PRIVACY.md'), 'utf8');
+  const paragraph = privacy.split('\n').find((line) => line.startsWith('**Learning scripts.**'));
+  assert.ok(paragraph, 'PRIVACY.md has a Learning scripts paragraph');
+  for (const phrase of ['`correction-reminder.py`', '`memory-index-check.py`', 'Neither script writes a file, starts a program or makes a network call', 'only the text of that message', '`LEARNING_PENDING_DIR`', 'your words verbatim', 'can read outside the workspace']) {
+    assert.ok(paragraph.includes(phrase), `the Learning scripts paragraph is missing: ${phrase}`);
+  }
+  const checkSource = readFileSync(CHECK, 'utf8');
+  assert.doesNotMatch(checkSource, /subprocess|os\.system|socket|urllib|http/);
+  for (const call of checkSource.match(/\bopen\([^)]*\)/g)) assert.match(call, /"rb"\)$/);
+  // Once the privacy block ignores the folder with the captured words, the sentence about it is wrong and has to go.
+  const ignored = readFileSync(path.join(sourceRoot, 'template', 'privacy-gitignore.txt'), 'utf8').includes('00-Meta/Learning');
+  assert.equal(paragraph.includes('does not make git ignore that folder'), !ignored);
+});
