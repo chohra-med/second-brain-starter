@@ -29,10 +29,10 @@ docs/other-agent-tools.md
 docs/review-a-pr.md
 docs/media/scroll-story-holds-desktop.jpg
 docs/media/scroll-story-holds-phone.jpg
-docs/images/hero.svg
-docs/images/second-brain-memory.gif
-docs/images/start-steps.svg
-docs/images/workspace-map.svg
+docs/images/file-brain.gif
+docs/images/hero-light.png
+docs/images/start-steps-light.png
+docs/images/workspace-map-light.png
 docs/verify-update-rollback.md
 FILE-ALLOWLIST.txt
 LICENSE

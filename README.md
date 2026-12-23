@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="docs/images/hero.svg" alt="Second Brain Starter: a memory your AI can continue" width="100%"></h1>
+<h1><img src="docs/images/hero-light.png" alt="Second Brain Starter: a memory your AI can continue" width="100%"></h1>
 
 **Your AI forgets everything, every chat. Give it a second brain.**
 
@@ -21,7 +21,7 @@ Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_sou
 
 ---
 
-<p align="center"><a href="https://casainnov.com/second-brain"><img src="docs/images/second-brain-memory.gif" alt="A brain made of linked points; a path lights up from one point to the next" width="420"></a><br><sub>One project memory, linked file to file, that your AI reads first.</sub></p>
+<p align="center"><a href="https://casainnov.com/second-brain?utm_source=github&utm_medium=readme&utm_campaign=file_brain"><img src="docs/images/file-brain.gif" alt="A brain built from about three thousand white file cards stands on a small base. It falls apart and a robot asks: Hi, have we met? The cards fly back into place, the robot reads one file and finds the next step in line 4." width="640"></a><br><sub>One project memory, linked file to file, that your AI reads first.</sub></p>
 
 **Shortest start.** Clone it, open the folder in Claude Code or Codex, and say `Set this up for me`. Nothing is written until you approve the exact plan. [Full steps](#start).
 
@@ -123,7 +123,7 @@ The longer side-by-side is in [Free foundation and Builder AI OS](docs/free-and-
 
 <br>
 
-<img src="docs/images/start-steps.svg" alt="Clone it, open it in Claude Code or Codex, say Set this up for me, approve the plan and your Home page opens" width="100%">
+<img src="docs/images/start-steps-light.png" alt="Clone it, open it in Claude Code or Codex, say Set this up for me, approve the plan and your Home page opens" width="100%">
 
 <br>
 
@@ -182,7 +182,7 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 
 ## How it works
 
-<img src="docs/images/workspace-map.svg" alt="Home.md on top, then six numbered folders: Meta, Projects, Areas, Resources, Archives and Daily. Each record has one home." width="100%">
+<img src="docs/images/workspace-map-light.png" alt="Home.md on top, then six numbered folders: Meta, Projects, Areas, Resources, Archives and Daily. Each record has one home." width="100%">
 
 <br>
 
