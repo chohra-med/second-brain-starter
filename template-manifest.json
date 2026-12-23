@@ -68,7 +68,7 @@
     {
       "source": "template/privacy-gitignore.txt",
       "destination": ".gitignore",
-      "sha256": "feac3049a0452c1fa68215c721204db54ab7ab724a7dbcf7a2240d0945964600",
+      "sha256": "ca04f0910090479df4e027e5761142dde96b3637de4d6d820f35ca4985afb61e",
       "mergeKind": "managed-block"
     },
     {
