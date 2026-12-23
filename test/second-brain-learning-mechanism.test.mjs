@@ -6,7 +6,7 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -219,4 +219,18 @@ test('PRIVACY.md says what the two scripts read, and its claims hold in the code
   // Once the privacy block ignores the folder with the captured words, the sentence about it is wrong and has to go.
   const ignored = readFileSync(path.join(sourceRoot, 'template', 'privacy-gitignore.txt'), 'utf8').includes('00-Meta/Learning');
   assert.equal(paragraph.includes('does not make git ignore that folder'), !ignored);
+});
+
+test('the privacy block in .gitignore ignores the folder with the pending lessons', (t) => {
+  const block = readFileSync(path.join(sourceRoot, 'template', 'privacy-gitignore.txt'), 'utf8');
+  const dir = mkdtempSync(path.join(tmpdir(), 'learning-ignore-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  if (spawnSync('git', ['init', '-q'], { cwd: dir }).status !== 0) return t.skip('git is not available');
+  writeFileSync(path.join(dir, '.gitignore'), block);
+  mkdirSync(path.join(dir, '00-Meta'));
+  const ignored = (relative) => spawnSync('git', ['-c', 'core.excludesFile=', 'check-ignore', '-q', relative], { cwd: dir }).status === 0;
+  for (const file of ['README.md', 'uses.md', 'pending/2030-01-15-x.md', 'approved/x.md', 'rejected/x.md']) {
+    assert.ok(ignored(`00-Meta/Learning/${file}`), file);
+  }
+  assert.equal(ignored('00-Meta/Lessons.md'), false, 'the lesson list stays in version control');
 });
