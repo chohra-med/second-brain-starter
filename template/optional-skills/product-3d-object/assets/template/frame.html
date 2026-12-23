@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Frames for pictures and films</title>
+<!-- frame.html?k=reel|link|cover|plain|bare (and &page=other.html&i=1 for the second object of another page): the same object with its headline, laid out for a reel, a link preview, a cover or a plain loop.
+     The words come from index.html. In a reel, words and object stay inside the part that Instagram and TikTok show. -->
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2);font-weight:100 900}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#0C0F0A;font-family:"Hanken Grotesk",system-ui,sans-serif}body.dark{background:#0C0F0A;color:#F5F7EE}#h{position:relative;width:100vw;height:100vh;overflow:hidden}.o3-canvas{position:absolute;inset:0;width:100%;height:100%}
+#s{position:absolute}h1{position:absolute;z-index:2;margin:0;font-weight:800;line-height:.94;letter-spacing:-.045em;text-wrap:balance}h1 i{font:400 1.07em/.98 "Instrument Serif";letter-spacing:-.025em;display:inline-block;background:#CCF63A;color:#0C0F0A;padding:.02em .13em .11em;border-radius:.09em;margin-top:.06em}#n{position:absolute;z-index:2;font-weight:700;letter-spacing:-.02em}
+.o3-bub{position:absolute;left:0;top:0;opacity:0;z-index:3}.o3-bub.on{opacity:1}.o3-bub b{position:absolute;right:8px;bottom:8px;white-space:nowrap;background:#0C0F0A;color:#fff;font-weight:700;border-radius:1.1em 1.1em .25em 1.1em;padding:.55em .9em;font-size:24px}.dark .o3-bub b{background:#fff;color:#0C0F0A}.o3-tip{display:none}
+.reel h1{left:110px;right:100px;top:292px;font-size:122px}.reel #s{left:56px;right:92px;top:650px;height:790px}.reel #n{left:113px;top:222px;font-size:40px}.reel .o3-bub b{font-size:38px}
+.link h1{left:56px;top:150px;width:470px;font-size:74px}.link #s{left:500px;right:14px;top:24px;height:582px}.link #n{left:58px;bottom:52px;font-size:28px}.link .o3-bub b{font-size:22px}
+.cover h1{left:60px;top:210px;width:520px;font-size:76px}.cover #s{left:520px;right:10px;top:40px;height:640px}.cover #n{left:62px;top:120px;font-size:38px}
+.plain h1,.plain #n,.bare h1,.bare #n{display:none}.plain #s{inset:2% 1%}.bare #s{inset:0}
+</style><i style="position:absolute;opacity:0;font-family:'Instrument Serif'">a</i><div id="h"><h1></h1><div id="s"></div><div id="n"></div></div><script type="module">
+const q = new URLSearchParams(location.search), k = q.get('k') || 'plain', page = new DOMParser().parseFromString(await (await fetch(q.get('page') || 'index.html')).text(), 'text/html'), spot = page.querySelectorAll('.o3[data-object]')[q.get('i') || 0], block = spot.closest('[data-o3]') || page;
+document.body.className = k + (q.get('dark') ? ' dark' : ''); if (q.get('clear')) document.body.style.background = 'transparent';
+const h = block.querySelector('h1,h2'), n = block.querySelector('[data-name]'); document.querySelector('h1').innerHTML = h ? h.innerHTML : ''; document.querySelector('#n').textContent = q.get('name') || (n ? n.textContent : '');
+await Promise.all(['800 20px "Hanken Grotesk"', '700 20px "Hanken Grotesk"', '500 20px "Hanken Grotesk"', '400 20px "Instrument Serif"'].map(f => document.fonts.load(f)));
+const m = await import(new URL(spot.dataset.object, location.href).href);
+/* a headline of three lines pushes the object down in a reel */ const roomFor = document.querySelector('h1').getBoundingClientRect().bottom + 16, box = document.getElementById('s'); if (k === 'reel' && roomFor > 650) { box.style.top = roomFor + 'px'; box.style.height = 1390 - roomFor + 'px'; }
+window.obj = Object.entries(m).find(([a]) => a.startsWith('mount'))[1](document.getElementById('h'), { spot: document.getElementById('s') }); obj.setTheme(q.get('dark') ? 'dark' : 'light'); window.ready = 1;
+</script></html>
