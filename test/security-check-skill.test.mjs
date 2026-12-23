@@ -864,7 +864,12 @@ test('PRIVACY.md says what the security check reads and writes, which scripts th
     assert.equal(privacy.includes(stale), false, `PRIVACY.md still says: ${stale}`);
   }
   for (const script of ['`check.mjs`', '`sync.mjs`', '`contrast.mjs`', 'usage dashboard script']) assert.ok(privacy.includes(script), script);
-  assert.ok(privacy.includes('seven shipped scripts can read files outside the workspace'));
+  const outside = privacy.split('\n').find((line) => line.includes('shipped scripts can read files outside the workspace'));
+  assert.ok(outside, 'PRIVACY.md says that shipped scripts can read outside the workspace');
+  for (const script of ['usage dashboard', '`view-usage.mjs`', '`claude-switch`', 'skill sync', 'session sync', 'agent portability check', 'AI Wrapped', '`token-check.mjs`', '`check.mjs`', '`page.mjs`', '`memory-index-check.py`', '`read_review.py`']) {
+    assert.ok(outside.slice(outside.indexOf('can read files outside')).includes(script), `the outside-the-workspace list is missing: ${script}`);
+  }
+  assert.doesNotMatch(privacy, /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)( of the)? shipped scripts (can read|[a-z]* ?outside)|runs (\d+|seven|eight|nine|ten) of the shipped/i, 'no count that goes stale');
 });
 
 test('the skill is registered: both manifest entries per file carry the file SHA-256, and the allowlist lists each file', () => {

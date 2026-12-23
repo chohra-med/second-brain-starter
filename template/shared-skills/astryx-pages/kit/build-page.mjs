@@ -6,10 +6,11 @@
 // usage: node build-page.mjs --theme <theme-slug.css> --body <body.html> --title "<Two to four words>" --out <page.html>
 //        [--components <asx-components.css>]   (default: asx-components.css beside this script)
 //        [--script <asx-page.js>]              (default: asx-page.js beside this script; copy, tabs, dialog, notes)
-//        [--second-theme <theme-slug.css>]     (review and report layout only: a second brand with a switch on the page)
+//        [--second-theme <theme-slug.css>]     (review, report and scenes layouts only: a second brand with a switch on the page)
 //        [--labels "<First>,<Second>"]         (the names on that switch; default: the theme slugs)
-// A page whose <main> says data-asx-layout="review" or "report" also gets the files in layouts/ (styles, script and the layer
-// tokens worked out from the theme). Every other page is built exactly as before: the same inputs give the same bytes.
+// A page whose <main> says data-asx-layout="review", "report" or "scenes" also gets the files in layouts/ (styles, script and the
+// layer tokens worked out from the theme). Every other page is built exactly as before: the same inputs give the same bytes.
+// "scenes" is the scene review of one reel or film: review.css, then scenes.css, and the same decide.js.
 //
 //
 // --body is either
@@ -60,10 +61,10 @@ const slugMatch = theme.match(/data-astryx-theme="([^"]+)"/);
 if (!slugMatch) { console.error('build-page: the theme file has no data-astryx-theme selector'); process.exit(2); }
 const slug = slugMatch[1];
 // review and report layouts: their files are added only here, so no other page changes
-const layout = (body.replace(/<!--[\s\S]*?-->/g, '').match(/<main\b[^>]*\bdata-asx-layout="(review|report)"/) || [])[1];
+const layout = (body.replace(/<!--[\s\S]*?-->/g, '').match(/<main\b[^>]*\bdata-asx-layout="(review|report|scenes)"/) || [])[1];
 const layoutProblems = [];
 let themesAttr = '';
-if (args['second-theme'] && !layout) { console.error('build-page: --second-theme works only with the review or report layout'); process.exit(2); }
+if (args['second-theme'] && !layout) { console.error('build-page: --second-theme works only with the review, report or scenes layout'); process.exit(2); }
 if (layout) {
   const lay = (f) => read(path.join(here, 'layouts', f)).replace(/\r\n/g, '\n').trimEnd();
   const themes = [theme];
@@ -73,7 +74,7 @@ if (layout) {
   const labels = (args.labels || '').split(',').map((x) => x.trim().replace(/["<>&:]/g, ''));
   if (themes.length > 1) themesAttr = ` data-asx-themes="${made.map((m, i) => `${m.slug}:${labels[i] || m.slug}`).join(',')}"`;
   theme = [...themes, ...made.map((m) => m.css)].join('\n');
-  components = [components, lay('review.css'), ...(layout === 'report' ? [lay('report.css')] : [])].join('\n');
+  components = [components, lay('review.css'), ...(layout === 'report' ? [lay('report.css')] : []), ...(layout === 'scenes' ? [lay('scenes.css')] : [])].join('\n');
   script = [script, lay('decide.js')].join('\n');
   if (script.includes('</script')) { console.error('build-page: a layout script contains </script'); process.exit(2); }
 }
@@ -245,6 +246,29 @@ if (/<main\b[^>]*\bdata-asx-layout="status-first"/.test(html)) {
     const a = arch[arch.length - 1];
     if (parts.length && a.index < parts[parts.length - 1].at) problems.push('status-first page: the archive line must come after the last part');
     if (!/\basx-path\b|<a\b/.test(a[1])) problems.push('status-first page: the archive line names no archive page (an asx-path or a link)');
+  }
+}
+
+// ---------- local links open something (17 Dec 2026) ----------
+// A file:// or relative link to a file that does not exist, or to a #name its page does not hold, is a WARN.
+// Web addresses are not checked: the build makes no network call.
+{
+  const outFile = path.resolve(args.out), outDir = path.dirname(outFile), pages = new Map();
+  const hrefs = new Set([...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/\bhref="([^"]+)"/g)].map((m) => decode(m[1])));
+  for (const href of hrefs) {
+    if (href.startsWith('#') || (/^[a-z][a-z0-9+.-]*:/i.test(href) && !/^file:/i.test(href))) continue;
+    const hash = href.indexOf('#'), where = (hash < 0 ? href : href.slice(0, hash)).split('?')[0], name = hash < 0 ? '' : href.slice(hash + 1);
+    if (!where) continue;
+    let file;
+    try { file = /^file:/i.test(where) ? fileURLToPath(where) : path.resolve(outDir, decodeURIComponent(where)); }
+    catch { warnings.push(`the link ${href} is not a file address that can be opened`); continue; }
+    if (file === outFile) continue;
+    if (!fs.existsSync(file)) { warnings.push(`the link ${href} points to a file that does not exist`); continue; }
+    if (name && /\.html?$/i.test(file) && fs.statSync(file).isFile()) {
+      if (!pages.has(file)) pages.set(file, fs.readFileSync(file, 'utf8'));
+      const id = decodeURIComponent(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (!new RegExp(`\\bid="${id}"`).test(pages.get(file))) warnings.push(`the link ${href} jumps to #${name}, which ${path.basename(file)} does not hold`);
+    }
   }
 }
 

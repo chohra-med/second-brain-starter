@@ -1,0 +1,85 @@
+/* layouts/scenes.css: the scene review (data-asx-layout="scenes"), added after review.css.
+   For a person who checks one reel or film scene by scene and answers each scene.
+   One reel per page, one card per scene. At the top a strip of the scenes (still, number, name, state). In each card the player that
+   plays only its scene, then beside it the answer bar and the comment field, then the scene sheet: still, script, voice, captions with
+   their times, motion, sounds and music, length. On a phone everything stands one under the other. Tokens only, no colour value. */
+
+main[data-asx-layout="scenes"].asx-lay { display: block; max-width: 96rem; --asx-strip-h: 7rem; }
+main[data-asx-layout="scenes"] .asx-top { padding-bottom: calc(var(--asx-u) * 6); }
+main[data-asx-layout="scenes"] .asx-decs { gap: calc(var(--asx-u) * 10); }
+/* a jump to a scene stops under the strip; decide.js writes the strip's height into --asx-strip-h */
+main[data-asx-layout="scenes"] [id] { scroll-margin-top: calc(var(--asx-strip-h) + var(--asx-u) * 4); }
+main[data-asx-layout="scenes"] .asx-behind { margin-top: calc(var(--asx-u) * 14); }
+main[data-asx-layout="scenes"].asx-lay .asx-notes { margin-top: calc(var(--asx-u) * 12); }
+
+/* ---------- the strip of scenes: sticky at the top, one entry per scene ---------- */
+.asx-strip { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--asx-u) * 3) calc(var(--asx-u) * 6); margin: 0 calc(clamp(1rem, 4vw, 3.5rem) * -1) calc(var(--asx-u) * 8); padding: calc(var(--asx-u) * 3) clamp(1rem, 4vw, 3.5rem); background: var(--asx-l0); box-shadow: 0 1px 0 var(--color-border); }
+.asx-strip__count { flex: 0 0 10rem; }
+.asx-strip__count .asx-rail__count { font-size: var(--asx-t-body); }
+/* position: relative makes the list hold the screen-reader text of its entries (position: absolute), so that text is clipped with the
+   row and never widens the page (with eight scenes the page was 187 px wider than the screen) */
+.asx-strip__list { position: relative; display: flex; gap: calc(var(--asx-u) * 2); flex: 1 1 24rem; min-width: 0; margin: 0; padding: calc(var(--asx-u) * 1); list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.asx-strip__list li { display: flex; flex: 0 1 17rem; min-width: 11rem; }
+.asx-strip__list li > a { flex: 1 1 auto; }
+.asx-strip__list a { display: flex; align-items: center; gap: calc(var(--asx-u) * 2.5); max-width: 17rem; min-height: 2.75rem; padding: calc(var(--asx-u) * 1.5) calc(var(--asx-u) * 3) calc(var(--asx-u) * 1.5) calc(var(--asx-u) * 1.5); border-radius: var(--radius-element); color: var(--color-text-primary); text-decoration: none; font-size: 0.9375rem; line-height: 1.3; box-shadow: inset 0 0 0 1px var(--color-border); background: var(--asx-l1); }
+.asx-strip__list a:hover { background: var(--page-accent-soft); }
+.asx-strip__list a[aria-current="true"] { background: var(--page-accent-soft); box-shadow: inset 0 0 0 2px var(--color-text-primary); font-weight: 650; }
+.asx-strip__still { display: block; flex: none; width: 2.25rem; height: 4rem; object-fit: cover; border-radius: var(--radius-inner); box-shadow: 0 0 0 1px var(--color-border); }
+.asx-strip__name { min-width: 0; }
+.asx-strip .asx-rail__actions { display: flex; flex-wrap: wrap; gap: calc(var(--asx-u) * 2); }
+.asx-strip .asx-rail__msg { flex-basis: 100%; }
+
+/* ---------- a scene card ---------- */
+.asx-scene .asx-dec__media { display: grid; gap: calc(var(--asx-u) * 2); justify-items: start; }
+.asx-scene .asx-dec__media video { border-radius: var(--radius-element); background: var(--asx-l2); box-shadow: 0 0 0 1px var(--color-border); }
+.asx-scene .asx-dec__media figcaption { font-size: var(--asx-t-small); color: var(--page-text-secondary); font-variant-numeric: tabular-nums; }
+/* the answer bar and the comment field: one group (decide.js); the three answers share one row, each of one width */
+.asx-scene__act { display: grid; gap: calc(var(--asx-u) * 6); align-content: start; min-width: 0; }
+.asx-scene .asx-answers { flex: 1 1 auto; flex-wrap: nowrap; }
+.asx-lay .asx-scene .asx-answers .asx-button { flex: 1 1 0; min-width: 0; padding: 0 calc(var(--asx-u) * 3); }
+/* a card of 44rem or more: the player stays in view, under the strip, while the scene sheet scrolls by */
+@container asx-card (min-width: 44rem) {
+  .asx-scene .asx-dec__media { position: sticky; top: calc(var(--asx-strip-h) + var(--asx-u) * 4); }
+}
+/* a wide card: player, then the answers and the comment field (they stay in view too), then the sheet, in three columns */
+@container asx-card (min-width: 70rem) {
+  .asx-scene .asx-dec__side { grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr); column-gap: calc(var(--asx-u) * 8); align-items: start; }
+  .asx-scene .asx-scene__act { position: sticky; top: calc(var(--asx-strip-h) + var(--asx-u) * 4); }
+}
+
+/* the scene sheet: plain rows, a word for every state, times in one column */
+.asx-scene__sheet { display: grid; gap: calc(var(--asx-u) * 5); margin: 0; }
+.asx-scene__sheet > div { min-width: 0; }
+.asx-scene__sheet dt { font-weight: 700; }
+.asx-scene__sheet dd { margin: calc(var(--asx-u) * 1.5) 0 0; }
+.asx-scene__sheet dd > p + p { margin-top: calc(var(--asx-u) * 1.5); }
+.asx-scene__script p { font-size: var(--asx-t-lead); line-height: 1.45; max-width: 52ch; }
+.asx-scene__sheet .asx-hint { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-times { display: grid; gap: calc(var(--asx-u) * 2); margin: 0; padding: 0; list-style: none; }
+.asx-times > li { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: calc(var(--asx-u) * 3); align-items: baseline; }
+.asx-times__at { font-variant-numeric: tabular-nums; color: var(--page-text-secondary); font-size: var(--asx-t-small); }
+.asx-times__why { display: block; color: var(--page-text-secondary); }
+.asx-times .is-hidden .asx-times__text { color: var(--page-text-secondary); }
+.asx-times__tag { display: inline-block; margin-left: calc(var(--asx-u) * 2); font-size: var(--asx-t-small); font-weight: 600; color: var(--page-text-secondary); }
+.asx-scene__still { margin: 0; display: grid; gap: calc(var(--asx-u) * 1.5); justify-items: start; }
+.asx-scene__still .asx-zoom, .asx-scene__still .asx-zoom.is-tall { width: 6rem; max-width: 6rem; }
+.asx-scene__still figcaption { font-size: var(--asx-t-small); color: var(--page-text-secondary); }
+.asx-scene__voice audio { display: block; width: 100%; max-width: 22rem; height: 2.25rem; margin-top: calc(var(--asx-u) * 1); }
+.asx-scene__voice details { margin-top: calc(var(--asx-u) * 2); }
+.asx-scene__voice summary { font-weight: 600; }
+
+/* ---------- phone ---------- */
+@media (max-width: 40rem) {
+  .asx-strip { gap: calc(var(--asx-u) * 2); padding-block: calc(var(--asx-u) * 2); margin-bottom: calc(var(--asx-u) * 5); }
+  .asx-strip__count { flex: 1 1 auto; }
+  .asx-strip__list { order: 3; flex-basis: 100%; padding: calc(var(--asx-u) * 0.5); }
+  .asx-strip__list li { flex: none; min-width: 0; }
+  .asx-strip__list a { max-width: 12rem; white-space: nowrap; }
+  .asx-strip__name { overflow: hidden; text-overflow: ellipsis; }
+  .asx-strip__still, .asx-strip .asx-rail__word { display: none; }
+  .asx-strip .asx-button { min-height: 2.5rem; padding: 0 calc(var(--asx-u) * 3); font-size: 0.9375rem; }
+  .asx-times > li { grid-template-columns: 3.75rem minmax(0, 1fr); gap: calc(var(--asx-u) * 2); }
+}
+@media print {
+  .asx-strip, .asx-scene video, .asx-scene__voice details { display: none !important; }
+}

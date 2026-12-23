@@ -73,6 +73,9 @@ body { background: var(--asx-l0); }
 .asx-state[data-v="approve"] { color: var(--page-status-done-text); }
 .asx-state[data-v="approve"]::before { content: "\2713\00a0" / ""; }
 .asx-state[data-v="reject"]::before { content: "\2715\00a0" / ""; }
+/* a card that was not on the earlier version of the page (data-asx-new): a word in a plain ring, no colour of its own */
+.asx-new { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 calc(var(--asx-u) * 2.5); border-radius: var(--page-radius-pill); box-shadow: inset 0 0 0 1.5px var(--color-text-primary); color: var(--color-text-primary); font-size: var(--asx-t-small); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.asx-strip__name .asx-new, .asx-rail__list .asx-new { min-height: 1.25rem; margin-left: calc(var(--asx-u) * 1.5); padding: 0 calc(var(--asx-u) * 1.5); font-size: 0.75rem; }
 
 /* ---------- decisions ---------- */
 .asx-decs { grid-column: 2; display: grid; gap: calc(var(--asx-u) * 8); min-width: 0; }
@@ -119,7 +122,27 @@ body { background: var(--asx-l0); }
 /* the answer bar: the recommendation and the three answers. It stays in view while its decision is on the screen */
 /* the last shadow is the card colour: it covers the strip under the bar, so no half line of text shows there */
 .asx-dock { position: sticky; bottom: calc(var(--asx-u) * 3); z-index: 2; display: grid; gap: calc(var(--asx-u) * 4); padding: calc(var(--asx-u) * 4) calc(var(--asx-u) * 5); border-radius: var(--radius-container); background: var(--asx-l2); box-shadow: 0 0 0 1px var(--color-border), var(--shadow-med), 0 calc(var(--asx-u) * 3.5) 0 0 var(--asx-l1); }
-.asx-dock:has(.asx-say:not([hidden])) .asx-answers .asx-button.is-primary[aria-pressed="false"] { background: var(--asx-l1) !important; color: var(--color-text-primary) !important; border-color: var(--page-text-secondary) !important; }
+:is(.asx-dec__body, .asx-dec__side, .asx-scene__act):has(> .asx-say:not([hidden])) .asx-answers .asx-button.is-primary[aria-pressed="false"] { background: var(--asx-l1) !important; color: var(--color-text-primary) !important; border-color: var(--page-text-secondary) !important; }
+/* while the bar floats over the card (its content is still below the screen) it shrinks to the three buttons, on the right, so it hides little */
+.asx-dock__pin { height: 0; margin-bottom: calc(var(--asx-u) * -6); }
+.asx-dock.is-stuck { justify-self: end; width: max-content; max-width: 100%; padding: calc(var(--asx-u) * 2) calc(var(--asx-u) * 2.5); }
+.asx-dock.is-stuck .asx-dec__rec { display: none; }
+.asx-dock.is-stuck .asx-answers .asx-button { min-height: 2.5rem; }
+/* the comment field: under the bar, in the card, never floating */
+:is(.asx-dec__body, .asx-dec__side, .asx-scene__act) > .asx-say { margin-top: calc(var(--asx-u) * -3); padding: calc(var(--asx-u) * 4) calc(var(--asx-u) * 5); border-radius: var(--radius-container); background: var(--asx-l2); box-shadow: 0 0 0 1px var(--color-border); }
+/* a video or tall picture fits the screen, whatever width the page gives it */
+.asx-dec__body video { display: block; width: auto !important; max-width: 100%; height: auto !important; max-height: min(75vh, 46rem); }
+/* a card with a video (a reel or a film): the video, and beside it the text, the answer bar and the comment field.
+   decide.js moves everything but the video into asx-dec__side.
+   Side by side when the card is 44rem wide or more; on a phone the comment field stays under the video. The bar floats only
+   inside its own column, so it never covers the video. */
+.asx-dec.has-media { container: asx-card / inline-size; }
+.asx-dec__media { margin: 0; min-width: 0; }
+.asx-dec__side { display: grid; gap: calc(var(--asx-u) * 6); align-content: start; min-width: 0; }
+.asx-dec__side > * { min-width: 0; }
+@container asx-card (min-width: 44rem) {
+  .asx-dec__body:has(> .asx-dec__side) { grid-template-columns: fit-content(62%) minmax(min-content, 1fr); align-items: start; column-gap: clamp(1.25rem, 3cqi, 2.5rem); }
+}
 .asx-dock__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--asx-u) * 3) calc(var(--asx-u) * 6); }
 .asx-dec__rec { flex: 1 1 13rem; min-width: 0; }
 .asx-dec__rec::before { content: "I recommend"; display: block; font-size: var(--asx-t-small); color: var(--page-text-secondary); }
