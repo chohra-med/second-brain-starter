@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- CHANGE: title, description and every word between "CHANGE" and "END". The script reads them from here, also for the pictures and the reel. -->
+<title>The box that says do not open</title>
+<meta name="description" content="The starter of the 3D object template: a box with something inside.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="js/embed.css">
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;--g:#fff;--t:#0C0F0A;--m:#3F4638;--box:#fff;--ph:#59604F}
+[data-theme=dark]{color-scheme:dark;--g:#0C0F0A;--t:#F5F7EE;--m:#A4AD98;--box:#1E241B;--ph:#A4AD98}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:500 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;background:var(--g);color:var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.sec{position:relative;min-height:100svh;display:grid;overflow:clip}
+.in{width:100%;max-width:1480px;margin:auto;padding:64px 48px 44px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px 40px;align-items:center;min-height:min(100svh,1040px)}
+.words{position:relative;z-index:2}
+h1{margin:0;font-weight:800;font-size:clamp(46px,5.55vw,92px);line-height:.93;letter-spacing:-.045em;text-wrap:balance}
+h1 i{font:400 1.07em/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;display:inline-block;background:#CCF63A;color:#0C0F0A;padding:.02em .13em .11em;margin-top:.06em;border-radius:.09em}
+.sub{margin:22px 0 0;font-size:clamp(17px,1.35vw,21px);line-height:1.42;color:var(--m);max-width:31em;text-wrap:pretty}
+.o3{align-self:stretch;min-height:420px;--o3-bleed:-40px -60px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+button{font:700 17px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.01em;min-height:50px;padding:0 22px;border-radius:99px;border:2.5px solid var(--t);background:transparent;color:var(--t);cursor:pointer;transition:transform .12s,background .15s}
+/* one colour, one job: green goes, blue checks, violet thinks, red stops, plain makes */
+.j-go,.j-check,.j-think,.j-stop{background:var(--j);color:#0C0F0A}.j-go{--j:#CCF63A}.j-check{--j:#4CABF9}.j-think{--j:#BA8FF5}.j-stop{--j:#E6261F;color:#fff}
+[data-theme=dark] :is(.j-go,.j-check,.j-think,.j-stop){border-color:var(--j)}
+button:active{transform:scale(.96)}button:hover{background:color-mix(in srgb,var(--j,transparent) 100%,transparent);filter:brightness(1.05)}
+button.t{border:0;padding:0 6px;text-decoration:underline;text-underline-offset:5px;min-height:44px;font-size:16px}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+label{display:block;font-weight:600;font-size:15px;color:var(--m);margin:16px 0 7px}
+input{font:600 17px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:50px;padding:0 18px;border-radius:14px;border:2.5px solid var(--t);background:var(--box);color:var(--t);width:100%;max-width:340px}input::placeholder{color:var(--ph);opacity:1}
+.say{margin:26px 0 0;min-height:3em;font-size:19px;line-height:1.4;color:var(--m)}.say b{color:var(--t);font-weight:800}
+.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin:20px 0 0;align-items:center;font-size:16px;color:var(--m)}
+.foot a{color:var(--t);font-weight:700;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:980px){.in{grid-template-columns:minmax(0,1fr);padding:28px 22px 40px;gap:8px;align-content:center;min-height:0}
+ .words{display:contents}h1{order:-3}.sub{order:-2;margin-top:10px}.o3{order:-1;overflow:hidden;width:calc(100% + 44px);margin-inline:-22px;height:min(86vw,58svh);min-height:300px;--o3-bleed:0px}.row{margin-top:4px}.say{margin-top:12px;min-height:2.8em}}
+@media(max-width:640px){h1{font-size:clamp(42px,12.6vw,60px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>try{var t=localStorage.getItem('o3-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script>
+<!-- what the films show: length in seconds, and which act at which second -->
+<script type="application/json" id="film">{"seconds": 11, "do": "open@2.6,turn@5.4", "still": 0.3}</script>
+</head>
+<body>
+<main>
+<section class="sec" data-o3><div class="in">
+ <div class="words">
+  <!-- CHANGE -->
+  <h1>The box that says <i>do not open.</i></h1>
+  <p class="sub">One sentence: what your product does, for whom. Short words, no promise it cannot keep.</p>
+  <div class="row"><button class="j-go" type="button" data-act="open">Open it</button><button type="button" data-act="knock">Knock</button></div>
+  <p class="say" data-say role="status"></p>
+  <label for="who">Who is it for?</label><input id="who" data-act="sign" maxlength="18" autocomplete="off" placeholder="Your name">
+  <p class="foot"><a href="https://example.com">Your link</a><span data-name>Your product</span><button class="t" type="button" data-picture hidden>Save the picture</button></p>
+  <!-- END -->
+ </div>
+ <div class="o3" data-object="js/object.js"><img class="o3-poster" src="img/poster.webp" alt="" onerror="this.remove()"></div>
+</div></section>
+</main>
+<script type="module" src="js/embed.js"></script>
+</body>
+</html>

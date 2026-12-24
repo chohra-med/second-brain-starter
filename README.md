@@ -8,7 +8,7 @@ A free, plain-Markdown workspace that keeps your facts, decisions, progress and 
 
 **Works with:** Claude Code and Codex, in the terminal or the apps. [Other agent tools](docs/other-agent-tools.md) read the same files.
 
-**Came from the AI Wrapped reel?** Get the skill in two commands, [jump to it](#get-ai-wrapped-in-two-commands).
+**Came from the 3D reel?** Get the skill, [jump to it](#get-the-3d-object-skill). **From the AI Wrapped reel?** [It is here](#get-ai-wrapped-in-two-commands).
 
 [![license](https://img.shields.io/github/license/chohra-med/second-brain-starter.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chohra-med/second-brain-starter.svg?style=social)](https://github.com/chohra-med/second-brain-starter/stargazers)
@@ -44,6 +44,20 @@ git clone https://github.com/chohra-med/second-brain-starter.git
 Every new chat starts blank. You explain the project again. The chat grows, contradicts the document you wrote last week, fills its context and starts making things up. Open a new chat and you paste everything back in.
 
 AI is a car. Nobody hands you a licence with the keys: you learn to drive it, and the good cars already ship with the mirror and the seat belt that other drivers' mistakes paid for. This starter is that mirror and that seat belt, for your files.
+
+## Get the 3D object skill
+
+It makes one 3D object for your product that people can press: for a landing page, a README, a reel or a cover. Three finished ones are inside to start from.
+
+![Three objects made with this skill: a DONE button under a guard, a house where small robots build an app, and a brain made of file cards](template/optional-skills/product-3d-object/docs/images/objects.jpg)
+
+```sh
+git clone https://github.com/chohra-med/second-brain-starter.git
+mkdir -p ~/.claude/skills && cp -r second-brain-starter/template/optional-skills/product-3d-object ~/.claude/skills/
+pip install playwright pillow numpy
+```
+
+Then open Claude Code and say `Make a 3D object for my product`, with one sentence about what you sell. It needs Chrome, and ffmpeg if you want films. The [skill folder](https://github.com/chohra-med/second-brain-starter/tree/main/template/optional-skills/product-3d-object) shows how it works and what it cannot do.
 
 ## Get AI Wrapped in two commands
 
@@ -253,6 +267,8 @@ A workspace is a folder of plain Markdown files. It keeps your facts, decisions,
 **Optional: `credential-actions`.** A macOS prototype: it opens a PayPal sandbox sign-in in the system browser and checks an owner-configured staging variable through a native helper. `init` does not install it, because its own first step calls it a security-review prototype whose signed helper must not be installed or activated yet, and it carries Swift sources and a signing script. It was never installed by an earlier release, so an upgrade has nothing to remove. To add it, read `template/optional-skills/credential-actions/SKILL.md` and `template/optional-skills/credential-actions/README.md` in the starter copy, then copy that folder into `.claude/skills/` and `.agents/skills/` in your workspace. `verify` and `upgrade` do not manage a skill you add by hand.
 
 **Optional: `website-seo-aeo-check`.** It checks how a website is found in Google and how AI tools describe it, and returns one report with a proof for each finding and the small wins first. It changes nothing on the website. `init` does not install it, because only some workspaces have a website. To add it, read `template/optional-skills/website-seo-aeo-check/SKILL.md` in the starter copy, then copy that folder into `.claude/skills/` and `.agents/skills/` in your workspace. `verify` and `upgrade` do not manage a skill you add by hand. For the repairs after the check, four outside skills fit well: `ai-seo`, `seo-audit`, `schema` and `site-architecture` from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT, read at commit `913b9028f33948979784d5fe012f604d42eb9b7c`). The starter does not ship them: run `security-check` on each folder before you install it.
+
+**Optional: `product-3d-object`.** It makes an interactive 3D object for a product from a template: the page, a poster for browsers without 3D, a link preview, a README loop and a silent 1080 x 1920 film, plus a check with real clicks. Nothing is loaded from another server, and it reads no file outside the folder you name. `init` does not install it, because not every workspace needs a product page and because its scripts need Python Playwright, Chrome and ffmpeg. Its check writes one small record of the last pass to `~/.cache/product-3d-object/`. To use it as a skill, copy `template/optional-skills/product-3d-object/` into `.claude/skills/` and `.agents/skills/` in your workspace. `verify` and `upgrade` do not manage a skill you add by hand. The folder's [README](template/optional-skills/product-3d-object/README.md) has the first steps.
 
 **Optional: `ai-wrapped`.** Your year with AI coding tools, counted on your own machine: a 9:16 reel with one card per number, a scroll page with 21 cards and a PNG of each. It reads the usage logs that Claude Code, Codex CLI and Antigravity keep in your home folder, outside the workspace, and keeps counts only. The money figures are estimates at list prices, not a bill. `init` does not install it, because of those reads and because the reel needs Python Playwright and ffmpeg. It can run first on invented data, with a command in [its README](template/optional-skills/ai-wrapped/README.md). To use it as a skill, copy that folder into `.claude/skills/` and `.agents/skills/` in your workspace. `verify` and `upgrade` do not manage a skill you add by hand. The folder's [README](template/optional-skills/ai-wrapped/README.md) lists every command and every file it reads.
 
