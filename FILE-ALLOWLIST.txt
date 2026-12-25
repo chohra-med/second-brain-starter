@@ -76,9 +76,11 @@ template/03-Resources/Procedures/review.md
 template/03-Resources/Procedures/harness-session.md
 template/03-Resources/Procedures/branch-security-review.md
 template/03-Resources/Procedures/today.md
+template/03-Resources/Procedures/dump.md
 template/03-Resources/Procedures/verify-end-session.md
 template/04-Archives/Projects/Archive-Guide.md
 template/05-Daily/daily-template.md
+template/06-Dump/README.md
 template/AGENTS.md
 template/CLAUDE.md
 template/Home.md
@@ -449,6 +451,7 @@ template/shared-skills/astryx-pages/kit/layouts/review.css
 template/shared-skills/astryx-pages/kit/templates/report-page.html
 template/shared-skills/astryx-pages/kit/templates/review-page.html
 template/shared-skills/astryx-pages/kit/test/layouts.test.mjs
+template/shared-skills/dump/SKILL.md
 template/03-Resources/_templates/project/README.md
 template/03-Resources/_templates/project/FACTS.md
 template/03-Resources/_templates/project/roadmap.md
@@ -691,6 +694,7 @@ test/credential-actions-skill.test.mjs
 test/package-scan-encoded.test.mjs
 tools/context-plan.mjs
 test/context-plan.test.mjs
+test/dump-skill.test.mjs
 tools/skill-catalog.mjs
 test/skill-catalog.test.mjs
 test/setup-page-flow.test.mjs

@@ -68,7 +68,7 @@
     {
       "source": "template/privacy-gitignore.txt",
       "destination": ".gitignore",
-      "sha256": "11732305acbf174ec58d8c66d94e4a99bfdafca6e5fe7b76d1eb8f69a71beac4",
+      "sha256": "feac3049a0452c1fa68215c721204db54ab7ab724a7dbcf7a2240d0945964600",
       "mergeKind": "managed-block"
     },
     {
@@ -140,13 +140,19 @@
     {
       "source": "template/03-Resources/PARA-CODE.md",
       "destination": "03-Resources/PARA-CODE.md",
-      "sha256": "903a04a5ec2ebb9b24f2cd52b31032d45ce294279d06b63e7ee64c6765e0962f",
+      "sha256": "e1415a29f65b15309d3044043d567f30372f1e0f786b630e6f39059c83f04da6",
       "mergeKind": "managed-file"
     },
     {
       "source": "template/03-Resources/Procedures/capture.md",
       "destination": "03-Resources/Procedures/capture.md",
       "sha256": "822d5c9e2676cac5c5484db6b1282adbe2dda47a2ef7e6645e81d57a6e22b984",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/03-Resources/Procedures/dump.md",
+      "destination": "03-Resources/Procedures/dump.md",
+      "sha256": "2db020d45feb02107ab98299220b0f68a3863137da91bc5fa074d2d0e758618a",
       "mergeKind": "managed-file"
     },
     {
@@ -195,6 +201,12 @@
       "source": "template/05-Daily/daily-template.md",
       "destination": "05-Daily/daily-template.md",
       "sha256": "e9e55985e3bc07b5026488e6a302c374c80c5687eaadf71b3b58dc0811b3a6ff",
+      "mergeKind": "seed-file"
+    },
+    {
+      "source": "template/06-Dump/README.md",
+      "destination": "06-Dump/README.md",
+      "sha256": "23b44e23e1892e8c9267c86b8713938804986e36f5b6afff28dc76018ca61349",
       "mergeKind": "seed-file"
     },
     {
@@ -272,7 +284,7 @@
     {
       "source": "template/03-Resources/Procedures/README.md",
       "destination": "03-Resources/Procedures/README.md",
-      "sha256": "edc6b2462e413201d46bd148e69c7939f22eb08d2e6dd8f3016996d123e3b088",
+      "sha256": "733059ebfe1fa4d69b2022ae9e0d5d969ee72e797f8775140108d35e8c79c7b8",
       "mergeKind": "managed-file"
     },
     {
@@ -2055,6 +2067,18 @@
       "source": "template/shared-skills/astryx-pages/kit/test/layouts.test.mjs",
       "destination": ".claude/skills/astryx-pages/kit/test/layouts.test.mjs",
       "sha256": "32d151d76d42265b8150ddb309ddfd6f526f60f1a43e99ee16d0183f3b0b7c38",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/dump/SKILL.md",
+      "destination": ".agents/skills/dump/SKILL.md",
+      "sha256": "a8f923180dcdf39bca978072450a61eaa3cb133a7020e0d4d385e9c3232b0a7d",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/dump/SKILL.md",
+      "destination": ".claude/skills/dump/SKILL.md",
+      "sha256": "a8f923180dcdf39bca978072450a61eaa3cb133a7020e0d4d385e9c3232b0a7d",
       "mergeKind": "managed-file"
     }
   ]

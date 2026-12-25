@@ -4,6 +4,7 @@ Read this map to choose the method needed for the current task. Read only the se
 
 - [Context](context.md): load selected-project context.
 - [Capture](capture.md): record incoming work.
+- [Dump](dump.md): empty the inbox of saved links and notes, one type, one lesson and one home for each.
 - [Close](close.md): preserve work and evidence.
 - [Review](review.md): reconcile open work and choose the next action.
 - [Learning and scaling](learning-and-scaling.md): evaluate improvements.
