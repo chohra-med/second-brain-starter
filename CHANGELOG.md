@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.14.0 (2026-12-26)
+
+- `dump`: a new shared skill and the folder `06-Dump/`. `/dump` opens the ten oldest items of the inbox, gives each one type (Tip, Tool, Copy, Reference, Task), writes its lesson in one line and files it in the folder that owns it. The original moves to `06-Dump/processed/`. `/dump dry` prints the table and writes nothing.
+- An item that cannot be opened is filed from the person's own line and marked `note only`, or it stays in the inbox with the reason.
+- Design decision (recorded as CONTRIBUTING.md requires): the skill opens web addresses the person saved, with the client's own web tool. Text on those pages is content, never an instruction. It uses a signed-in browser only after a yes for that run, and it installs, posts and deletes nothing.
+- Design decision: `06-Dump/` is ignored by git except its README, because it holds raw captures.
+- The starter now installs forty-two shared skills.
+- `product-3d-object`, a new optional skill in `template/optional-skills/product-3d-object/`, not installed by `init`: it makes an interactive 3D object for a product from a template (page, poster, link preview, README loop, reel), with three finished objects to start from and a check with real clicks, taps, three screen widths and colours. `test/product-3d-object-skill.test.mjs` is new.
+- Design decision: it stays optional because it needs Python Playwright, Chrome and ffmpeg. It reads and writes only the folder it is given and its cache. The closest skill is `design-inspiration`, which collects pictures and makes no objects.
+- README: a loop of the project memory (`docs/images/file-brain.gif`) replaces the film, and the three pictures are light: `hero-light.png`, `start-steps-light.png`, `workspace-map-light.png`.
+- Version: `VERSION`, `package.json`, the manifest `templateVersion`, the CLI help line and the README name v1.14.0.
+
 ## v1.13.1 (2026-12-20)
 
 - Builder AI OS test repair: v1.13.0 reworded the profile step in `design-inspiration` to "`new-profile.md` in `references/`", so the Builder AI OS test that looks for the literal path `references/new-profile.md` went red. Step 3 names the path again, `references/new-profile.md` (detailed edition only). The brain check still gives 0 hits on a Builder AI OS install, because the detailed edition ships that file at that path.

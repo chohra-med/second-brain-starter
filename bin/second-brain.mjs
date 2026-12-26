@@ -80,7 +80,7 @@ function cliCommand(subcommand, { target, repo, name, receipt, adopt, apply, pro
 }
 
 function help() {
-  return `Second Brain Starter 1.13.1
+  return `Second Brain Starter 1.14.0
 
 Usage:
   second-brain init --target /absolute/path [--apply PLAN_DIGEST]
