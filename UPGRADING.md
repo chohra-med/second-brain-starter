@@ -1,5 +1,9 @@
 # Upgrading the free starter
 
+## Upgrading to v1.14.0
+
+This version adds one shared skill, `dump`, one procedure and one folder, `06-Dump/`. It deletes nothing. It also updates `03-Resources/PARA-CODE.md`, `03-Resources/Procedures/README.md` and the `.gitignore` privacy block. A `06-Dump/README.md` of your own is kept, and files in `06-Dump/` that git already tracks stay tracked. The new optional skill `product-3d-object` is not installed by `init` or `upgrade`.
+
 ## Upgrading to v1.13.1
 
 This version adds no skill and deletes nothing. It updates one file you may already have: `design-inspiration/SKILL.md`, step 3. The step names `references/new-profile.md` again, and the file is unchanged in every other way.
