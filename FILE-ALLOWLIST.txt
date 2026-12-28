@@ -454,6 +454,7 @@ template/shared-skills/astryx-pages/kit/templates/report-page.html
 template/shared-skills/astryx-pages/kit/templates/review-page.html
 template/shared-skills/astryx-pages/kit/test/layouts.test.mjs
 template/shared-skills/dump/SKILL.md
+template/shared-skills/website-polish/SKILL.md
 template/03-Resources/_templates/project/README.md
 template/03-Resources/_templates/project/FACTS.md
 template/03-Resources/_templates/project/roadmap.md
@@ -710,4 +711,5 @@ template/optional-skills/website-seo-aeo-check/references/evidence.md
 template/optional-skills/website-seo-aeo-check/references/report.md
 template/optional-skills/website-seo-aeo-check/references/timings.md
 template/optional-skills/website-seo-aeo-check/scripts/site_pages.py
+test/website-polish-skill.test.mjs
 test/website-seo-aeo-check-skill.test.mjs

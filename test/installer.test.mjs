@@ -566,6 +566,7 @@ const installedSkills = [
   'usage-dashboard',
   'verify-end-session',
   'view-usage',
+  'website-polish',
   'writing-check',
   'writing-skills',
 ];
@@ -592,8 +593,9 @@ test('bundled icm-architect installs its LICENSE and SKILL.md unmodified into bo
   const skillNames = [...new Set(manifest.entries.map((entry) => entry.destination.match(/^\.(?:agents|claude)\/skills\/([^/]+)\//)?.[1]).filter(Boolean))].sort();
   assert.deepEqual(skillNames, installedSkills, 'installed skill set must be exact');
   const readme = await readFile(path.join(sourceRoot, 'README.md'), 'utf8');
-  assert.match(readme, /forty-two local skills/);
-  assert.match(readme, /forty-two shared skills/);
+  assert.match(readme, /forty-three local skills/);
+  assert.match(readme, /forty-three shared skills/);
+  assert.doesNotMatch(readme, /forty-two (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /thirty-(?:one|two|three|four|five|six|seven|eight) (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /\bthirty (?:local |shared )?skills\b/, 'the old count');
   assert.doesNotMatch(readme, /twenty-(?:seven|eight|nine) (?:local |shared )?skills\b/, 'the old count');

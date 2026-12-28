@@ -2080,6 +2080,18 @@
       "destination": ".claude/skills/dump/SKILL.md",
       "sha256": "a8f923180dcdf39bca978072450a61eaa3cb133a7020e0d4d385e9c3232b0a7d",
       "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/website-polish/SKILL.md",
+      "destination": ".agents/skills/website-polish/SKILL.md",
+      "sha256": "da5a2e3f9172c2ee4b66f23f7c8c9b44367d31414f1f410fe976bdfcdd13c6f1",
+      "mergeKind": "managed-file"
+    },
+    {
+      "source": "template/shared-skills/website-polish/SKILL.md",
+      "destination": ".claude/skills/website-polish/SKILL.md",
+      "sha256": "da5a2e3f9172c2ee4b66f23f7c8c9b44367d31414f1f410fe976bdfcdd13c6f1",
+      "mergeKind": "managed-file"
     }
   ]
 }
