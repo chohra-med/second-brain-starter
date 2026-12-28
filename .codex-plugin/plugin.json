@@ -1,0 +1,13 @@
+{
+  "name": "second-brain-starter",
+  "version": "1.14.0",
+  "description": "A plain-Markdown second brain and 43 reusable agent skills (including pre-install security-check) for Codex and Claude Code.",
+  "author": {
+    "name": "Malik Chohra",
+    "url": "https://malikchohra.com"
+  },
+  "homepage": "https://casainnov.com/second-brain",
+  "repository": "https://github.com/chohra-med/second-brain-starter",
+  "license": "MIT",
+  "skills": "./template/shared-skills/"
+}

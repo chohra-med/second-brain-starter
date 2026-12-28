@@ -1,3 +1,6 @@
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+.codex-plugin/plugin.json
 .github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/test.yml
 .gitattributes
