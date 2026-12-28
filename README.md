@@ -8,7 +8,7 @@ A free, plain-Markdown workspace that keeps your facts, decisions, progress and 
 
 **Works with:** Claude Code and Codex, in the terminal or the apps. [Other agent tools](docs/other-agent-tools.md) read the same files.
 
-**Came from the 3D reel?** Get the skill, [jump to it](#get-the-3d-object-skill). **From the AI Wrapped reel?** [It is here](#get-ai-wrapped-in-two-commands).
+**Came from the 3D reel?** Get the skill, [jump to it](#get-the-3d-object-skill). **From the AI Wrapped reel?** [It is here](#get-ai-wrapped-in-two-commands). **Already have a setup?** [Audit it in 60 seconds (read-only)](#already-have-a-setup-audit-it-in-60-seconds-read-only).
 
 [![license](https://img.shields.io/github/license/chohra-med/second-brain-starter.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chohra-med/second-brain-starter.svg?style=social)](https://github.com/chohra-med/second-brain-starter/stargazers)
@@ -44,6 +44,25 @@ git clone https://github.com/chohra-med/second-brain-starter.git
 Every new chat starts blank. You explain the project again. The chat grows, contradicts the document you wrote last week, fills its context and starts making things up. Open a new chat and you paste everything back in.
 
 AI is a car. Nobody hands you a licence with the keys: you learn to drive it, and the good cars already ship with the mirror and the seat belt that other drivers' mistakes paid for. This starter is that mirror and that seat belt, for your files.
+
+## Already have a setup? Audit it in 60 seconds (read-only)
+
+You do not need to wipe your current workspace to see what is costing tokens or causing your AI to guess. Open your existing repo or notes folder in Claude Code, Cursor or Codex and paste this read-only prompt. It writes nothing and changes nothing:
+
+```text
+Audit my current AI setup in this workspace. STRICTLY READ-ONLY: do not edit, create, or delete any file.
+
+Inspect my instruction and skill files (CLAUDE.md, AGENTS.md, .claude/, .agents/, rules folders, and any skill definitions) and report a 5-point scorecard (PASS / WARN / FAIL for each):
+1. Rule bloat: flag any instruction file over 200 lines or loaded on every turn with stale instructions.
+2. Dead paths: list file paths or scripts named in my rules that no longer exist on disk.
+3. Skill count and listing budget: count installed skills and warn if the list risks hitting Claude Code's 1% context budget for skill listings.
+4. Fact duplication: spot volatile facts (prices, versions, URLs, credentials) repeated across multiple files instead of one source of truth.
+5. Handover and safety gaps: check whether I have a clear manual handover procedure for long chats and a read-only check before installing outside skills.
+
+End with the top 3 concrete fixes ranked by token or error reduction. Stop after printing the report.
+```
+
+Want a clean, tested baseline for any fix it flags? Clone this starter above and pick only the parts you need.
 
 ## Get the 3D object skill
 
