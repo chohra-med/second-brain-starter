@@ -4,7 +4,7 @@ Plain HTML and CSS with Astryx-style token names and page structure. No React, n
 
 The procedure and the rules are in `../SKILL.md`. What the kit borrows from the Astryx design system is in `NOTICE.md`.
 
-**Contents**: [Files](#files), [Commands](#commands), [Theme and tokens](#theme-and-tokens), [Parts](#parts), [Review page](#review-page), [Report page](#report-page), [Limits](#limits).
+**Contents**: [Files](#files), [Commands](#commands), [Theme and tokens](#theme-and-tokens), [Parts](#parts), [Review page](#review-page), [Scene review page](#scene-review-page), [Report page](#report-page), [Limits](#limits).
 
 ## Files
 
@@ -17,11 +17,12 @@ The procedure and the rules are in `../SKILL.md`. What the kit borrows from the 
 | `sample-Brand.md` | The neutral sample brand file the sample theme was made from. It shows the brand file format. It is not a real brand. |
 | `templates/review-page.html` | The default for a page on which the person decides: one card per decision with Approve, Comment and Reject. |
 | `templates/report-page.html` | A long report for a reader with five minutes: the answer, the decisions and the ranked findings first, the rest closed. |
-| `layouts/` | The styles, the script and the checks of these two pages. The builder adds them only to a page with `data-asx-layout="review"` or `"report"`. |
+| `templates/scene-review-page.html` | One reel or film, one card per scene: the person checks it scene by scene. |
+| `layouts/` | The styles, the script and the checks of these three pages. The builder adds them only to a page with `data-asx-layout="review"`, `"report"` or `"scenes"`. |
 | `templates/status-first-page.html` | A status page that lives over several rounds. |
 | `templates/archive-page.html` | The history of one status-first page: finished work, newest round first. |
 | `templates/communication-page.html` | A one-time decision and status page. |
-| `test/layouts.test.mjs` | The build checks of the review and report page, and real clicks in headless Chrome. The clicks are opt-in in the same way. |
+| `test/layouts.test.mjs` | The build checks of the review, report and scene review page, and real clicks in headless Chrome. The clicks are opt-in in the same way. |
 | `test/asx-page.test.mjs` | Clicks the page script in headless Chrome. It starts a browser, so it is opt-in: it skips every test unless `ASX_BROWSER_TEST=1` is set and Chrome is found. |
 
 Not in this kit: the theme generator `brand-to-theme.mjs` with its contrast gate, and the dashboard template. They are part of the paid `astryx-pages-builderos` overlay.
@@ -47,7 +48,7 @@ It fails (exit 1) when:
 - the page has more or fewer than one style block;
 - the theme makes the page link a web font;
 - an `asx-bars` row or an `asx-share` part has no text label;
-- a review or report page misses a part it needs (see the two sections below);
+- a review, scene review or report page misses a part it needs (see the three sections below);
 - a status-first page has its parts out of order, a part named otherwise, a part twice, no `needs` or `notes`, a done item under `needs`, or no archive line that names a page.
 
 It warns (exit code unchanged) on a lead over 40 words, a path printed twice in one card, and a decision in the open form.
@@ -121,9 +122,37 @@ Answers stay in the browser under the page name and version (`data-asx-page`, `d
 
 The accent colour is only for what can be pressed, the strong amber only for an open decision, green only for approved or done. Rejected is black and commented is tinted, each with its word, because red means a real error.
 
-The build fails without a page name and version, one `h1`, the answer, what to check first with the minutes, and per decision an id, a question, a recommendation and what happens after a yes. It also fails when a comparison has only one side or a picture has no size or text. It warns about an answer over 40 words, a path inside a decision, and a decision with no pictures unless it says `data-asx-visual="none"`.
+The build fails without a page name and version, one `h1`, the answer, what to check first with the minutes, and per decision an id, a question, a recommendation and what happens after a yes. It also fails when a comparison has only one side or a picture has no size or text. It warns about an answer over 40 words, a path inside a decision, a decision with no pictures unless it says `data-asx-visual="none"`, and a decision that names another page, a file or a film to watch without a link to it, unless it says `data-asx-where="here"`. Every page also warns about a local link (`file://` or relative) whose file is missing, or whose `#name` the target page does not hold. Web addresses are not checked.
+
+A page that collects fixes per item, for example one comment per film, writes `data-asx-comment="<label>"` on `<main>` or on one card. Each card then shows its comment field open from the start, with that label. Typing is kept as a draft; "Save comment" makes it the answer.
+
+The answer bar floats at the lower edge of the screen while its card is still longer than the screen. Then it shows only the three buttons, on the right, so it hides little. At its own place it shows the recommendation again. The comment field sits under the bar, in the card, and never floats.
+
+A card that holds a video puts the answers and the comment field beside the video when the card is wide enough (44rem), and under it on a phone. The bar never covers the video, and a video is at most three quarters of the screen high. A card without a video looks as before.
 
 For two brands on one page, with a switch, add `--second-theme <theme file>` and `--labels "<First>,<Second>"` to the build command.
+
+## Scene review page
+
+One reel or film per page, one card per scene, in its own order. Start from `templates/scene-review-page.html`, or make the body from the film's own files with a small script that only reads them.
+
+| You write, per scene | Markup |
+|---|---|
+| The card | `article.asx-dec.asx-scene` with `data-asx-id` (S1), `data-asx-scene` (its number), `data-asx-short` (its name in the strip), `data-asx-time` ("0:00.0 to 0:11.6") |
+| Its name | `h2.asx-dec__q` |
+| The player | a `figure` with one `video` of the whole film: `data-asx-start` and `data-asx-end` in seconds, a still as `poster`, `width`, `height`, `preload="none"` |
+| The scene sheet | `dl.asx-scene__sheet`, one `div` per part with `data-asx-field`: `still`, `script`, `voice`, `captions`, `motion`, `sound`, `length`. Write "none" when a scene has none |
+
+The reader gets a strip of the scenes at the top (still, number, name, state), a player that plays only its scene, Approve, Comment and Reject beside it with the comment field open, and one button that copies every scene in order under its number. No recommendation is asked for: the person decides per scene.
+
+For a new version of the same film:
+
+| You write | The reader gets |
+|---|---|
+| `data-asx-was="approve"` (or `comment`, `reject`) and `data-asx-was-note="approved on version 1 as scene 2"` on a scene that did not change | The card starts with that answer and says where it comes from. A press on the answer takes it back. Use it only when words, timing and picture are the same: check that first |
+| `data-asx-new="New scene"` on a scene the earlier version did not have | That word on the card, in the strip and in the copied text |
+
+The build fails a scene without a name, a player with a start before its end, a still, a width and height, or any of the seven parts. It also fails a carried answer that is not approve, comment or reject, or that does not say where it comes from.
 
 ## Report page
 

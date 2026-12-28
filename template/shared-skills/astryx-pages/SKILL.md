@@ -28,7 +28,7 @@ Scripts: run `kit/build-page.mjs` (step 4). Do not run `kit/asx-page.js`: the bu
 
 ## Steps
 
-1. **Pick the template.** `kit/templates/review-page.html` when the person has to decide something: it is the default for a review. `kit/templates/report-page.html` for a long report with ranked findings. `kit/templates/status-first-page.html` for a status page that lives over several rounds. `kit/templates/communication-page.html` for a one-time status or explainer page. A status-first page also gets a history page from `kit/templates/archive-page.html`, beside it.
+1. **Pick the template.** `kit/templates/review-page.html` when the person has to decide something: it is the default for a review. `kit/templates/scene-review-page.html` when the person checks one reel or film scene by scene. `kit/templates/report-page.html` for a long report with ranked findings. `kit/templates/status-first-page.html` for a status page that lives over several rounds. `kit/templates/communication-page.html` for a one-time status or explainer page. A status-first page also gets a history page from `kit/templates/archive-page.html`, beside it.
    Check: you can say in one sentence why this template fits, and a status-first page has its archive page planned.
 
 2. **Pick the theme.** Use `kit/theme-sample.css` unless the person has a theme file for their brand. To make one by hand, copy the sample to `theme-<slug>.css` outside the kit, change the slug in its selectors, and take the values from the person's `Brand.md`. `kit/sample-Brand.md` shows the brand file format.
@@ -39,7 +39,7 @@ Scripts: run `kit/build-page.mjs` (step 4). Do not run `kit/asx-page.js`: the bu
 
 4. **Build.**
    `node kit/build-page.mjs --theme kit/theme-sample.css --body <your copy> --title "<two to four words>" --out <page.html>`
-   Check: the last line starts with `PASS`, the exit code is 0, and there is no `WARN` line. A `WARN` (a lead over 40 words, a path printed twice in one card, a decision in the open form) is fixed, or named in the hand-over with the reason it stays.
+   Check: the last line starts with `PASS`, the exit code is 0, and there is no `WARN` line. A `WARN` (a lead over 40 words, a path printed twice in one card, a decision in the open form, a decision that sends the reader elsewhere without a link, a local link to a missing file) is fixed, or named in the hand-over with the reason it stays. A decision that is read or answered on another page, in a file or in a film says so under the question in a line "Where: ..." with an `a.asx-button` link to it.
 
 5. **Run the checklist below** and write PASS, FAIL or NOT CHECKED with the reason for each line.
    Check: no line is left without one of the three words.
