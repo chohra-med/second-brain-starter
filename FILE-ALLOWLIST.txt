@@ -34,12 +34,14 @@ docs/images/hero-light.png
 docs/images/start-steps-light.png
 docs/images/workspace-map-light.png
 docs/verify-update-rollback.md
+FAQ.md
 FILE-ALLOWLIST.txt
 LICENSE
 ONBOARDING.md
 PRIVACY.md
 README.md
 SECURITY.md
+SKILLS.md
 UPGRADING.md
 VERSION
 bin/second-brain.mjs
