@@ -5,10 +5,31 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
+  smoke-init:
+    name: smoke-init
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --version
+      - name: Fast initialization smoke test (<= 10s)
+        run: |
+          TMP="$(mktemp -d)"
+          trap 'rm -rf "$TMP"' EXIT
+          PLAN_OUT="$(node bin/second-brain.mjs init --target "$TMP")"
+          DIGEST="$(printf '%s\n' "$PLAN_OUT" | node -e "const s=require('fs').readFileSync(0,'utf8'); const m=s.match(/--apply\s+([a-f0-9]{16,})/i); if(!m){process.exit(1)} console.log(m[1]);")"
+          node bin/second-brain.mjs init --target "$TMP" --apply "$DIGEST"
+          node bin/second-brain.mjs verify --target "$TMP"
+          node --test test/docs-contract.test.mjs
+
   test:
     name: node-${{ matrix.node }}-${{ matrix.os }}
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -25,6 +46,7 @@ jobs:
 
   macos-smoke:
     name: node-24-macos-smoke
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4

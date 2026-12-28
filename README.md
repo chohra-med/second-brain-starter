@@ -44,13 +44,27 @@ The assistant opens a local setup page, shows the full setup plan with every fil
 
 Three guided flows, each drafting first and waiting for your yes: [Quick start](template/03-Resources/Procedures/quick-start.md), [Init](template/03-Resources/Procedures/init.md), and [Complete init](template/03-Resources/Procedures/complete-init.md).
 
-Prefer the terminal? Run these from the source copy with `$PROJECT` set to an absolute path:
+Prefer the terminal or a native plugin?
 
-```sh
-node ./bin/second-brain.mjs init --target "$PROJECT"
-node ./bin/second-brain.mjs init --target "$PROJECT" --apply YOUR_PLAN_DIGEST
-node ./bin/second-brain.mjs verify --target "$PROJECT"
-```
+- **Claude Code plugin (43 shared skills, auto-namespaced):**
+  ```text
+  /plugin marketplace add chohra-med/second-brain-starter
+  /plugin install second-brain-starter@second-brain-starter
+  ```
+- **Codex CLI plugin:**
+  ```sh
+  npx codex-marketplace add chohra-med/second-brain-starter
+  ```
+- **One-command CLI init (no clone required, set `$PROJECT` to an absolute path):**
+  ```sh
+  npx -y github:chohra-med/second-brain-starter init --target "$PROJECT"
+  ```
+- **From a local clone:**
+  ```sh
+  node ./bin/second-brain.mjs init --target "$PROJECT"
+  node ./bin/second-brain.mjs init --target "$PROJECT" --apply YOUR_PLAN_DIGEST
+  node ./bin/second-brain.mjs verify --target "$PROJECT"
+  ```
 
 See [install and recovery](docs/install-and-recovery.md) for shell variants and damage recovery.
 
