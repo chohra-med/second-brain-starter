@@ -44,6 +44,10 @@ The initializer does not install this skill. The README says how to add it by ha
 
 The skills `grill-me`, `readme-generator`, `graphify`, `writing-skills`, `usage-dashboard` and `scroll-story-component` in `template/shared-skills/` were written for this repository by its author. They are original to this repository and are licensed under the repository's own MIT licence, see [LICENSE](LICENSE). `writing-skills` points to an optional outside `skill-creator` folder and does not copy it. `scroll-story-component` includes its own runtime, `assets/scroll-story.tsx`, written by the same author and under the same MIT licence. For `graphify`, the outside tool it describes is separate software, as the note below explains.
 
+## Fonts in the README diagrams
+
+The four diagrams `docs/images/*-pen.svg` carry subsets of the fonts Patrick Hand and Kalam, both under the SIL Open Font License 1.1 (https://openfontlicense.org). The drawings were made for this repository, with rough.js 4.6.6 (MIT); no code of it is inside the files.
+
 ## Optional companion: graphify
 
 The `graphify` skill in [template/shared-skills/graphify/](template/shared-skills/graphify/SKILL.md) is written for this starter. It describes how to use an outside tool at https://github.com/Graphify-Labs/graphify. That tool is separate software. It is not bundled and not installed by this starter, and its licence is set by its own project. Check that licence before you install the tool. The skill works only if you install the tool yourself.

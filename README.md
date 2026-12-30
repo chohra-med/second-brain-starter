@@ -1,10 +1,8 @@
 <div align="center">
 
-<h1><img src="docs/images/hero-light.png" alt="Second Brain Starter: a plain-Markdown memory workspace your AI reads first" width="100%"></h1>
+<h1><img src="docs/images/hero-pen.svg" alt="Second Brain Starter. Your AI forgets every chat, these files remember. Four parts on one line: you decide (nothing is written before your yes), files remember (one home for every record), new chats read (they start from your Home page), close saves it (what is done and what comes next). The next chat starts where this one stopped." width="100%"></h1>
 
-**Your AI forgets everything, every chat. Give it a plain-Markdown second brain.**
-
-**Quick jumps:** [Security check (`security-check`)](#audit-any-third-party-skill-before-you-install-it) · [60-second setup audit](#already-have-a-setup-audit-it-in-60-seconds-read-only) · [3D object skill](#get-the-3d-object-skill) · [AI Wrapped](#get-ai-wrapped-in-two-commands)
+**Your AI forgets everything, every chat. Give it a plain-Markdown second brain: facts, decisions and next steps in files you own, which every new chat reads first.**
 
 <a href="https://casainnov.com/second-brain?utm_source=github&utm_medium=readme&utm_campaign=file_brain"><img src="docs/images/file-brain.gif" alt="A brain built from about three thousand white file cards stands on a small base. It falls apart and a robot asks: Hi, have we met? The cards fly back into place, the robot reads one file and finds the next step in line 4." width="640"></a>
 
@@ -33,11 +31,11 @@ Sponsored by [Builder AI OS](https://choumed.gumroad.com/l/builder-ai-os?utm_sou
 
 </div>
 
+**Also in here:** [check a skill before you install it](#audit-any-third-party-skill-before-you-install-it) · [audit the setup you already have](#already-have-a-setup-audit-it-in-60-seconds-read-only) · [3D object skill](#get-the-3d-object-skill) · [AI Wrapped](#get-ai-wrapped-in-two-commands)
+
 ### What happens next
 
 The assistant opens a local setup page, shows the full setup plan with every file it will save, and writes nothing until you approve that exact plan. Then it checks the result and opens your `Home.md`. You never type a command: the assistant runs them, and the [setup page skill](.agents/skills/second-brain-setup-page/SKILL.md) explains how. Keep the source copy separate from your project; ordinary web chat cannot run this setup.
-
-<img src="docs/images/start-steps-light.png" alt="Clone it, open it in Claude Code or Codex, say Set this up for me, approve the plan and your Home page opens" width="100%">
 
 <details>
 <summary><strong>Other ways to start, and the command line</strong></summary>
@@ -70,6 +68,20 @@ See [install and recovery](docs/install-and-recovery.md) for shell variants and 
 
 </details>
 
+## How does a new chat know?
+
+<div align="center">
+
+<img src="docs/images/week-pen.svg" alt="A sample project from Monday to Friday, in six steps. Monday: you and your AI settle the launch date. It is written into Decisions.md. You say close, and it saves what is done, open and next. The chat ends: its memory is gone, your files are not. On Friday a new chat reads Home.md, Decisions.md and progress.md first, and carries on with the next step." width="640">
+
+</div>
+
+Three things you say, in your own words:
+
+- **"Close this in my project."** [`second-brain-close`](template/shared-skills/second-brain-close/SKILL.md) writes what is done, checked, open and next into the project's records.
+- **"Write a handover."** [`handover`](template/shared-skills/handover/SKILL.md) puts what the next chat needs into one short note. You ask for it; it does not run by itself.
+- **"Continue my project."** [`second-brain-context`](template/shared-skills/second-brain-context/SKILL.md) finds the saved next step and its evidence, and the new chat goes on from there.
+
 ## Audit any third-party skill before you install it
 
 [`security-check`](template/shared-skills/security-check/SKILL.md) is a zero-dependency Node.js 22+ static scanner (`check.mjs`) that reads any skill, plugin, MCP config or hook folder before your agent runs a single file from it. It returns `PASS` (exit `0`), `FLAG` (exit `3`) or `BLOCK` (exit `4`) with SHA-256 hashes, makes no network call and never executes anything inside the target folder.
@@ -97,7 +109,9 @@ Full options and website mode: [`template/shared-skills/security-check/SKILL.md`
 
 ## What do I get?
 
-Every new chat starts blank and guesses what changed. This workspace gives your agent one plain-Markdown home (`Home.md` and numbered folders `00-Meta` to `06-Dump`) to read first:
+Every new chat starts blank and guesses what changed. This workspace gives your agent one plain-Markdown home (`Home.md` and numbered folders `00-Meta` to `06-Dump`) to read first.
+
+<img src="docs/images/layers-pen.svg" alt="Three layers, each standing on the one below. Plain files: every record has one home, so nobody asks where something was decided. Handover: you ask, and it writes the note for the next chat. Checks, on top: a skill is read before it runs, with PASS, FLAG or BLOCK." width="100%">
 
 - **Plain-Markdown memory and manual handover:** one home per record, bounded project context (`second-brain-context`), manual `handover` and `end-session` notes you trigger yourself, and `answer-page` decision boards.
 - **Pre-install safety:** `security-check` audits outside skills, hooks, plugins and MCP configs before install; `skill-sync` checks installed copies and hashes weekly.
@@ -106,7 +120,9 @@ Every new chat starts blank and guesses what changed. This workspace gives your 
 
 **Need deterministic code verification?** For SHA-256 plan locking, a PreToolUse edit guard hook, and fresh post-build tester and verifier gates inside a code repository, use [Spec Harness](https://github.com/chohra-med/spec-harness-oss). `connect` registers your code repositories with this workspace (`--register-only` leaves an existing setup untouched).
 
-<img src="docs/images/workspace-map-light.png" alt="Home.md on top, then seven numbered folders: Meta, Projects, Areas, Resources, Archives, Daily and Dump. Each record has one home." width="100%">
+### Where does everything go?
+
+<img src="docs/images/map-pen.svg" alt="A new chat asks what we decided about the launch. It reads Home.md first, follows the line to 01-Projects and finds the answer in Decisions.md. The other folders: 00-Meta for rules, 02-Areas for ongoing work, 03-Resources for skills and guides, 04-Archives for finished work, 05-Daily for one note per day, 06-Dump for anything you save." width="100%">
 
 Docs: [SKILLS.md](SKILLS.md) · [FAQ.md](FAQ.md) · [install and recovery](docs/install-and-recovery.md) · [verify, update and roll back](docs/verify-update-rollback.md) · [connect a repository](docs/connect-a-repository.md) · [check your workspace](docs/check-your-workspace.md) · [first loop](docs/first-loop-and-projects.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [learning/](learning/README.md). Personalizing a managed record intentionally creates baseline drift during `verify`; see [FAQ.md](FAQ.md).
 
