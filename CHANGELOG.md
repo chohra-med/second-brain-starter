@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README: four moving pen diagrams replace the three light pictures (`docs/images/hero-pen.svg`, `week-pen.svg`, `layers-pen.svg`, `map-pen.svg`), in the same look as Spec Harness. A new section, "How does a new chat know?", follows one sample project from Monday to Friday. People who turned motion off see a still picture.
 - Learning: optional capture at the correction (pending lessons), one lesson list, a use log, a correction reminder hook for Claude Code and a read-only memory index check, in the `second-brain-learning` skill. Nothing is installed or switched on by itself: the procedure `learning-and-scaling.md` gives the lines to add. `PRIVACY.md` has a new paragraph, Learning scripts: what the two scripts read, and that the pending lessons quote your words. `test/second-brain-learning-mechanism.test.mjs` is new.
 - The `.gitignore` privacy block now ignores `00-Meta/Learning/`, where pending lessons quote your words. An `upgrade` updates an unedited block. Git keeps tracking a file there that you already committed.
 - `PRIVACY.md` no longer counts the shipped scripts that can read outside the workspace or that the tests run: both numbers were too low. It names the scripts.

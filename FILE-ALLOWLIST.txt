@@ -33,9 +33,10 @@ docs/review-a-pr.md
 docs/media/scroll-story-holds-desktop.jpg
 docs/media/scroll-story-holds-phone.jpg
 docs/images/file-brain.gif
-docs/images/hero-light.png
-docs/images/start-steps-light.png
-docs/images/workspace-map-light.png
+docs/images/hero-pen.svg
+docs/images/layers-pen.svg
+docs/images/map-pen.svg
+docs/images/week-pen.svg
 docs/verify-update-rollback.md
 FAQ.md
 FILE-ALLOWLIST.txt
